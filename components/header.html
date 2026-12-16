@@ -1,12 +1,25 @@
 <style>
-  .zv-nav-link { position: relative; padding-bottom: 6px; transition: color 0.2s ease; }
-  .zv-nav-link.zv-active { color: #0EA783 !important; font-weight: 800; }
+  .zv-nav-link {
+    position: relative;
+    padding: 7px 12px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+  }
+  .zv-nav-link:hover {
+    color: #0EA783;
+    background-color: #F4F7FA;
+  }
+  .zv-nav-link.zv-active {
+    color: #087F64 !important;
+    background-color: #E2F5EE !important;
+    font-weight: 800;
+  }
   .zv-nav-link.zv-active::after {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    left: 10px;
+    right: 10px;
+    bottom: 2px;
     height: 3px;
     border-radius: 999px;
     background: linear-gradient(90deg, #0EA783, #C6A66B);
@@ -21,16 +34,16 @@
       <span class="truncate">Trusted Financial Guidance for a Wealthier Tomorrow</span>
     </div>
     <div class="hidden md:flex items-center gap-4 shrink-0">
-      <a href="about.html" data-nav="about.html" class="hover:text-white transition">About</a>
-      <a href="contact.html" data-nav="contact.html" class="hover:text-white transition">Contact</a>
-      <a href="editorial-policy.html" data-nav="editorial-policy.html" class="hover:text-white transition">Editorial Policy</a>
+      <a href="about.html" data-nav="about" class="hover:text-white transition">About</a>
+      <a href="contact.html" data-nav="contact" class="hover:text-white transition">Contact</a>
+      <a href="editorial-policy.html" data-nav="editorial-policy" class="hover:text-white transition">Editorial Policy</a>
     </div>
   </div>
 </div>
 
-<!-- Main Sticky Header (Clean Direct Links, No Sub-Menus, No Search Bar) -->
+<!-- Main Sticky Header (Menu Shifted Closer to Left Logo) -->
 <header id="zv-main-header" class="bg-white border-b border-[#E5EAF0] sticky top-0 z-50">
-  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 min-h-[76px] py-2.5 flex items-center justify-between gap-4">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 min-h-[76px] py-2.5 flex items-center justify-between lg:justify-start gap-4 lg:gap-8">
 
     <!-- Left Brand Logo -->
     <a href="index.html" class="flex items-center gap-2.5 shrink-0">
@@ -49,21 +62,51 @@
       </div>
     </a>
 
-    <!-- Clean Direct Navigation (No Sub-menus, Markets & Platforms Removed, Calculators Direct) -->
-    <nav class="hidden lg:flex items-center gap-6 text-[13px] font-semibold text-[#25384A] whitespace-nowrap">
-      <a href="index.html" data-nav="index.html" class="zv-nav-link hover:text-[#0EA783]">Home</a>
-      <a href="investing.html" data-nav="investing.html" class="zv-nav-link hover:text-[#0EA783]">Investing</a>
-      <a href="compare.html" data-nav="compare.html" class="zv-nav-link hover:text-[#0EA783]">Comparisons</a>
-      <a href="calculators.html" data-nav="calculators.html" class="zv-nav-link hover:text-[#0EA783]">Calculators</a>
-      <a href="guides.html" data-nav="guides.html" class="zv-nav-link hover:text-[#0EA783]">Guides</a>
-      <a href="blog.html" data-nav="blog.html" class="zv-nav-link hover:text-[#0EA783]">Blog</a>
-      <a href="about.html" data-nav="about.html" class="zv-nav-link hover:text-[#0EA783]">About</a>
+    <!-- Left-Aligned Main Menu (Only Investing has 6 Sub-Menus) -->
+    <nav class="hidden lg:flex items-center gap-2 text-[13px] font-semibold text-[#25384A] whitespace-nowrap">
+      <a href="index.html" data-nav="index" class="zv-nav-link">Home</a>
+
+      <!-- Investing with 6 Investment Platform Sub-Menus -->
+      <div class="relative group">
+        <a href="investing.html" data-nav="investing" class="zv-nav-link inline-flex items-center gap-1">
+          <span>Investing</span>
+          <span class="text-[10px]">⌄</span>
+        </a>
+        <div class="hidden group-hover:block hover:block absolute left-0 top-full pt-2 w-64 z-50">
+          <div class="bg-white border border-[#E5EAF0] rounded-xl shadow-xl p-2 space-y-1 text-xs">
+            <a href="investing.html#stock-brokers" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">
+              📈 Stock Brokers
+            </a>
+            <a href="investing.html#etfs" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">
+              📊 ETFs & Index Funds
+            </a>
+            <a href="investing.html#real-estate" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">
+              🏢 Real Estate & REITs
+            </a>
+            <a href="investing.html#crypto" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">
+              🪙 Cryptocurrency Exchanges
+            </a>
+            <a href="investing.html#gold" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">
+              🥇 Gold & Precious Metals
+            </a>
+            <a href="investing.html#bonds" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">
+              🏦 High-Yield Bonds & CDs
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="compare.html" data-nav="compare" class="zv-nav-link">Comparisons</a>
+      <a href="calculators.html" data-nav="calculators" class="zv-nav-link">Calculators</a>
+      <a href="guides.html" data-nav="guides" class="zv-nav-link">Guides</a>
+      <a href="blog.html" data-nav="blog" class="zv-nav-link">Blog</a>
+      <a href="about.html" data-nav="about" class="zv-nav-link">About</a>
     </nav>
 
     <!-- Mobile Hamburger -->
     <button type="button" aria-label="Toggle Menu"
       onclick="document.getElementById('zv-mobile-drawer').classList.toggle('hidden')"
-      class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#E5EAF0] text-[#0C2238] hover:bg-[#F4F7FA]">
+      class="lg:hidden ml-auto inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#E5EAF0] text-[#0C2238] hover:bg-[#F4F7FA]">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
       </svg>
@@ -72,29 +115,38 @@
 
   <!-- Mobile Dropdown Menu -->
   <div id="zv-mobile-drawer" class="hidden lg:hidden bg-white border-t border-[#E5EAF0] px-4 py-3 space-y-1 text-sm font-semibold text-[#25384A]">
-    <a href="index.html" data-nav="index.html" class="zv-mobile-link block py-2 px-3 rounded-lg">Home</a>
-    <a href="investing.html" data-nav="investing.html" class="zv-mobile-link block py-2 px-3 rounded-lg">Investing</a>
-    <a href="compare.html" data-nav="compare.html" class="zv-mobile-link block py-2 px-3 rounded-lg">Comparisons</a>
-    <a href="calculators.html" data-nav="calculators.html" class="zv-mobile-link block py-2 px-3 rounded-lg">Calculators</a>
-    <a href="guides.html" data-nav="guides.html" class="zv-mobile-link block py-2 px-3 rounded-lg">Guides</a>
-    <a href="blog.html" data-nav="blog.html" class="zv-mobile-link block py-2 px-3 rounded-lg">Blog</a>
-    <a href="about.html" data-nav="about.html" class="zv-mobile-link block py-2 px-3 rounded-lg">About</a>
+    <a href="index.html" data-nav="index" class="zv-mobile-link block py-2 px-3 rounded-lg">Home</a>
+    <a href="investing.html" data-nav="investing" class="zv-mobile-link block py-2 px-3 rounded-lg">Investing</a>
+    <div class="pl-4 pb-1 space-y-1 text-xs text-[#718096]">
+      <a href="investing.html#stock-brokers" class="block py-1.5 px-2 rounded hover:bg-[#F4F7FA]">• Stock Brokers</a>
+      <a href="investing.html#etfs" class="block py-1.5 px-2 rounded hover:bg-[#F4F7FA]">• ETFs & Index Funds</a>
+      <a href="investing.html#real-estate" class="block py-1.5 px-2 rounded hover:bg-[#F4F7FA]">• Real Estate & REITs</a>
+      <a href="investing.html#crypto" class="block py-1.5 px-2 rounded hover:bg-[#F4F7FA]">• Cryptocurrency Exchanges</a>
+      <a href="investing.html#gold" class="block py-1.5 px-2 rounded hover:bg-[#F4F7FA]">• Gold & Precious Metals</a>
+      <a href="investing.html#bonds" class="block py-1.5 px-2 rounded hover:bg-[#F4F7FA]">• High-Yield Bonds & CDs</a>
+    </div>
+    <a href="compare.html" data-nav="compare" class="zv-mobile-link block py-2 px-3 rounded-lg">Comparisons</a>
+    <a href="calculators.html" data-nav="calculators" class="zv-mobile-link block py-2 px-3 rounded-lg">Calculators</a>
+    <a href="guides.html" data-nav="guides" class="zv-mobile-link block py-2 px-3 rounded-lg">Guides</a>
+    <a href="blog.html" data-nav="blog" class="zv-mobile-link block py-2 px-3 rounded-lg">Blog</a>
+    <a href="about.html" data-nav="about" class="zv-mobile-link block py-2 px-3 rounded-lg">About</a>
   </div>
 </header>
 
 <script>
-  (function markActiveMenu() {
-    const rawPath = (window.location.pathname || '').split('/').pop() || 'index.html';
-    const currentPage = rawPath.includes('.') ? rawPath : (rawPath === '' ? 'index.html' : rawPath + '.html');
+  (function highlightActiveMenu() {
+    let slug = (window.location.pathname || '').split('/').filter(Boolean).pop() || 'index';
+    slug = slug.replace(/\.html$/i, '').toLowerCase();
+    if (slug === 'article') slug = 'blog';
 
     document.querySelectorAll('.zv-nav-link').forEach(link => {
-      if (link.getAttribute('data-nav') === currentPage) {
+      if (link.getAttribute('data-nav') === slug) {
         link.classList.add('zv-active');
       }
     });
 
     document.querySelectorAll('.zv-mobile-link').forEach(link => {
-      if (link.getAttribute('data-nav') === currentPage) {
+      if (link.getAttribute('data-nav') === slug) {
         link.classList.add('bg-[#E2F5EE]', 'text-[#087F64]', 'font-extrabold', 'border-l-4', 'border-[#0EA783]');
       }
     });
