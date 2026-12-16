@@ -1,62 +1,107 @@
-<!-- Pre-Footer CTA Banner (Blueprint Style) -->
-<section
-  class="relative text-white py-12 sm:py-14 bg-[#0B2240] overflow-hidden"
-  style="background: linear-gradient(90deg, rgba(11, 34, 64, 0.88) 0%, rgba(15, 44, 82, 0.82) 55%, rgba(11, 34, 64, 0.72) 100%), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;"
->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
-    <div>
-      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-        Ready to Take Control of Your Finances?
-      </h2>
-      <p class="text-xs sm:text-sm text-slate-200 max-w-xl mt-2 leading-relaxed">
-        Find the right credit builder or cash advance app for your situation. Compare options, read real reviews, and start building a stronger financial future today.
-      </p>
-      <div class="mt-5">
-        <a href="compare.html" class="inline-flex items-center gap-2 bg-[#00A859] hover:bg-[#008F4C] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-lg shadow-md transition">
-          <span>Explore All Apps</span>
-          <span>→</span>
-        </a>
-      </div>
-    </div>
+<style>
+  @keyframes zevoraSlowPan {
+    0% { transform: scale(1.03) translate3d(0, 0, 0); }
+    50% { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
+    100% { transform: scale(1.03) translate3d(0, 0, 0); }
+  }
+  @keyframes zevoraFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  .zevora-scenic-anim {
+    animation: zevoraSlowPan 18s ease-in-out infinite;
+    will-change: transform;
+  }
+  .zevora-float-anim {
+    animation: zevoraFloat 4.5s ease-in-out infinite;
+    will-change: transform;
+  }
+</style>
 
-    <div class="hidden lg:block text-right">
-      <p class="text-white/95 font-extrabold text-lg leading-snug">
-        Better Credit<br/>
-        <span class="text-[#00E07A]">More Cash</span><br/>
-        More Freedom
-      </p>
+<!-- Pre-Footer Deep Scenic CTA Banner (Vibrant Image + Premium Glass & Animation) -->
+<section class="relative text-white py-14 sm:py-16 overflow-hidden border-t border-slate-200 bg-[#0B2240]">
+  <!-- Deep, Crisp, Vibrant Nature Image (No heavy dark blackout) -->
+  <img
+    src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=90"
+    alt="Scenic mountain and forest landscape"
+    class="absolute inset-0 w-full h-full object-cover object-center brightness-105 contrast-105 saturate-110 zevora-scenic-anim select-none pointer-events-none"
+  />
+
+  <!-- Very Light Edge Tint so the Deep Image Stays Rich & Clear -->
+  <div
+    class="absolute inset-0 pointer-events-none"
+    style="background: linear-gradient(90deg, rgba(7, 25, 48, 0.25) 0%, rgba(7, 25, 48, 0.12) 50%, rgba(7, 25, 48, 0.30) 100%);"
+  ></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+
+      <!-- Left Spacer on Desktop -->
+      <div class="hidden lg:block lg:col-span-3"></div>
+
+      <!-- Center Glass Card with Heading, Description & Animated CTA Button -->
+      <div class="lg:col-span-6 text-center">
+        <div class="bg-[#071930]/55 backdrop-blur-[3px] border border-white/15 rounded-2xl px-5 py-6 sm:px-8 sm:py-7 shadow-2xl transition duration-300 hover:border-white/25">
+          <h2 class="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-white drop-shadow">
+            Ready to Take Control of Your Finances?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-100 max-w-xl mx-auto mt-2.5 leading-relaxed">
+            Find the right credit builder or cash advance app for your situation. Compare options, read real reviews, and start building a stronger financial future today.
+          </p>
+          <div class="mt-5">
+            <a
+              href="compare.html"
+              class="group inline-flex items-center gap-2 bg-[#00A859] hover:bg-[#00C86B] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl shadow-lg shadow-emerald-950/40 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+            >
+              <span>Explore All Apps</span>
+              <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Animated Callout Badge -->
+      <div class="lg:col-span-3 flex justify-center lg:justify-end">
+        <div
+          class="zevora-float-anim bg-[#071930]/55 backdrop-blur-[2px] border border-white/15 rounded-2xl px-4 py-3 text-center lg:text-right leading-tight select-none shadow-lg"
+          style="font-family: 'Comic Sans MS', 'Bradley Hand', cursive, sans-serif;"
+        >
+          <div class="text-white text-lg sm:text-xl font-bold -rotate-2">Better Credit</div>
+          <div class="text-[#4ADE80] text-xl sm:text-2xl font-extrabold -rotate-1">More Cash</div>
+          <div class="text-white text-lg sm:text-xl font-bold -rotate-2">More Freedom</div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
 
-<!-- Main Dark Footer -->
-<footer class="bg-[#081A32] text-slate-300 pt-12 pb-7 border-t border-slate-800">
+<!-- Main Dark Navy Footer -->
+<footer class="bg-[#071930] text-slate-300 pt-12 pb-7">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/10">
 
-      <!-- Brand Info -->
-      <div class="lg:col-span-4 space-y-3">
-        <a href="index.html" class="inline-flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-[#00E07A]">
+      <!-- Brand Column -->
+      <div class="lg:col-span-4 space-y-2.5">
+        <a href="index.html" class="inline-flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-[#00E07A] transition-transform duration-300 group-hover:scale-105">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
             </svg>
           </div>
-          <span class="text-lg font-extrabold text-white tracking-tight">
+          <span class="text-xl font-extrabold text-white tracking-tight">
             Zevora <span class="text-[#00E07A]">Finance</span>
           </span>
         </a>
         <p class="text-[11px] text-slate-400 font-medium">
           Better Credit • More Options • A Brighter Future
         </p>
-        <p class="text-xs text-slate-400 leading-relaxed max-w-xs">
-          Independent financial product comparisons, interactive calculators, and practical guides to help you build credit and manage cash flow.
-        </p>
       </div>
 
       <!-- Quick Links -->
       <div class="lg:col-span-2">
-        <h3 class="text-white font-bold text-xs uppercase tracking-wider mb-3.5">Quick Links</h3>
+        <h3 class="text-white font-bold text-xs mb-3.5">Quick Links</h3>
         <ul class="space-y-2 text-xs text-slate-300">
           <li><a href="index.html" class="hover:text-[#00E07A] transition">Home</a></li>
           <li><a href="credit-builders.html" class="hover:text-[#00E07A] transition">Credit Builder Apps</a></li>
@@ -67,7 +112,7 @@
 
       <!-- Resources -->
       <div class="lg:col-span-2">
-        <h3 class="text-white font-bold text-xs uppercase tracking-wider mb-3.5">Resources</h3>
+        <h3 class="text-white font-bold text-xs mb-3.5">Resources</h3>
         <ul class="space-y-2 text-xs text-slate-300">
           <li><a href="guides.html" class="hover:text-[#00E07A] transition">Guides</a></li>
           <li><a href="calculators.html" class="hover:text-[#00E07A] transition">Calculators</a></li>
@@ -78,7 +123,7 @@
 
       <!-- Company -->
       <div class="lg:col-span-2">
-        <h3 class="text-white font-bold text-xs uppercase tracking-wider mb-3.5">Company</h3>
+        <h3 class="text-white font-bold text-xs mb-3.5">Company</h3>
         <ul class="space-y-2 text-xs text-slate-300">
           <li><a href="about.html" class="hover:text-[#00E07A] transition">About Us</a></li>
           <li><a href="legal.html#contact" class="hover:text-[#00E07A] transition">Contact</a></li>
@@ -87,39 +132,48 @@
         </ul>
       </div>
 
-      <!-- Stay Updated Form -->
+      <!-- Stay Updated -->
       <div class="lg:col-span-2">
-        <h3 class="text-white font-bold text-xs uppercase tracking-wider mb-2">Stay Updated</h3>
+        <h3 class="text-white font-bold text-xs mb-1.5">Stay Updated</h3>
         <p class="text-[11px] text-slate-400 mb-3 leading-relaxed">
           Get the latest tips, reviews and exclusive offers.
         </p>
-        <form onsubmit="event.preventDefault(); const msg = document.getElementById('footer-sub-msg'); msg.classList.remove('hidden'); this.reset();" class="space-y-2">
+        <form onsubmit="event.preventDefault(); const m = document.getElementById('sub-ok'); m.classList.remove('hidden'); this.reset();" class="flex items-center gap-1.5">
           <input
             type="email"
             required
             placeholder="Your email address"
-            class="w-full h-9 px-3 rounded-md bg-white text-slate-900 text-xs focus:outline-none"
+            class="w-full min-w-0 h-9 px-2.5 rounded-md bg-white text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-[#00A859]"
           />
-          <button type="submit" class="w-full h-9 bg-[#00A859] hover:bg-[#008F4C] text-white font-bold text-xs rounded-md transition">
+          <button
+            type="submit"
+            class="h-9 px-3 bg-[#00A859] hover:bg-[#00C86B] text-white font-bold text-xs rounded-md transition shrink-0"
+          >
             Subscribe
           </button>
-          <p id="footer-sub-msg" class="hidden text-[11px] text-[#00E07A] font-semibold">
-            Subscribed successfully!
-          </p>
         </form>
+        <p id="sub-ok" class="hidden text-[11px] text-[#00E07A] font-semibold mt-1.5">
+          Subscribed!
+        </p>
       </div>
 
     </div>
 
-    <!-- Bottom Legal Row -->
-    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400">
-      <div class="flex items-center gap-4 text-slate-300 font-semibold">
-        <a href="blog.html" class="hover:text-white">Blog</a>
-        <a href="calculators.html" class="hover:text-white">Tools</a>
-        <a href="about.html" class="hover:text-white">About</a>
+    <!-- Bottom Row: Socials + Copyright + Disclaimer -->
+    <div class="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+      <div class="flex items-center gap-4 text-slate-300 font-bold">
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="hover:text-[#00E07A] transition">f</a>
+        <a href="https://x.com" target="_blank" rel="noopener" aria-label="X" class="hover:text-[#00E07A] transition">𝕏</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="hover:text-[#00E07A] transition">◎</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube" class="hover:text-[#00E07A] transition">▶</a>
       </div>
+
       <p class="text-center">© 2026 Zevora Finance. All rights reserved.</p>
-      <p class="text-center sm:text-right">This site is a comparison and review platform. We are not a bank.</p>
+
+      <p class="text-center md:text-right">
+        This site is a comparison and review platform. We are not a bank.
+      </p>
     </div>
+
   </div>
 </footer>
