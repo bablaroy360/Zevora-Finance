@@ -7,34 +7,18 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F3F6FA; color: #0F172A; }
+    html, body { max-width: 100%; overflow-x: hidden; font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F3F6FA; color: #0F172A; }
   </style>
 </head>
 <body class="antialiased">
 
-  <!-- Shared Header Menu -->
+  <!-- Main Navigation Menu -->
   <div id="slot-header"></div>
 
-  <!-- Breadcrumb & Sub-Bar -->
-  <div class="bg-white border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4 text-xs">
-      <div class="text-slate-500">
-        <a href="index.html" class="hover:text-[#00A859] font-semibold">Home</a>
-        <span class="mx-1.5">/</span>
-        <a href="blog.html" class="hover:text-[#00A859] font-semibold">Guides</a>
-        <span class="mx-1.5">/</span>
-        <span id="breadcrumb-title" class="text-slate-700 font-semibold">Article</span>
-      </div>
-      <a href="blog.html" class="text-[#1D63DC] font-bold hover:underline whitespace-nowrap">
-        ← All Guides
-      </a>
-    </div>
-  </div>
-
   <!-- Main Article Container -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-7 sm:py-9">
     <article id="article-container" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
-      <div class="p-6 sm:p-10 space-y-6">
+      <div class="p-5 sm:p-10 space-y-5">
         <div class="animate-pulse space-y-4">
           <div class="h-4 w-32 bg-slate-200 rounded"></div>
           <div class="h-8 w-3/4 bg-slate-200 rounded"></div>
@@ -46,7 +30,7 @@
     </article>
 
     <!-- Bottom CTA Box -->
-    <div class="mt-8 bg-[#0B2240] text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="mt-7 bg-[#0B2240] text-white rounded-2xl p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
         <span class="text-[11px] font-bold uppercase tracking-wider text-[#00E07A]">Next Step</span>
         <h2 class="text-lg sm:text-xl font-extrabold mt-0.5">Ready to Compare Top Credit & Cash Apps?</h2>
@@ -56,19 +40,17 @@
         <a href="calculators.html" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-4 py-2.5 rounded-lg border border-white/15 transition">
           Try Calculators
         </a>
-        <a href="index.html#comparison" class="bg-[#00A859] hover:bg-[#008F4C] text-white text-xs font-bold px-4 py-2.5 rounded-lg transition">
+        <a href="compare.html" class="bg-[#00A859] hover:bg-[#008F4C] text-white text-xs font-bold px-4 py-2.5 rounded-lg transition">
           Compare Apps →
         </a>
       </div>
     </div>
   </main>
 
-  <!-- Shared Footer -->
+  <!-- Footer -->
   <div id="slot-footer"></div>
 
-  <!-- Load Articles Data if present -->
   <script src="articles-data.js"></script>
-
   <script>
     async function loadShared(id, path) {
       try {
@@ -89,11 +71,11 @@
         image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80',
         body: `
           <p>Improving your credit score does not require complex financial tricks—consistent habits and smart utilization make the biggest difference over time.</p>
-          <h2 class="text-xl font-extrabold text-[#0B2240] mt-6 mb-2">1. Keep Credit Card Utilization Below 30% (Ideally Under 10%)</h2>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#0B2240] mt-6 mb-2">1. Keep Credit Card Utilization Below 30% (Ideally Under 10%)</h2>
           <p>If your total credit limit is $3,000, keeping your statement balance under $900—and ideally below $300—helps protect your score.</p>
-          <h2 class="text-xl font-extrabold text-[#0B2240] mt-6 mb-2">2. Never Miss a Payment Due Date</h2>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#0B2240] mt-6 mb-2">2. Never Miss a Payment Due Date</h2>
           <p>Payment history carries the heaviest weight in credit scoring models. Setting up autopay for at least the minimum payment prevents costly late marks.</p>
-          <h2 class="text-xl font-extrabold text-[#0B2240] mt-6 mb-2">3. Use Credit Builder Tools Responsibly</h2>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#0B2240] mt-6 mb-2">3. Use Credit Builder Tools Responsibly</h2>
           <p>Credit builder accounts and secured cards report positive on-time payments to major credit bureaus when managed properly.</p>
         `
       },
@@ -106,7 +88,7 @@
         image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80',
         body: `
           <p>Earned wage access and cash advance apps can help bridge short-term gaps before payday without high-interest payday loans.</p>
-          <h2 class="text-xl font-extrabold text-[#0B2240] mt-6 mb-2">What to Check Before Choosing an App</h2>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#0B2240] mt-6 mb-2">What to Check Before Choosing an App</h2>
           <p>Always compare monthly subscription costs, optional tips, express transfer fees, and eligibility requirements such as direct deposit history.</p>
         `
       },
@@ -151,12 +133,10 @@
       }
 
       document.title = `${article.title} — Zevora Finance`;
-      document.getElementById('breadcrumb-title').textContent = article.title;
-
       const contentHtml = article.body || article.content || `<p>${article.excerpt || 'Full guide coming soon.'}</p>`;
 
       document.getElementById('article-container').innerHTML = `
-        <div class="p-6 sm:p-10">
+        <div class="p-5 sm:p-10">
           <span class="inline-block bg-emerald-50 text-[#00A859] border border-emerald-200 text-xs font-bold px-3 py-1 rounded-full mb-3">
             ${article.category || 'Financial Guide'}
           </span>
