@@ -1,22 +1,33 @@
 <section class="relative overflow-hidden bg-[#0C2238] text-white border-b border-[#153650]">
-  <!-- Subtle Background Visual -->
+  <!-- Full-Width Background Image (Right Side 100% Clear & Sharp) -->
   <img
-    src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1800&q=85"
-    alt="Wealth growth and financial planning"
-    class="absolute inset-0 w-full h-full object-cover object-right opacity-25 select-none pointer-events-none"
+    src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1920&q=90"
+    alt="Wealth growth and investment confidence"
+    class="absolute inset-0 w-full h-full object-cover object-right brightness-105 contrast-105 select-none pointer-events-none"
   />
+
+  <!-- Mobile Readability Overlay -->
+  <div class="absolute inset-0 bg-[#0C2238]/85 md:hidden pointer-events-none"></div>
+
+  <!-- Desktop Left-Only Dark Gradient (Fades completely to transparent on the right) -->
   <div
-    class="absolute inset-0 pointer-events-none"
-    style="background: linear-gradient(90deg, #0C2238 0%, rgba(12, 34, 56, 0.94) 52%, rgba(21, 54, 80, 0.78) 100%);"
+    class="hidden md:block absolute inset-0 pointer-events-none"
+    style="background: linear-gradient(90deg, rgba(12, 34, 56, 0.94) 0%, rgba(12, 34, 56, 0.82) 38%, rgba(12, 34, 56, 0.30) 58%, rgba(12, 34, 56, 0.00) 75%);"
   ></div>
 
-  <div class="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+  <!-- Desktop Left-Only Soft Blur (Right side stays completely unblurred) -->
+  <div
+    class="hidden md:block absolute inset-y-0 left-0 w-[54%] backdrop-blur-[3px] pointer-events-none"
+    style="-webkit-mask-image: linear-gradient(to right, black 62%, transparent 100%); mask-image: linear-gradient(to right, black 62%, transparent 100%);"
+  ></div>
 
-      <!-- Left Column: Badge, Headline, Search & 3 Trust Badges -->
+  <div class="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+
+      <!-- Left Content Column -->
       <div class="lg:col-span-7 space-y-5 min-w-0">
         <div>
-          <span class="inline-block bg-[#0EA783]/20 border border-[#0EA783]/40 text-[#34D399] font-extrabold text-[11px] tracking-wider uppercase px-3 py-1 rounded-md mb-3">
+          <span class="inline-block bg-[#0EA783] text-white font-extrabold text-[10px] sm:text-[11px] tracking-wider uppercase px-3 py-1 rounded-md mb-3 shadow-xs">
             INVESTMENT & WEALTH GUIDE
           </span>
 
@@ -30,17 +41,17 @@
           </p>
         </div>
 
-        <!-- Search Input + Green Button -->
+        <!-- Search Bar -->
         <form
-          onsubmit="event.preventDefault(); const val = document.getElementById('hero-search-input')?.value || ''; window.location.href = 'blog.html?q=' + encodeURIComponent(val);"
-          class="bg-white rounded-xl p-1.5 shadow-lg max-w-xl flex items-center gap-2"
+          onsubmit="event.preventDefault(); const q = document.getElementById('zv-hero-search')?.value || ''; window.location.href = 'blog.html?q=' + encodeURIComponent(q);"
+          class="bg-white rounded-xl p-1.5 shadow-xl max-w-xl flex items-center gap-2"
         >
           <div class="flex items-center gap-2.5 pl-3 flex-1 min-w-0">
             <svg class="w-4 h-4 text-[#718096] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
             </svg>
             <input
-              id="hero-search-input"
+              id="zv-hero-search"
               type="text"
               placeholder="Search investment guides, calculators..."
               class="w-full h-10 bg-transparent text-xs sm:text-sm text-[#25384A] placeholder-[#718096] focus:outline-none"
@@ -54,26 +65,26 @@
           </button>
         </form>
 
-        <!-- 3 Trust Badges (No Back Button) -->
+        <!-- 3 Trust Badges -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 max-w-xl">
-          <div class="flex items-center gap-2.5 bg-white/[0.06] border border-white/10 rounded-xl px-3 py-2.5">
-            <span class="w-8 h-8 rounded-lg bg-[#0EA783]/20 text-[#34D399] flex items-center justify-center shrink-0 font-bold">👥</span>
+          <div class="flex items-center gap-2.5 bg-[#0C2238]/75 border border-white/15 rounded-xl px-3 py-2.5">
+            <span class="w-8 h-8 rounded-lg bg-[#0EA783]/25 text-[#34D399] flex items-center justify-center shrink-0 font-bold">👥</span>
             <div class="leading-tight">
               <div class="text-xs sm:text-sm font-extrabold text-white">500K+</div>
               <div class="text-[11px] text-[#D0DCE7]">Monthly Readers</div>
             </div>
           </div>
 
-          <div class="flex items-center gap-2.5 bg-white/[0.06] border border-white/10 rounded-xl px-3 py-2.5">
-            <span class="w-8 h-8 rounded-lg bg-[#C6A66B]/20 text-[#FBBF24] flex items-center justify-center shrink-0 font-bold">★</span>
+          <div class="flex items-center gap-2.5 bg-[#0C2238]/75 border border-white/15 rounded-xl px-3 py-2.5">
+            <span class="w-8 h-8 rounded-lg bg-[#C6A66B]/25 text-[#FBBF24] flex items-center justify-center shrink-0 font-bold">★</span>
             <div class="leading-tight">
               <div class="text-xs sm:text-sm font-extrabold text-white">4.8/5</div>
               <div class="text-[11px] text-[#D0DCE7]">Trusted Rating</div>
             </div>
           </div>
 
-          <div class="flex items-center gap-2.5 bg-white/[0.06] border border-white/10 rounded-xl px-3 py-2.5">
-            <span class="w-8 h-8 rounded-lg bg-[#0EA783]/20 text-[#34D399] flex items-center justify-center shrink-0 font-bold">🛡️</span>
+          <div class="flex items-center gap-2.5 bg-[#0C2238]/75 border border-white/15 rounded-xl px-3 py-2.5">
+            <span class="w-8 h-8 rounded-lg bg-[#0EA783]/25 text-[#34D399] flex items-center justify-center shrink-0 font-bold">🛡️</span>
             <div class="leading-tight">
               <div class="text-xs sm:text-sm font-extrabold text-white">100%</div>
               <div class="text-[11px] text-[#D0DCE7]">Independent Advice</div>
@@ -82,37 +93,13 @@
         </div>
       </div>
 
-      <!-- Right Column: Clean Financial Growth Visual Card -->
-      <div class="lg:col-span-5 min-w-0">
-        <div class="bg-[#153650]/90 border border-white/15 rounded-2xl p-4 sm:p-5 shadow-2xl">
-          <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-[#C6A66B]">Illustrative Wealth View</span>
-              <h2 class="text-sm sm:text-base font-extrabold text-white">Long-Term Portfolio Growth</h2>
-            </div>
-            <span class="text-[11px] font-bold bg-[#E2F5EE] text-[#087F64] px-2.5 py-1 rounded-full">
-              +8.4% Avg.
-            </span>
-          </div>
-
-          <div class="mt-4 rounded-xl overflow-hidden border border-white/10 relative h-44 sm:h-52 bg-[#0C2238]">
-            <img
-              src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80"
-              alt="Financial charts and investment analysis"
-              class="w-full h-full object-cover opacity-80"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0C2238] via-transparent to-transparent"></div>
-            <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
-              <div>
-                <div class="text-[11px] text-[#D0DCE7]">Projected Value (10 Yrs)</div>
-                <div class="text-xl sm:text-2xl font-extrabold text-white">$48,650</div>
-              </div>
-              <div class="text-right">
-                <div class="text-[11px] text-[#34D399] font-bold">Diversified Mix</div>
-                <div class="text-[10px] text-slate-300">Example only · Not a forecast</div>
-              </div>
-            </div>
-          </div>
+      <!-- Right Column Kept Open so Clear Background Image Shines Through -->
+      <div class="hidden lg:flex lg:col-span-5 justify-end items-end">
+        <div class="bg-[#0C2238]/65 border border-white/15 rounded-xl px-4 py-3 text-right shadow-lg">
+          <p class="text-white font-extrabold text-sm leading-snug">
+            Smarter Research<br/>
+            <span class="text-[#34D399]">Stronger Portfolio</span>
+          </p>
         </div>
       </div>
 
