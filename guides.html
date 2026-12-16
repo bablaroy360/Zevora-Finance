@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Step-by-Step Financial Guides — Zevora Finance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>html, body { max-width: 100%; overflow-x: hidden; font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F3F6FA; color: #0F172A; }</style>
+</head>
+<body class="antialiased">
+  <div id="slot-header"></div>
+
+  <!-- Left-Aligned Back to Home Bar -->
+  <div class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex justify-start">
+      <a href="index.html" class="text-xs font-bold text-[#1D63DC] hover:text-[#0B2240]">← Back to Home</a>
+    </div>
+  </div>
+
+  <section class="bg-[#0B2240] text-white py-9">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="text-[11px] font-bold uppercase tracking-wider text-[#00E07A]">Financial Roadmap</span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold mt-1">Step-by-Step Credit & Money Guides</h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5">Follow structured guides from building your first credit line to reaching a 750+ score.</p>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <a href="article.html?slug=boost-credit-score-2026" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-[#00A859] transition">
+      <span class="text-[11px] font-bold text-[#00A859] uppercase">Step 1 • Credit Foundation</span>
+      <h2 class="text-lg font-extrabold text-[#0B2240] mt-1">7 Ways to Boost Your Credit Score in 2026</h2>
+      <p class="text-xs text-slate-600 mt-2">Master payment history, utilization ratios, and credit builder reporting.</p>
+    </a>
+    <a href="article.html?slug=best-cash-advance-apps-2026" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-[#00A859] transition">
+      <span class="text-[11px] font-bold text-[#1D63DC] uppercase">Step 2 • Cash Flow Safety</span>
+      <h2 class="text-lg font-extrabold text-[#0B2240] mt-1">Best Cash Advance Apps for 2026 (Top 10 Compared)</h2>
+      <p class="text-xs text-slate-600 mt-2">Compare zero-interest paycheck advance apps and avoid overdraft fees.</p>
+    </a>
+    <a href="article.html?slug=improve-credit-score-fast" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-[#00A859] transition">
+      <span class="text-[11px] font-bold text-[#00A859] uppercase">Step 3 • Rapid Optimization</span>
+      <h2 class="text-lg font-extrabold text-[#0B2240] mt-1">How to Improve Your Credit Score Fast</h2>
+      <p class="text-xs text-slate-600 mt-2">Statement closing date strategies and error dispute checklists.</p>
+    </a>
+    <a href="article.html?slug=money-mistakes-to-avoid" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-[#00A859] transition">
+      <span class="text-[11px] font-bold text-amber-600 uppercase">Step 4 • Long-Term Wealth</span>
+      <h2 class="text-lg font-extrabold text-[#0B2240] mt-1">7 Money Mistakes to Avoid in Your 20s</h2>
+      <p class="text-xs text-slate-600 mt-2">Build an emergency buffer and avoid high-APR revolving traps.</p>
+    </a>
+  </main>
+
+  <div id="slot-footer"></div>
+  <script>
+    async function loadShared(id, path) { const r = await fetch(path); if (r.ok) document.getElementById(id).innerHTML = await r.text(); }
+    loadShared('slot-header', 'components/header.html');
+    loadShared('slot-footer', 'components/footer.html');
+  </script>
+</body>
+</html>
