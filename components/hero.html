@@ -1,0 +1,81 @@
+<section class="relative overflow-hidden bg-[#0B2240] text-white">
+  <img
+    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1800&q=85"
+    alt="Financial confidence with Zevora Finance"
+    class="absolute inset-0 w-full h-full object-cover object-right select-none pointer-events-none"
+  />
+  <div
+    class="absolute inset-0 pointer-events-none"
+    style="background: linear-gradient(90deg, rgba(11, 34, 64, 0.94) 0%, rgba(11, 34, 64, 0.80) 44%, rgba(11, 34, 64, 0.18) 72%, rgba(11, 34, 64, 0.02) 100%);"
+  ></div>
+  <div
+    class="hidden md:block absolute inset-y-0 left-0 w-[50%] backdrop-blur-[3px] pointer-events-none"
+    style="-webkit-mask-image: linear-gradient(to right, black 65%, transparent 100%); mask-image: linear-gradient(to right, black 65%, transparent 100%);"
+  ></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 lg:py-11">
+    <div class="grid lg:grid-cols-12 gap-6 items-end">
+      <div class="lg:col-span-7 space-y-4">
+        <div>
+          <p class="text-[#00E07A] font-bold text-[11px] tracking-wider uppercase mb-1.5">
+            YOUR FINANCIAL FREEDOM STARTS HERE
+          </p>
+          <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.12] tracking-tight mb-2.5">
+            Build Your <span class="text-[#00E07A]">Credit</span>. Get <span class="text-[#00E07A]">Cash</span><br/>
+            When You Need It.
+          </h1>
+          <p class="text-slate-200 text-xs sm:text-sm max-w-lg leading-relaxed">
+            Compare the best credit builder apps, secured cards and cash advance apps in the USA.
+          </p>
+        </div>
+
+        <!-- Compact Left Find Box -->
+        <div id="finder-box" class="bg-white/95 text-slate-900 rounded-xl shadow-lg p-3.5 sm:p-4 border border-slate-200 max-w-xl">
+          <div class="flex items-center gap-2 mb-2.5">
+            <span class="w-6 h-6 rounded-md bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[#00A859] text-xs font-bold">🛡️</span>
+            <h2 class="font-extrabold text-xs sm:text-sm text-[#0B2240]">Find the Best App for You</h2>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-2.5 items-end">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Credit score?</label>
+              <select id="credit-select" class="w-full h-9 px-2.5 rounded-lg border border-slate-300 text-xs text-slate-700 bg-white">
+                <option value="low">Below 580 (Poor)</option>
+                <option value="fair">580 – 669 (Fair)</option>
+                <option value="good">670+ (Good)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Cash needed?</label>
+              <select id="cash-select" class="w-full h-9 px-2.5 rounded-lg border border-slate-300 text-xs text-slate-700 bg-white">
+                <option value="none">Credit only</option>
+                <option value="small">$50 – $250</option>
+                <option value="medium">$250 – $500+</option>
+              </select>
+            </div>
+
+            <button onclick="recommendApp()" class="w-full h-9 bg-[#00A859] hover:bg-[#008F4C] text-white font-bold text-xs rounded-lg transition flex items-center justify-center gap-1">
+              <span>Get Results</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <div id="finder-result" class="hidden mt-2.5 pt-2.5 border-t border-slate-200 flex items-center justify-between gap-2 bg-emerald-50/80 px-3 py-2 rounded-lg">
+            <p id="finder-text" class="text-xs font-semibold text-[#0B2240]"></p>
+            <a href="#comparison" class="text-[11px] font-bold text-white bg-[#0B2240] px-3 py-1 rounded">Compare →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden lg:flex lg:col-span-5 justify-end items-end pb-1">
+        <div class="bg-[#0B2240]/65 border border-white/15 rounded-xl px-4 py-3 text-right">
+          <p class="text-white font-bold text-sm leading-snug">
+            Better Credit Scores<br/>
+            <span class="text-[#00E07A]">More Opportunities</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
