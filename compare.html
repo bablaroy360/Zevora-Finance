@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compare Financial Apps Side by Side — Zevora Finance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>html, body { max-width: 100%; overflow-x: hidden; font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F3F6FA; color: #0F172A; }</style>
+</head>
+<body class="antialiased">
+  <div id="slot-header"></div>
+
+  <!-- Left-Aligned Back to Home Bar -->
+  <div class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex justify-start">
+      <a href="index.html" class="text-xs font-bold text-[#1D63DC] hover:text-[#0B2240]">← Back to Home</a>
+    </div>
+  </div>
+
+  <section class="bg-[#0B2240] text-white py-9">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-2xl sm:text-4xl font-extrabold">Side-by-Side App Comparison</h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5">Filter by category to compare fees, limits, and credit requirements.</p>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap gap-2 mb-5">
+        <button onclick="filterRows('all')" class="px-3.5 py-1.5 rounded-lg bg-[#0B2240] text-white text-xs font-bold">All Apps</button>
+        <button onclick="filterRows('credit')" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Credit Builders</button>
+        <button onclick="filterRows('cash')" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Cash Advance</button>
+      </div>
+
+      <div class="w-full overflow-x-auto">
+        <table class="w-full min-w-[620px] text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 font-bold">
+              <th class="py-3 px-3">App Name</th>
+              <th class="py-3 px-3">Category</th>
+              <th class="py-3 px-3">Monthly Cost</th>
+              <th class="py-3 px-3">Limit / Amount</th>
+              <th class="py-3 px-3">APR</th>
+              <th class="py-3 px-3">Credit Check</th>
+            </tr>
+          </thead>
+          <tbody id="compare-tbody" class="divide-y divide-slate-100">
+            <tr data-cat="credit"><td class="py-3.5 px-3 font-extrabold">Kikoff</td><td class="py-3.5 px-3">Credit Builder</td><td class="py-3.5 px-3">$5 – $35</td><td class="py-3.5 px-3">$750 – $3,500</td><td class="py-3.5 px-3 text-[#00A859] font-bold">0%</td><td class="py-3.5 px-3">No Hard Pull</td></tr>
+            <tr data-cat="credit"><td class="py-3.5 px-3 font-extrabold">Self</td><td class="py-3.5 px-3">Credit Builder</td><td class="py-3.5 px-3">$25 – $150</td><td class="py-3.5 px-3">$600 – $3,600</td><td class="py-3.5 px-3">15.51–15.92%</td><td class="py-3.5 px-3">No Hard Pull</td></tr>
+            <tr data-cat="credit"><td class="py-3.5 px-3 font-extrabold">Chime</td><td class="py-3.5 px-3">Secured Card</td><td class="py-3.5 px-3">$0</td><td class="py-3.5 px-3">Deposit-based</td><td class="py-3.5 px-3 text-[#00A859] font-bold">0%</td><td class="py-3.5 px-3">No Credit Check</td></tr>
+            <tr data-cat="cash"><td class="py-3.5 px-3 font-extrabold">EarnIn</td><td class="py-3.5 px-3">Cash Advance</td><td class="py-3.5 px-3">$0 (Optional tip)</td><td class="py-3.5 px-3">Up to $750</td><td class="py-3.5 px-3 text-[#00A859] font-bold">0%</td><td class="py-3.5 px-3">No Credit Check</td></tr>
+            <tr data-cat="cash"><td class="py-3.5 px-3 font-extrabold">Brigit</td><td class="py-3.5 px-3">Cash Advance</td><td class="py-3.5 px-3">$8.99 – $14.99</td><td class="py-3.5 px-3">Up to $250</td><td class="py-3.5 px-3 text-[#00A859] font-bold">0%</td><td class="py-3.5 px-3">No Credit Check</td></tr>
+            <tr data-cat="cash"><td class="py-3.5 px-3 font-extrabold">Dave</td><td class="py-3.5 px-3">Cash Advance</td><td class="py-3.5 px-3">$1/mo</td><td class="py-3.5 px-3">Up to $500</td><td class="py-3.5 px-3 text-[#00A859] font-bold">0%</td><td class="py-3.5 px-3">No Credit Check</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div id="slot-footer"></div>
+  <script>
+    async function loadShared(id, path) { const r = await fetch(path); if (r.ok) document.getElementById(id).innerHTML = await r.text(); }
+    loadShared('slot-header', 'components/header.html');
+    loadShared('slot-footer', 'components/footer.html');
+    function filterRows(cat) {
+      document.querySelectorAll('#compare-tbody tr').forEach(tr => {
+        tr.style.display = (cat === 'all' || tr.dataset.cat === cat) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
