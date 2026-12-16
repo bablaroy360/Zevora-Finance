@@ -1,45 +1,88 @@
-<header class="bg-white border-b border-slate-200 sticky top-0 z-50 w-full">
-  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-    <!-- Brand Logo -->
-    <a href="index.html" class="flex items-center gap-2 min-w-0">
-      <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#0B2240] flex items-center justify-center shadow-sm shrink-0">
-        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#00C86B]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+<!-- Top Utility Strip -->
+<div class="bg-[#081A2B] text-slate-300 text-[11px] border-b border-white/10">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 truncate">
+      <span class="text-[#0EA783] font-bold">●</span>
+      <span class="truncate">Trusted Financial Guidance for a Wealthier Tomorrow</span>
+    </div>
+    <div class="hidden md:flex items-center gap-4 shrink-0">
+      <a href="about.html" class="hover:text-white transition">About</a>
+      <a href="contact.html" class="hover:text-white transition">Contact</a>
+      <a href="editorial-policy.html" class="hover:text-white transition">Editorial Policy</a>
+    </div>
+  </div>
+</div>
+
+<!-- Main Sticky Header (76px Height) -->
+<header class="bg-white border-b border-[#E5EAF0] sticky top-0 z-50">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 min-h-[76px] py-2.5 flex items-center justify-between gap-3">
+
+    <!-- Left Logo: ZevoraFinance -->
+    <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+      <div class="w-10 h-10 rounded-xl bg-[#0C2238] flex items-center justify-center shadow-xs">
+        <svg class="w-6 h-6 text-[#0EA783]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4" />
         </svg>
       </div>
-      <div class="leading-tight min-w-0">
-        <div class="text-base sm:text-lg font-extrabold tracking-tight text-[#0B2240] truncate">
-          Zevora <span class="text-[#00A859]">Finance</span>
+      <div class="leading-tight">
+        <div class="text-lg sm:text-xl font-extrabold tracking-tight text-[#0C2238]">
+          Zevora<span class="text-[#0EA783]">Finance</span>
         </div>
-        <p class="hidden sm:block text-[9px] text-slate-500 font-medium truncate">
-          Better Credit • More Options • A Brighter Future
+        <p class="hidden sm:block text-[10px] text-[#718096] font-medium">
+          Build Wealth. Invest With Confidence.
         </p>
       </div>
     </a>
 
-    <!-- Desktop Menu (Each item opens its own dedicated page) -->
-    <nav class="hidden xl:flex items-center gap-5 text-[13px] font-semibold text-slate-700 whitespace-nowrap">
-      <a href="index.html" class="hover:text-[#00A859] transition">Home</a>
-      <a href="credit-builders.html" class="hover:text-[#00A859] transition">Credit Builder</a>
-      <a href="cash-advance.html" class="hover:text-[#00A859] transition">Cash Advance</a>
-      <a href="compare.html" class="hover:text-[#00A859] transition">Compare</a>
-      <a href="guides.html" class="hover:text-[#00A859] transition">Guides</a>
-      <a href="calculators.html" class="hover:text-[#00A859] transition">Calculators</a>
-      <a href="blog.html" class="hover:text-[#00A859] transition">Blog</a>
-      <a href="about.html" class="hover:text-[#00A859] transition">About</a>
+    <!-- Center Navigation with Mega Dropdowns -->
+    <nav class="hidden xl:flex items-center gap-5 text-[13px] font-semibold text-[#25384A] whitespace-nowrap">
+      <a href="index.html" class="text-[#0EA783] font-bold">Home</a>
+
+      <!-- Investing Mega Menu -->
+      <div class="relative group">
+        <button type="button" class="inline-flex items-center gap-1 py-2 hover:text-[#0EA783] transition">
+          <span>Investing</span>
+          <span class="text-[10px]">⌄</span>
+        </button>
+        <div class="hidden group-hover:block hover:block absolute left-0 top-full w-[440px] bg-white border border-[#E5EAF0] rounded-xl shadow-xl p-4 z-50">
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="space-y-1.5">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#718096] px-2">Investment Assets</div>
+              <a href="investing.html#stocks" class="block px-2.5 py-1.5 rounded-lg hover:bg-[#F4F7FA] font-semibold text-[#0C2238]">Stocks & ETFs</a>
+              <a href="investing.html#real-estate" class="block px-2.5 py-1.5 rounded-lg hover:bg-[#F4F7FA] font-semibold text-[#0C2238]">Real Estate</a>
+              <a href="investing.html#crypto" class="block px-2.5 py-1.5 rounded-lg hover:bg-[#F4F7FA] font-semibold text-[#0C2238]">Cryptocurrency</a>
+              <a href="investing.html#gold" class="block px-2.5 py-1.5 rounded-lg hover:bg-[#F4F7FA] font-semibold text-[#0C2238]">Gold & Bonds</a>
+            </div>
+            <div class="space-y-1.5 border-l border-[#E5EAF0] pl-3">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#0EA783] px-2">Strategies</div>
+              <a href="guides.html" class="block px-2.5 py-1.5 rounded-lg hover:bg-[#E2F5EE] font-semibold text-[#25384A]">Long-Term Investing</a>
+              <a href="guides.html" class="block px-2.5 py-1.5 rounded-lg hover:bg-[#E2F5EE] font-semibold text-[#25384A]">Dividend & Portfolio</a>
+              <a href="calculators.html" class="block px-2.5 py-1.5 rounded-lg hover:bg-[#E2F5EE] font-semibold text-[#25384A]">Risk & Return Tools</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="markets.html" class="hover:text-[#0EA783] transition">Markets</a>
+      <a href="compare.html" class="hover:text-[#0EA783] transition">Comparisons</a>
+      <a href="platforms.html" class="hover:text-[#0EA783] transition">Platforms</a>
+      <a href="calculators.html" class="hover:text-[#0EA783] transition">Tools</a>
+      <a href="guides.html" class="hover:text-[#0EA783] transition">Guides</a>
+      <a href="blog.html" class="hover:text-[#0EA783] transition">Blog</a>
     </nav>
 
-    <!-- Desktop CTA + Mobile Hamburger Button -->
+    <!-- Right Search + Mobile Hamburger -->
     <div class="flex items-center gap-2 shrink-0">
-      <a href="compare.html" class="hidden sm:inline-flex bg-[#00A859] hover:bg-[#008F4C] text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition whitespace-nowrap">
-        Find Best App
-      </a>
-      <button
-        type="button"
-        aria-label="Toggle Menu"
-        onclick="document.getElementById('mobile-nav-drawer').classList.toggle('hidden')"
-        class="xl:hidden inline-flex items-center justify-center p-2 rounded-lg border border-slate-200 text-[#0B2240] hover:bg-slate-100"
-      >
+      <form onsubmit="event.preventDefault(); const q = document.getElementById('header-search-input')?.value || ''; window.location.href = 'blog.html?q=' + encodeURIComponent(q);"
+        class="hidden md:flex items-center bg-[#F4F7FA] border border-[#E5EAF0] rounded-full h-10 px-3.5 w-52 lg:w-60 focus-within:border-[#0EA783]">
+        <input id="header-search-input" type="text" placeholder="Search articles, tools..."
+          class="bg-transparent w-full text-xs text-[#25384A] placeholder-[#718096] focus:outline-none" />
+        <button type="submit" aria-label="Search" class="text-[#25384A] hover:text-[#0EA783] text-xs font-bold">🔍</button>
+      </form>
+
+      <button type="button" aria-label="Open Menu"
+        onclick="document.getElementById('zevora-mobile-menu').classList.toggle('hidden')"
+        class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#E5EAF0] text-[#0C2238] hover:bg-[#F4F7FA]">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
@@ -48,14 +91,15 @@
   </div>
 
   <!-- Mobile Dropdown Menu -->
-  <div id="mobile-nav-drawer" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 text-sm font-semibold text-slate-700 shadow-lg">
-    <a href="index.html" class="block py-2 px-2 rounded-lg hover:bg-slate-50">Home</a>
-    <a href="credit-builders.html" class="block py-2 px-2 rounded-lg hover:bg-slate-50">Credit Builder Apps</a>
-    <a href="cash-advance.html" class="block py-2 px-2 rounded-lg hover:bg-slate-50">Cash Advance Apps</a>
-    <a href="compare.html" class="block py-2 px-2 rounded-lg hover:bg-slate-50">Compare Apps</a>
-    <a href="guides.html" class="block py-2 px-2 rounded-lg hover:bg-slate-50">Guides</a>
-    <a href="calculators.html" class="block py-2 px-2 rounded-lg hover:bg-slate-50">Calculators</a>
-    <a href="blog.html" class="block py-2 px-2 rounded-lg hover:bg-slate-50">Blog</a>
-    <a href="about.html" class="block py-2 px-2 rounded-lg hover:bg-slate-50">About</a>
+  <div id="zevora-mobile-menu" class="hidden xl:hidden bg-white border-t border-[#E5EAF0] px-4 py-3 space-y-1 text-sm font-semibold text-[#25384A]">
+    <a href="index.html" class="block py-2 px-2.5 rounded-lg text-[#0EA783] bg-[#E2F5EE]/50">Home</a>
+    <a href="investing.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">Investing</a>
+    <a href="markets.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">Markets</a>
+    <a href="compare.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">Comparisons</a>
+    <a href="platforms.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">Platforms</a>
+    <a href="calculators.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">Tools & Calculators</a>
+    <a href="guides.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">Guides</a>
+    <a href="blog.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">Blog</a>
+    <a href="about.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">About</a>
   </div>
 </header>
