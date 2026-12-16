@@ -3,56 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zevora Finance — Build Your Credit & Get Cash When You Need It</title>
-  <meta name="description" content="Compare the best credit builder apps, secured cards, and cash advance apps in the USA at Zevora Finance." />
+  <title>ZevoraFinance — Build Wealth. Invest With Confidence.</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    html, body { max-width: 100%; overflow-x: hidden; font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F3F6FA; color: #0F172A; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F4F7FA;
+      color: #25384A;
+    }
   </style>
 </head>
-<body class="antialiased">
+<body data-page="index" class="antialiased">
+
+  <!-- Header -->
   <div id="slot-header"></div>
+
+  <!-- Hero -->
   <div id="slot-hero"></div>
 
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-7 sm:py-9">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
-      <div class="lg:col-span-8 space-y-6 sm:space-y-7 min-w-0">
-        <div id="slot-body-1" class="space-y-6 sm:space-y-7 min-w-0"></div>
-        <div id="slot-body-2" class="space-y-6 sm:space-y-7 min-w-0"></div>
+  <!-- Main Content + Right Sidebar Layout -->
+  <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Main Column (8 Columns): Individual Section Slots -->
+      <div class="lg:col-span-8 space-y-6 min-w-0">
+        <div id="sec-01"></div>
+        <div id="sec-02"></div>
+        <div id="sec-03"></div>
+        <div id="sec-04"></div>
+        <div id="sec-05"></div>
       </div>
-      <aside id="slot-sidebar" class="lg:col-span-4 space-y-6 lg:sticky lg:top-20 self-start min-w-0"></aside>
+
+      <!-- Right Sidebar Column (4 Columns) -->
+      <aside class="lg:col-span-4 space-y-6 min-w-0">
+        <div id="slot-sidebar"></div>
+      </aside>
+
     </div>
   </main>
 
+  <!-- Footer -->
   <div id="slot-footer"></div>
 
   <script>
-    async function loadPart(id, path) {
-      const res = await fetch(path);
-      if (res.ok) document.getElementById(id).innerHTML = await res.text();
+    async function loadComponent(slotId, filePath) {
+      const el = document.getElementById(slotId);
+      if (!el) return;
+      try {
+        const res = await fetch(filePath);
+        if (res.ok) {
+          el.innerHTML = await res.text();
+        }
+      } catch (err) {
+        console.warn('Skipped missing section:', filePath);
+      }
     }
-    Promise.all([
-      loadPart('slot-header', 'components/header.html'),
-      loadPart('slot-hero', 'components/hero.html'),
-      loadPart('slot-body-1', 'components/body-part-1.html'),
-      loadPart('slot-body-2', 'components/body-part-2.html'),
-      loadPart('slot-sidebar', 'components/sidebar.html'),
-      loadPart('slot-footer', 'components/footer.html')
-    ]);
 
-    function recommendApp() {
-      const credit = document.getElementById('credit-select')?.value;
-      const cash = document.getElementById('cash-select')?.value;
-      const box = document.getElementById('finder-result');
-      const text = document.getElementById('finder-text');
-      if (!box || !text) return;
-      box.classList.remove('hidden');
-      if (cash === 'medium') text.textContent = 'Top Match: Brigit & EarnIn — Up to $250–$500 before payday.';
-      else if (cash === 'small') text.textContent = 'Top Match: EarnIn & Dave — Fast $50–$100 cash advance.';
-      else if (credit === 'low') text.textContent = 'Top Match: Kikoff ($5/mo) — No hard credit pull.';
-      else text.textContent = 'Top Match: Self Credit Builder & Chime.';
-    }
+    // Core Layout
+    loadComponent('slot-header', 'components/header.html');
+    loadComponent('slot-hero', 'components/hero.html');
+    loadComponent('slot-sidebar', 'components/sidebar.html');
+    loadComponent('slot-footer', 'components/footer.html');
+
+    // Individual Body Sections (Add one by one)
+    loadComponent('sec-01', 'components/sec-01-categories.html');
+    loadComponent('sec-02', 'components/sec-02-featured.html');
+    loadComponent('sec-03', 'components/sec-03-calculators.html');
+    loadComponent('sec-04', 'components/sec-04-comparisons.html');
+    loadComponent('sec-05', 'components/sec-05-articles.html');
   </script>
+
 </body>
 </html>
