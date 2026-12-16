@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Calculators | Zevora Finance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#F3F6FA] text-slate-900 font-sans">
+  <header class="bg-white border-b border-slate-200 h-20 flex items-center px-6 justify-between">
+    <a href="index.html" class="text-xl font-extrabold text-[#0B2240]">Zevora <span class="text-[#00A859]">Finance</span></a>
+    <a href="index.html" class="text-sm font-bold text-[#1D63DC]">← Back to Home</a>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10 space-y-8">
+    <h1 class="text-3xl font-extrabold text-[#0B2240]">Interactive Financial Calculators</h1>
+
+    <!-- Credit Utilization Calculator -->
+    <div id="utilization" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+      <h2 class="text-xl font-bold text-[#0B2240] mb-2">Credit Utilization Calculator</h2>
+      <p class="text-xs text-slate-500 mb-4">Keep your utilization below 30% (ideally under 10%) for the best credit score impact.</p>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold mb-1">Total Credit Card Balances ($)</label>
+          <input id="bal" type="number" value="450" class="w-full border rounded-lg p-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Total Credit Limits ($)</label>
+          <input id="lim" type="number" value="3000" class="w-full border rounded-lg p-2.5 text-sm" />
+        </div>
+      </div>
+      <button onclick="calcUtil()" class="mt-4 bg-[#00A859] text-white font-bold text-xs px-5 py-2.5 rounded-lg">Calculate Ratio</button>
+      <p id="util-out" class="mt-3 text-sm font-bold text-[#0B2240]"></p>
+    </div>
+
+    <!-- Loan APR Calculator -->
+    <div id="loan-apr" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+      <h2 class="text-xl font-bold text-[#0B2240] mb-2">Monthly Loan Payment Calculator</h2>
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-bold mb-1">Loan Amount ($)</label>
+          <input id="loan-amt" type="number" value="2000" class="w-full border rounded-lg p-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Annual APR (%)</label>
+          <input id="loan-rate" type="number" value="15.5" class="w-full border rounded-lg p-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Term (Months)</label>
+          <input id="loan-mo" type="number" value="24" class="w-full border rounded-lg p-2.5 text-sm" />
+        </div>
+      </div>
+      <button onclick="calcLoan()" class="mt-4 bg-[#1D63DC] text-white font-bold text-xs px-5 py-2.5 rounded-lg">Estimate Payment</button>
+      <p id="loan-out" class="mt-3 text-sm font-bold text-[#0B2240]"></p>
+    </div>
+  </main>
+
+  <script>
+    function calcUtil() {
+      const b = parseFloat(document.getElementById('bal').value) || 0;
+      const l = parseFloat(document.getElementById('lim').value) || 1;
+      const pct = ((b / l) * 100).toFixed(1);
+      document.getElementById('util-out').textContent = `Your Credit Utilization is ${pct}% (${pct <= 10 ? 'Excellent' : pct <= 30 ? 'Good' : 'High — consider paying down'}).`;
+    }
+    function calcLoan() {
+      const p = parseFloat(document.getElementById('loan-amt').value) || 0;
+      const r = ((parseFloat(document.getElementById('loan-rate').value) || 0) / 100) / 12;
+      const n = parseFloat(document.getElementById('loan-mo').value) || 1;
+      const m = r === 0 ? p / n : (p * r) / (1 - Math.pow(1 + r, -n));
+      document.getElementById('loan-out').textContent = `Estimated Monthly Payment: $${m.toFixed(2)}/mo`;
+    }
+  </script>
+</body>
+</html>
