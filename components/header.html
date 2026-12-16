@@ -9,12 +9,25 @@
     color: #0EA783;
     background-color: #F4F7FA;
   }
-  .zv-nav-link.zv-active {
+  /* Pure CSS Active Indicator based on body data-page */
+  body[data-page="index"] .zv-nav-link[data-nav="index"],
+  body[data-page="investing"] .zv-nav-link[data-nav="investing"],
+  body[data-page="compare"] .zv-nav-link[data-nav="compare"],
+  body[data-page="calculators"] .zv-nav-link[data-nav="calculators"],
+  body[data-page="guides"] .zv-nav-link[data-nav="guides"],
+  body[data-page="blog"] .zv-nav-link[data-nav="blog"],
+  body[data-page="about"] .zv-nav-link[data-nav="about"] {
     color: #087F64 !important;
     background-color: #E2F5EE !important;
-    font-weight: 800;
+    font-weight: 800 !important;
   }
-  .zv-nav-link.zv-active::after {
+  body[data-page="index"] .zv-nav-link[data-nav="index"]::after,
+  body[data-page="investing"] .zv-nav-link[data-nav="investing"]::after,
+  body[data-page="compare"] .zv-nav-link[data-nav="compare"]::after,
+  body[data-page="calculators"] .zv-nav-link[data-nav="calculators"]::after,
+  body[data-page="guides"] .zv-nav-link[data-nav="guides"]::after,
+  body[data-page="blog"] .zv-nav-link[data-nav="blog"]::after,
+  body[data-page="about"] .zv-nav-link[data-nav="about"]::after {
     content: "";
     position: absolute;
     left: 10px;
@@ -23,6 +36,20 @@
     height: 3px;
     border-radius: 999px;
     background: linear-gradient(90deg, #0EA783, #C6A66B);
+  }
+
+  /* Mobile Active Indicator */
+  body[data-page="index"] .zv-mobile-link[data-nav="index"],
+  body[data-page="investing"] .zv-mobile-link[data-nav="investing"],
+  body[data-page="compare"] .zv-mobile-link[data-nav="compare"],
+  body[data-page="calculators"] .zv-mobile-link[data-nav="calculators"],
+  body[data-page="guides"] .zv-mobile-link[data-nav="guides"],
+  body[data-page="blog"] .zv-mobile-link[data-nav="blog"],
+  body[data-page="about"] .zv-mobile-link[data-nav="about"] {
+    background-color: #E2F5EE !important;
+    color: #087F64 !important;
+    font-weight: 800 !important;
+    border-left: 4px solid #0EA783;
   }
 </style>
 
@@ -34,14 +61,14 @@
       <span class="truncate">Trusted Financial Guidance for a Wealthier Tomorrow</span>
     </div>
     <div class="hidden md:flex items-center gap-4 shrink-0">
-      <a href="about.html" data-nav="about" class="hover:text-white transition">About</a>
-      <a href="contact.html" data-nav="contact" class="hover:text-white transition">Contact</a>
-      <a href="editorial-policy.html" data-nav="editorial-policy" class="hover:text-white transition">Editorial Policy</a>
+      <a href="about.html" class="hover:text-white transition">About</a>
+      <a href="contact.html" class="hover:text-white transition">Contact</a>
+      <a href="editorial-policy.html" class="hover:text-white transition">Editorial Policy</a>
     </div>
   </div>
 </div>
 
-<!-- Main Sticky Header (Menu Shifted Closer to Left Logo) -->
+<!-- Main Sticky Header -->
 <header id="zv-main-header" class="bg-white border-b border-[#E5EAF0] sticky top-0 z-50">
   <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 min-h-[76px] py-2.5 flex items-center justify-between lg:justify-start gap-4 lg:gap-8">
 
@@ -62,11 +89,11 @@
       </div>
     </a>
 
-    <!-- Left-Aligned Main Menu (Only Investing has 6 Sub-Menus) -->
+    <!-- Left-Aligned Main Menu -->
     <nav class="hidden lg:flex items-center gap-2 text-[13px] font-semibold text-[#25384A] whitespace-nowrap">
       <a href="index.html" data-nav="index" class="zv-nav-link">Home</a>
 
-      <!-- Investing with 6 Investment Platform Sub-Menus -->
+      <!-- Investing with 6 Sub-Menus -->
       <div class="relative group">
         <a href="investing.html" data-nav="investing" class="zv-nav-link inline-flex items-center gap-1">
           <span>Investing</span>
@@ -74,24 +101,12 @@
         </a>
         <div class="hidden group-hover:block hover:block absolute left-0 top-full pt-2 w-64 z-50">
           <div class="bg-white border border-[#E5EAF0] rounded-xl shadow-xl p-2 space-y-1 text-xs">
-            <a href="investing.html#stock-brokers" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">
-              📈 Stock Brokers
-            </a>
-            <a href="investing.html#etfs" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">
-              📊 ETFs & Index Funds
-            </a>
-            <a href="investing.html#real-estate" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">
-              🏢 Real Estate & REITs
-            </a>
-            <a href="investing.html#crypto" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">
-              🪙 Cryptocurrency Exchanges
-            </a>
-            <a href="investing.html#gold" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">
-              🥇 Gold & Precious Metals
-            </a>
-            <a href="investing.html#bonds" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">
-              🏦 High-Yield Bonds & CDs
-            </a>
+            <a href="investing.html#stock-brokers" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">📈 Stock Brokers</a>
+            <a href="investing.html#etfs" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">📊 ETFs & Index Funds</a>
+            <a href="investing.html#real-estate" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">🏢 Real Estate & REITs</a>
+            <a href="investing.html#crypto" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">🪙 Cryptocurrency Exchanges</a>
+            <a href="investing.html#gold" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">🥇 Gold & Precious Metals</a>
+            <a href="investing.html#bonds" class="block px-3 py-2 rounded-lg hover:bg-[#E2F5EE] hover:text-[#087F64] text-[#0C2238] font-semibold transition">🏦 High-Yield Bonds & CDs</a>
           </div>
         </div>
       </div>
@@ -132,23 +147,3 @@
     <a href="about.html" data-nav="about" class="zv-mobile-link block py-2 px-3 rounded-lg">About</a>
   </div>
 </header>
-
-<script>
-  (function highlightActiveMenu() {
-    let slug = (window.location.pathname || '').split('/').filter(Boolean).pop() || 'index';
-    slug = slug.replace(/\.html$/i, '').toLowerCase();
-    if (slug === 'article') slug = 'blog';
-
-    document.querySelectorAll('.zv-nav-link').forEach(link => {
-      if (link.getAttribute('data-nav') === slug) {
-        link.classList.add('zv-active');
-      }
-    });
-
-    document.querySelectorAll('.zv-mobile-link').forEach(link => {
-      if (link.getAttribute('data-nav') === slug) {
-        link.classList.add('bg-[#E2F5EE]', 'text-[#087F64]', 'font-extrabold', 'border-l-4', 'border-[#0EA783]');
-      }
-    });
-  })();
-</script>
