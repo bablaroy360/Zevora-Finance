@@ -1,105 +1,121 @@
-<!-- Top Utility Strip -->
-<div class="bg-[#081A2B] text-slate-300 text-[11px] border-b border-white/10">
-  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-3">
-    <div class="flex items-center gap-2 truncate">
-      <span class="text-[#0EA783] font-bold">●</span>
-      <span class="truncate">Trusted Financial Guidance for a Wealthier Tomorrow</span>
-    </div>
-    <div class="hidden md:flex items-center gap-4 shrink-0">
-      <a href="about.html" class="hover:text-white transition">About</a>
-      <a href="contact.html" class="hover:text-white transition">Contact</a>
-      <a href="editorial-policy.html" class="hover:text-white transition">Editorial Policy</a>
-    </div>
-  </div>
-</div>
+<section class="relative overflow-hidden bg-[#0C2238] text-white border-b border-[#153650]">
+  <!-- Subtle Background Visual -->
+  <img
+    src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1800&q=85"
+    alt="Wealth growth and financial planning"
+    class="absolute inset-0 w-full h-full object-cover object-right opacity-25 select-none pointer-events-none"
+  />
+  <div
+    class="absolute inset-0 pointer-events-none"
+    style="background: linear-gradient(90deg, #0C2238 0%, rgba(12, 34, 56, 0.94) 52%, rgba(21, 54, 80, 0.78) 100%);"
+  ></div>
 
-<!-- Main Sticky Header (76px Height) -->
-<header class="bg-white border-b border-[#E5EAF0] sticky top-0 z-50">
-  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 min-h-[76px] py-2.5 flex items-center justify-between gap-3">
+  <div class="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
-    <!-- Left Logo: ZevoraFinance -->
-    <a href="index.html" class="flex items-center gap-2.5 shrink-0">
-      <div class="w-10 h-10 rounded-xl bg-[#0C2238] flex items-center justify-center shadow-xs">
-        <svg class="w-6 h-6 text-[#0EA783]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4" />
-        </svg>
-      </div>
-      <div class="leading-tight">
-        <div class="text-lg sm:text-xl font-extrabold tracking-tight text-[#0C2238]">
-          Zevora<span class="text-[#0EA783]">Finance</span>
+      <!-- Left Column: Badge, Headline, Search & 3 Trust Badges -->
+      <div class="lg:col-span-7 space-y-5 min-w-0">
+        <div>
+          <span class="inline-block bg-[#0EA783]/20 border border-[#0EA783]/40 text-[#34D399] font-extrabold text-[11px] tracking-wider uppercase px-3 py-1 rounded-md mb-3">
+            INVESTMENT & WEALTH GUIDE
+          </span>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[48px] font-extrabold leading-[1.12] tracking-tight text-white">
+            Build Wealth.<br/>
+            Invest With <span class="text-[#0EA783]">Confidence.</span>
+          </h1>
+
+          <p class="text-[#D0DCE7] text-sm sm:text-base max-w-xl mt-3 leading-relaxed">
+            Explore investment opportunities, compare financial products and get expert guidance for your financial future.
+          </p>
         </div>
-        <p class="hidden sm:block text-[10px] text-[#718096] font-medium">
-          Build Wealth. Invest With Confidence.
-        </p>
-      </div>
-    </a>
 
-    <!-- Center Navigation with Mega Dropdowns -->
-    <nav class="hidden xl:flex items-center gap-5 text-[13px] font-semibold text-[#25384A] whitespace-nowrap">
-      <a href="index.html" class="text-[#0EA783] font-bold">Home</a>
+        <!-- Search Input + Green Button -->
+        <form
+          onsubmit="event.preventDefault(); const val = document.getElementById('hero-search-input')?.value || ''; window.location.href = 'blog.html?q=' + encodeURIComponent(val);"
+          class="bg-white rounded-xl p-1.5 shadow-lg max-w-xl flex items-center gap-2"
+        >
+          <div class="flex items-center gap-2.5 pl-3 flex-1 min-w-0">
+            <svg class="w-4 h-4 text-[#718096] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+            </svg>
+            <input
+              id="hero-search-input"
+              type="text"
+              placeholder="Search investment guides, calculators..."
+              class="w-full h-10 bg-transparent text-xs sm:text-sm text-[#25384A] placeholder-[#718096] focus:outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            class="h-10 px-5 sm:px-6 rounded-lg bg-[#0EA783] hover:bg-[#087F64] text-white font-bold text-xs sm:text-sm transition shrink-0"
+          >
+            Search
+          </button>
+        </form>
 
-      <!-- Investing Mega Menu -->
-      <div class="relative group">
-        <button type="button" class="inline-flex items-center gap-1 py-2 hover:text-[#0EA783] transition">
-          <span>Investing</span>
-          <span class="text-[10px]">⌄</span>
-        </button>
-        <div class="hidden group-hover:block hover:block absolute left-0 top-full w-[440px] bg-white border border-[#E5EAF0] rounded-xl shadow-xl p-4 z-50">
-          <div class="grid grid-cols-2 gap-3 text-xs">
-            <div class="space-y-1.5">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-[#718096] px-2">Investment Assets</div>
-              <a href="investing.html#stocks" class="block px-2.5 py-1.5 rounded-lg hover:bg-[#F4F7FA] font-semibold text-[#0C2238]">Stocks & ETFs</a>
-              <a href="investing.html#real-estate" class="block px-2.5 py-1.5 rounded-lg hover:bg-[#F4F7FA] font-semibold text-[#0C2238]">Real Estate</a>
-              <a href="investing.html#crypto" class="block px-2.5 py-1.5 rounded-lg hover:bg-[#F4F7FA] font-semibold text-[#0C2238]">Cryptocurrency</a>
-              <a href="investing.html#gold" class="block px-2.5 py-1.5 rounded-lg hover:bg-[#F4F7FA] font-semibold text-[#0C2238]">Gold & Bonds</a>
+        <!-- 3 Trust Badges (No Back Button) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 max-w-xl">
+          <div class="flex items-center gap-2.5 bg-white/[0.06] border border-white/10 rounded-xl px-3 py-2.5">
+            <span class="w-8 h-8 rounded-lg bg-[#0EA783]/20 text-[#34D399] flex items-center justify-center shrink-0 font-bold">👥</span>
+            <div class="leading-tight">
+              <div class="text-xs sm:text-sm font-extrabold text-white">500K+</div>
+              <div class="text-[11px] text-[#D0DCE7]">Monthly Readers</div>
             </div>
-            <div class="space-y-1.5 border-l border-[#E5EAF0] pl-3">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-[#0EA783] px-2">Strategies</div>
-              <a href="guides.html" class="block px-2.5 py-1.5 rounded-lg hover:bg-[#E2F5EE] font-semibold text-[#25384A]">Long-Term Investing</a>
-              <a href="guides.html" class="block px-2.5 py-1.5 rounded-lg hover:bg-[#E2F5EE] font-semibold text-[#25384A]">Dividend & Portfolio</a>
-              <a href="calculators.html" class="block px-2.5 py-1.5 rounded-lg hover:bg-[#E2F5EE] font-semibold text-[#25384A]">Risk & Return Tools</a>
+          </div>
+
+          <div class="flex items-center gap-2.5 bg-white/[0.06] border border-white/10 rounded-xl px-3 py-2.5">
+            <span class="w-8 h-8 rounded-lg bg-[#C6A66B]/20 text-[#FBBF24] flex items-center justify-center shrink-0 font-bold">★</span>
+            <div class="leading-tight">
+              <div class="text-xs sm:text-sm font-extrabold text-white">4.8/5</div>
+              <div class="text-[11px] text-[#D0DCE7]">Trusted Rating</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 bg-white/[0.06] border border-white/10 rounded-xl px-3 py-2.5">
+            <span class="w-8 h-8 rounded-lg bg-[#0EA783]/20 text-[#34D399] flex items-center justify-center shrink-0 font-bold">🛡️</span>
+            <div class="leading-tight">
+              <div class="text-xs sm:text-sm font-extrabold text-white">100%</div>
+              <div class="text-[11px] text-[#D0DCE7]">Independent Advice</div>
             </div>
           </div>
         </div>
       </div>
 
-      <a href="markets.html" class="hover:text-[#0EA783] transition">Markets</a>
-      <a href="compare.html" class="hover:text-[#0EA783] transition">Comparisons</a>
-      <a href="platforms.html" class="hover:text-[#0EA783] transition">Platforms</a>
-      <a href="calculators.html" class="hover:text-[#0EA783] transition">Tools</a>
-      <a href="guides.html" class="hover:text-[#0EA783] transition">Guides</a>
-      <a href="blog.html" class="hover:text-[#0EA783] transition">Blog</a>
-    </nav>
+      <!-- Right Column: Clean Financial Growth Visual Card -->
+      <div class="lg:col-span-5 min-w-0">
+        <div class="bg-[#153650]/90 border border-white/15 rounded-2xl p-4 sm:p-5 shadow-2xl">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#C6A66B]">Illustrative Wealth View</span>
+              <h2 class="text-sm sm:text-base font-extrabold text-white">Long-Term Portfolio Growth</h2>
+            </div>
+            <span class="text-[11px] font-bold bg-[#E2F5EE] text-[#087F64] px-2.5 py-1 rounded-full">
+              +8.4% Avg.
+            </span>
+          </div>
 
-    <!-- Right Search + Mobile Hamburger -->
-    <div class="flex items-center gap-2 shrink-0">
-      <form onsubmit="event.preventDefault(); const q = document.getElementById('header-search-input')?.value || ''; window.location.href = 'blog.html?q=' + encodeURIComponent(q);"
-        class="hidden md:flex items-center bg-[#F4F7FA] border border-[#E5EAF0] rounded-full h-10 px-3.5 w-52 lg:w-60 focus-within:border-[#0EA783]">
-        <input id="header-search-input" type="text" placeholder="Search articles, tools..."
-          class="bg-transparent w-full text-xs text-[#25384A] placeholder-[#718096] focus:outline-none" />
-        <button type="submit" aria-label="Search" class="text-[#25384A] hover:text-[#0EA783] text-xs font-bold">🔍</button>
-      </form>
+          <div class="mt-4 rounded-xl overflow-hidden border border-white/10 relative h-44 sm:h-52 bg-[#0C2238]">
+            <img
+              src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80"
+              alt="Financial charts and investment analysis"
+              class="w-full h-full object-cover opacity-80"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0C2238] via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+              <div>
+                <div class="text-[11px] text-[#D0DCE7]">Projected Value (10 Yrs)</div>
+                <div class="text-xl sm:text-2xl font-extrabold text-white">$48,650</div>
+              </div>
+              <div class="text-right">
+                <div class="text-[11px] text-[#34D399] font-bold">Diversified Mix</div>
+                <div class="text-[10px] text-slate-300">Example only · Not a forecast</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-      <button type="button" aria-label="Open Menu"
-        onclick="document.getElementById('zevora-mobile-menu').classList.toggle('hidden')"
-        class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#E5EAF0] text-[#0C2238] hover:bg-[#F4F7FA]">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
     </div>
   </div>
-
-  <!-- Mobile Dropdown Menu -->
-  <div id="zevora-mobile-menu" class="hidden xl:hidden bg-white border-t border-[#E5EAF0] px-4 py-3 space-y-1 text-sm font-semibold text-[#25384A]">
-    <a href="index.html" class="block py-2 px-2.5 rounded-lg text-[#0EA783] bg-[#E2F5EE]/50">Home</a>
-    <a href="investing.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">Investing</a>
-    <a href="markets.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">Markets</a>
-    <a href="compare.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">Comparisons</a>
-    <a href="platforms.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">Platforms</a>
-    <a href="calculators.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">Tools & Calculators</a>
-    <a href="guides.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">Guides</a>
-    <a href="blog.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">Blog</a>
-    <a href="about.html" class="block py-2 px-2.5 rounded-lg hover:bg-[#F4F7FA]">About</a>
-  </div>
-</header>
+</section>
