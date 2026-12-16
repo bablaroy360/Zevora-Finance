@@ -10,10 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F3F6FA; color: #0F172A; }
-    .hero-bg {
-      background: linear-gradient(95deg, rgba(11, 34, 64, 0.96) 0%, rgba(11, 34, 64, 0.88) 52%, rgba(11, 34, 64, 0.45) 100%),
-                  url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-    }
     .bottom-cta-bg {
       background: linear-gradient(90deg, rgba(11, 34, 64, 0.88) 0%, rgba(15, 44, 82, 0.82) 100%),
                   url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
@@ -24,27 +20,27 @@
 
   <!-- Top Navigation -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <!-- Brand Logo -->
-      <a href="index.html" class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-lg bg-[#0B2240] flex items-center justify-center shadow-sm">
-          <svg class="w-6 h-6 text-[#00C86B]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-[#0B2240] flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 text-[#00C86B]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
           </svg>
         </div>
-        <div>
-          <div class="text-xl font-extrabold tracking-tight text-[#0B2240] leading-none">
+        <div class="leading-tight">
+          <div class="text-lg font-extrabold tracking-tight text-[#0B2240] whitespace-nowrap">
             Zevora <span class="text-[#00A859]">Finance</span>
           </div>
-          <p class="text-[10px] text-slate-500 font-medium mt-0.5">Better Credit • More Options • A Brighter Future</p>
+          <p class="text-[9px] text-slate-500 font-medium whitespace-nowrap">Better Credit • More Options • A Brighter Future</p>
         </div>
       </a>
 
-      <!-- Desktop Menu -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
-        <a href="index.html" class="text-[#00A859] border-b-2 border-[#00A859] pb-1">Home</a>
-        <a href="#credit-builders" class="hover:text-[#00A859] transition">Credit Builder Apps</a>
-        <a href="#cash-advance" class="hover:text-[#00A859] transition">Cash Advance Apps</a>
+      <!-- Desktop Menu (Single Line) -->
+      <nav class="hidden xl:flex items-center gap-5 text-[13px] font-semibold text-slate-700 whitespace-nowrap">
+        <a href="index.html" class="text-[#00A859] border-b-2 border-[#00A859] py-1">Home</a>
+        <a href="#credit-builders" class="hover:text-[#00A859] transition">Credit Builder</a>
+        <a href="#cash-advance" class="hover:text-[#00A859] transition">Cash Advance</a>
         <a href="#comparison" class="hover:text-[#00A859] transition">Compare</a>
         <a href="blog.html" class="hover:text-[#00A859] transition">Guides</a>
         <a href="calculators.html" class="hover:text-[#00A859] transition">Calculators</a>
@@ -53,134 +49,145 @@
       </nav>
 
       <!-- Right Actions -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5 shrink-0">
         <a href="blog.html" aria-label="Search" class="p-2 text-slate-600 hover:text-[#0B2240] rounded-full hover:bg-slate-100">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
           </svg>
         </a>
-        <a href="#finder-box" class="bg-[#00A859] hover:bg-[#008F4C] text-white text-sm font-bold px-5 py-2.5 rounded-lg shadow-sm transition">
+        <a href="#finder-box" class="bg-[#00A859] hover:bg-[#008F4C] text-white text-xs font-bold px-4 py-2.5 rounded-lg shadow-sm transition whitespace-nowrap">
           Find Your Best App
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero-bg text-white relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20">
-      <div class="grid lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7">
-          <p class="text-[#00E07A] font-bold text-xs sm:text-sm tracking-wider uppercase mb-3">
-            YOUR FINANCIAL FREEDOM STARTS HERE
-          </p>
-          <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-extrabold leading-[1.12] tracking-tight mb-5">
-            Build Your <span class="text-[#00E07A]">Credit</span>. Get <span class="text-[#00E07A]">Cash</span><br/>
-            When You Need It.
-          </h1>
-          <p class="text-slate-200 text-base sm:text-lg max-w-xl leading-relaxed">
-            Compare the best credit builder apps, secured cards and cash advance apps in the USA. Find trusted options, save money, and take control of your financial future.
-          </p>
-        </div>
+  <!-- Compact Hero Section: Clear Image on Right, Soft Blur/Gradient Only on Left -->
+  <section class="relative overflow-hidden bg-[#0B2240] text-white">
+    <!-- Full Clear Background Image -->
+    <img
+      src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1800&q=85"
+      alt="Financial confidence with Zevora Finance"
+      class="absolute inset-0 w-full h-full object-cover object-right select-none pointer-events-none"
+    />
 
-        <!-- Floating Right Callout Badge -->
-        <div class="hidden lg:flex lg:col-span-5 justify-end items-end h-full pt-24">
-          <div class="text-right transform -rotate-3">
-            <p class="text-white/95 font-semibold text-xl leading-snug drop-shadow">
-              Better<br/>Credit Scores<br/>More Opportunities
+    <!-- Left-only Soft Blur & Dark Navy Gradient Overlay (Right side stays clean & clear) -->
+    <div
+      class="absolute inset-0 pointer-events-none"
+      style="background: linear-gradient(90deg, rgba(11, 34, 64, 0.94) 0%, rgba(11, 34, 64, 0.82) 44%, rgba(11, 34, 64, 0.22) 72%, rgba(11, 34, 64, 0.04) 100%);"
+    ></div>
+    <div
+      class="hidden md:block absolute inset-y-0 left-0 w-[52%] backdrop-blur-[3px] pointer-events-none"
+      style="-webkit-mask-image: linear-gradient(to right, black 65%, transparent 100%); mask-image: linear-gradient(to right, black 65%, transparent 100%);"
+    ></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 lg:py-11">
+      <div class="grid lg:grid-cols-12 gap-6 items-end">
+
+        <!-- Left Column: Compact Hero Text + Compact Find Box -->
+        <div class="lg:col-span-7 space-y-4">
+          <div>
+            <p class="text-[#00E07A] font-bold text-[11px] tracking-wider uppercase mb-1.5">
+              YOUR FINANCIAL FREEDOM STARTS HERE
             </p>
-            <svg class="w-28 h-12 text-[#00E07A] ml-auto mt-1" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 120 50">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 42 L35 28 L60 34 L110 8 M95 8 L110 8 L110 22" />
-            </svg>
+            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.12] tracking-tight mb-2.5">
+              Build Your <span class="text-[#00E07A]">Credit</span>. Get <span class="text-[#00E07A]">Cash</span><br/>
+              When You Need It.
+            </h1>
+            <p class="text-slate-200 text-xs sm:text-sm max-w-lg leading-relaxed">
+              Compare the best credit builder apps, secured cards and cash advance apps in the USA. Trusted reviews, calculators, and smart money guides.
+            </p>
           </div>
-        </div>
-      </div>
 
-      <!-- Interactive App Finder Box -->
-      <div id="finder-box" class="mt-10 bg-white text-slate-900 rounded-xl shadow-xl p-5 sm:p-6 border border-slate-200/80">
-        <div class="grid lg:grid-cols-12 gap-4 items-center">
-          <div class="lg:col-span-4 flex items-start gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0 text-[#00A859]">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
+          <!-- Compact Left-Aligned App Finder Box -->
+          <div id="finder-box" class="bg-white/95 backdrop-blur-sm text-slate-900 rounded-xl shadow-lg p-3.5 sm:p-4 border border-slate-200 max-w-xl">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="w-6 h-6 rounded-md bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[#00A859] text-xs font-bold">🛡️</span>
+              <h2 class="font-extrabold text-xs sm:text-sm text-[#0B2240]">Find the Best App for You</h2>
             </div>
-            <div>
-              <h2 class="font-bold text-base text-[#0B2240]">Find the Best App for You</h2>
-              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Answer a few quick questions and we'll show you the best options based on your needs.</p>
+
+            <div class="grid sm:grid-cols-3 gap-2.5 items-end">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Credit score?</label>
+                <select id="credit-select" class="w-full h-9 px-2.5 rounded-lg border border-slate-300 text-xs text-slate-700 bg-white focus:outline-none focus:border-[#00A859]">
+                  <option value="low">Below 580 (Poor)</option>
+                  <option value="fair">580 – 669 (Fair)</option>
+                  <option value="good">670+ (Good)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Cash needed?</label>
+                <select id="cash-select" class="w-full h-9 px-2.5 rounded-lg border border-slate-300 text-xs text-slate-700 bg-white focus:outline-none focus:border-[#00A859]">
+                  <option value="none">Credit only</option>
+                  <option value="small">$50 – $250</option>
+                  <option value="medium">$250 – $500+</option>
+                </select>
+              </div>
+
+              <button onclick="recommendApp()" class="w-full h-9 bg-[#00A859] hover:bg-[#008F4C] text-white font-bold text-xs rounded-lg transition flex items-center justify-center gap-1 shadow-sm">
+                <span>Get Results</span>
+                <span>→</span>
+              </button>
+            </div>
+
+            <div id="finder-result" class="hidden mt-2.5 pt-2.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-emerald-50/80 px-3 py-2 rounded-lg">
+              <p id="finder-text" class="text-xs font-semibold text-[#0B2240]"></p>
+              <a href="#comparison" class="text-[11px] font-bold text-white bg-[#0B2240] px-3 py-1 rounded hover:bg-slate-800">Compare →</a>
             </div>
           </div>
+        </div>
 
-          <div class="lg:col-span-3">
-            <label class="block text-xs font-semibold text-slate-700 mb-1.5">What is your credit score?</label>
-            <select id="credit-select" class="w-full h-11 px-3 rounded-lg border border-slate-300 text-sm text-slate-700 bg-white focus:outline-none focus:border-[#00A859]">
-              <option value="low">Below 580 (Building / Poor)</option>
-              <option value="fair">580 – 669 (Fair)</option>
-              <option value="good">670+ (Good / Excellent)</option>
-            </select>
-          </div>
-
-          <div class="lg:col-span-3">
-            <label class="block text-xs font-semibold text-slate-700 mb-1.5">How much cash do you need?</label>
-            <select id="cash-select" class="w-full h-11 px-3 rounded-lg border border-slate-300 text-sm text-slate-700 bg-white focus:outline-none focus:border-[#00A859]">
-              <option value="none">No cash needed (Credit only)</option>
-              <option value="small">$50 – $250 quickly</option>
-              <option value="medium">$250 – $500+ advance</option>
-            </select>
-          </div>
-
-          <div class="lg:col-span-2 pt-2 lg:pt-5">
-            <button onclick="recommendApp()" class="w-full h-11 bg-[#00A859] hover:bg-[#008F4C] text-white font-bold text-sm rounded-lg transition flex items-center justify-center gap-1.5 shadow-sm">
-              <span>Get Personalized Results</span>
-              <span>→</span>
-            </button>
+        <!-- Right Column: Kept Open so Background Image is Clean & Clear -->
+        <div class="hidden lg:flex lg:col-span-5 justify-end items-end pb-1">
+          <div class="bg-[#0B2240]/65 backdrop-blur-[2px] border border-white/15 rounded-xl px-4 py-3 text-right">
+            <p class="text-white font-bold text-sm leading-snug">
+              Better Credit Scores<br/>
+              <span class="text-[#00E07A]">More Opportunities</span>
+            </p>
           </div>
         </div>
-        <!-- Dynamic Recommendation Result -->
-        <div id="finder-result" class="hidden mt-4 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-emerald-50/70 p-3.5 rounded-lg">
-          <p id="finder-text" class="text-sm font-semibold text-[#0B2240]"></p>
-          <a href="#comparison" class="text-xs font-bold text-white bg-[#0B2240] px-4 py-2 rounded-md hover:bg-slate-800">Compare Top Matches →</a>
-        </div>
+
       </div>
     </div>
   </section>
 
   <!-- Dark Trust Strip -->
-  <section class="bg-[#0B2240] border-t border-slate-800 text-white py-5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+  <section class="bg-[#0B2240] border-t border-slate-800 text-white py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-[#00E07A] shrink-0">🛡️</div>
+        <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#00E07A] shrink-0">🛡️</div>
         <div>
-          <h3 class="font-bold text-sm">Trusted & Secure</h3>
-          <p class="text-xs text-slate-300">Your data is protected with bank-level security.</p>
+          <h3 class="font-bold text-xs sm:text-sm">Trusted & Secure</h3>
+          <p class="text-[11px] text-slate-300">Your data is protected with bank-level security.</p>
         </div>
       </div>
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-[#00E07A] shrink-0">⭐</div>
+        <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#00E07A] shrink-0">⭐</div>
         <div>
-          <h3 class="font-bold text-sm">Unbiased Reviews</h3>
-          <p class="text-xs text-slate-300">Real info. No hype. Just facts.</p>
+          <h3 class="font-bold text-xs sm:text-sm">Unbiased Reviews</h3>
+          <p class="text-[11px] text-slate-300">Real info. No hype. Just facts.</p>
         </div>
       </div>
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-[#00E07A] shrink-0">👥</div>
+        <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#00E07A] shrink-0">👥</div>
         <div>
-          <h3 class="font-bold text-sm">50,000+ Readers</h3>
-          <p class="text-xs text-slate-300">Helping Americans improve their finances.</p>
+          <h3 class="font-bold text-xs sm:text-sm">50,000+ Readers</h3>
+          <p class="text-[11px] text-slate-300">Helping Americans improve their finances.</p>
         </div>
       </div>
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-[#00E07A] shrink-0">🔒</div>
+        <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#00E07A] shrink-0">🔒</div>
         <div>
-          <h3 class="font-bold text-sm">Always Updated</h3>
-          <p class="text-xs text-slate-300">Latest offers, fees & requirements.</p>
+          <h3 class="font-bold text-xs sm:text-sm">Always Updated</h3>
+          <p class="text-[11px] text-slate-300">Latest offers, fees & requirements.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Main Content + Right Sidebar Grid -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
     <div class="grid lg:grid-cols-12 gap-7 items-start">
 
       <!-- Left Main Column (8 cols) -->
@@ -203,7 +210,6 @@
                   Explore Credit Builder Apps →
                 </a>
               </div>
-              <!-- Score Gauge Graphic -->
               <div class="w-28 shrink-0 text-center">
                 <div class="bg-gradient-to-b from-emerald-50 to-blue-50 border border-emerald-200 rounded-xl p-2.5">
                   <div class="text-2xl font-extrabold text-[#0B2240]">650</div>
@@ -241,7 +247,6 @@
                   Compare Cash Advance Apps →
                 </a>
               </div>
-              <!-- Phone Mockup Graphic -->
               <div class="w-24 shrink-0">
                 <div class="bg-[#0B2240] text-white rounded-2xl p-2.5 border-2 border-slate-700 shadow-md text-center">
                   <div class="text-[9px] text-slate-300">Get up to</div>
@@ -348,7 +353,6 @@
           </div>
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Article 1 -->
             <a href="article.html?slug=boost-credit-score-2026" class="group rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
               <div class="relative h-28 bg-slate-200">
                 <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" alt="Boost Credit Score" class="w-full h-full object-cover" />
@@ -360,7 +364,6 @@
               </div>
             </a>
 
-            <!-- Article 2 -->
             <a href="article.html?slug=best-cash-advance-apps-2026" class="group rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
               <div class="relative h-28 bg-slate-200">
                 <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" alt="Cash Advance Apps" class="w-full h-full object-cover" />
@@ -372,7 +375,6 @@
               </div>
             </a>
 
-            <!-- Article 3 -->
             <a href="article.html?slug=improve-credit-score-fast" class="group rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
               <div class="relative h-28 bg-slate-200">
                 <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=600&q=80" alt="Financial Guides" class="w-full h-full object-cover" />
@@ -384,7 +386,6 @@
               </div>
             </a>
 
-            <!-- Article 4 -->
             <a href="article.html?slug=money-mistakes-to-avoid" class="group rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
               <div class="relative h-28 bg-slate-200">
                 <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80" alt="Financial Tips" class="w-full h-full object-cover" />
@@ -603,7 +604,6 @@
   <!-- Dark Footer -->
   <footer class="bg-[#0B2240] text-slate-300 pt-14 pb-8 border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/10">
-      <!-- Brand -->
       <div class="lg:col-span-4">
         <div class="flex items-center gap-2.5 mb-3">
           <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-[#00E07A] font-bold">📈</div>
@@ -614,7 +614,6 @@
         </p>
       </div>
 
-      <!-- Quick Links -->
       <div class="lg:col-span-2">
         <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-3">Quick Links</h4>
         <ul class="space-y-2 text-xs">
@@ -625,7 +624,6 @@
         </ul>
       </div>
 
-      <!-- Resources -->
       <div class="lg:col-span-2">
         <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-3">Resources</h4>
         <ul class="space-y-2 text-xs">
@@ -636,7 +634,6 @@
         </ul>
       </div>
 
-      <!-- Company -->
       <div class="lg:col-span-2">
         <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-3">Company</h4>
         <ul class="space-y-2 text-xs">
@@ -647,7 +644,6 @@
         </ul>
       </div>
 
-      <!-- Newsletter -->
       <div class="lg:col-span-2">
         <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-2">Stay Updated</h4>
         <p class="text-[11px] text-slate-400 mb-3">Get the latest tips, reviews and exclusive offers.</p>
