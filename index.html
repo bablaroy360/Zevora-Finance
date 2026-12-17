@@ -24,17 +24,27 @@
   <!-- Hero -->
   <div id="slot-hero"></div>
 
+  <!-- Live Market Ticker (Right to Left) -->
+  <div id="slot-ticker"></div>
+
   <!-- Main Content + Right Sidebar Layout -->
   <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- Left Main Column (8 Columns): Individual Section Slots -->
+      <!-- Left Main Column (8 Columns): 12 Ready-to-Use Section Slots -->
       <div class="lg:col-span-8 space-y-6 min-w-0">
         <div id="sec-01"></div>
         <div id="sec-02"></div>
         <div id="sec-03"></div>
         <div id="sec-04"></div>
         <div id="sec-05"></div>
+        <div id="sec-06"></div>
+        <div id="sec-07"></div>
+        <div id="sec-08"></div>
+        <div id="sec-09"></div>
+        <div id="sec-10"></div>
+        <div id="sec-11"></div>
+        <div id="sec-12"></div>
       </div>
 
       <!-- Right Sidebar Column (4 Columns) -->
@@ -58,33 +68,31 @@
           el.innerHTML = await res.text();
         }
       } catch (err) {
-        console.warn('Skipped missing section:', filePath);
+        // ফাইল এখনো না বানালে কোনো এরর দেখাবে না, চুপচাপ স্কিপ করবে
       }
     }
 
     // Core Layout
     loadComponent('slot-header', 'components/header.html');
     loadComponent('slot-hero', 'components/hero.html');
+    loadComponent('slot-ticker', 'components/ticker.html');
     loadComponent('slot-sidebar', 'components/sidebar.html');
     loadComponent('slot-footer', 'components/footer.html');
-    loadComponent('slot-hero', 'components/hero.html');
-    loadComponent('slot-ticker', 'components/ticker.html');
 
-    // Individual Body Sections (Add one by one)
-   loadComponent('sec-01', 'components/sec-01-categories.html');
-loadComponent('sec-02', 'components/sec-02-featured.html');
-loadComponent('sec-03', 'components/sec-03-calculators.html');
-loadComponent('sec-04', 'components/sec-04-comparisons.html');
-loadComponent('sec-05', 'components/sec-05-articles.html');
+    // 12 Modular Body Sections
+    loadComponent('sec-01', 'components/sec-01-categories.html');
+    loadComponent('sec-02', 'components/sec-02-featured.html');
+    loadComponent('sec-03', 'components/sec-03-calculators.html');
+    loadComponent('sec-04', 'components/sec-04-comparisons.html');
+    loadComponent('sec-05', 'components/sec-05-articles.html');
+    loadComponent('sec-06', 'components/sec-06.html');
+    loadComponent('sec-07', 'components/sec-07.html');
+    loadComponent('sec-08', 'components/sec-08.html');
+    loadComponent('sec-09', 'components/sec-09.html');
+    loadComponent('sec-10', 'components/sec-10.html');
+    loadComponent('sec-11', 'components/sec-11.html');
+    loadComponent('sec-12', 'components/sec-12.html');
   </script>
 
 </body>
 </html>
-<!-- Hero -->
-  <div id="slot-hero"></div>
-
-  <!-- Live Market Ticker (Right to Left) -->
-  <div id="slot-ticker"></div>
-
-  <!-- Main Content + Right Sidebar Layout -->
-  <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
