@@ -1,96 +1,49 @@
-<section aria-labelledby="zv-hero-heading" class="relative overflow-hidden bg-[#0C2238] text-white border-b border-[#153650]">
-  <!-- Subtle Background Glow -->
-  <div
-    aria-hidden="true"
-    class="absolute inset-0 pointer-events-none"
-    style="background: radial-gradient(circle at 80% 35%, rgba(14, 167, 131, 0.22) 0%, rgba(12, 34, 56, 0.05) 55%, rgba(8, 25, 42, 0.92) 100%);"
-  ></div>
+<section aria-labelledby="zv-home-hero-heading" class="rounded-2xl bg-[#0C2238] text-white border border-[#153650] p-5 sm:p-7 shadow-xs">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+    <!-- Left Content -->
+    <div class="max-w-2xl">
+      <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-[#0EA783]/20 text-[#34D399] border border-[#0EA783]/30 px-2.5 py-1 rounded-md">
+        ZevoraFinance • Smart Wealth Portal
+      </span>
 
-  <div class="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <h1 id="zv-home-hero-heading" class="mt-3 text-2xl sm:text-3xl font-extrabold leading-tight">
+        Invest With Clarity, Compare Platforms &amp; Plan Every Dollar
+      </h1>
 
-      <!-- Left Content (7 Cols) -->
-      <div class="lg:col-span-7 space-y-4">
-        <span class="inline-flex items-center gap-2 bg-[#0EA783]/20 text-[#34D399] border border-[#0EA783]/30 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#34D399]"></span>
-          <span>Investment &amp; Wealth Guide</span>
-        </span>
+      <p class="mt-2 text-xs sm:text-sm text-[#D0DCE7] leading-relaxed">
+        Structured investing guides, side-by-side platform comparisons, and practical financial calculators built to help you make informed decisions step by step.
+      </p>
 
-        <h1 id="zv-hero-heading" class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15]">
-          Build Wealth. Invest With <span class="text-[#34D399]">Confidence.</span>
-        </h1>
-
-        <p class="text-sm sm:text-base text-[#D0DCE7] leading-relaxed max-w-xl">
-          Explore investment opportunities, compare financial products, and use practical calculators to plan your long-term financial future.
-        </p>
-
-        <!-- Quick Search Bar -->
-        <form action="blog.html" method="get" class="pt-1 max-w-lg">
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-white p-1.5 rounded-2xl shadow-sm">
-            <input
-              type="search"
-              name="q"
-              placeholder="Search investment guides, platforms, calculators..."
-              class="flex-1 h-10 px-3.5 rounded-xl bg-transparent text-[#25384A] placeholder-[#718096] text-xs sm:text-sm focus:outline-none"
-            />
-            <button
-              type="submit"
-              class="h-10 px-5 rounded-xl bg-[#0EA783] hover:bg-[#087F64] text-white font-bold text-xs sm:text-sm shrink-0 transition"
-            >
-              Search
-            </button>
-          </div>
-        </form>
-
-        <!-- Quick Category Links (No Back Buttons) -->
-        <div class="pt-1 flex flex-wrap items-center gap-2 text-xs font-bold">
-          <a href="investing.html" class="px-3.5 py-1.5 rounded-lg bg-[#153650] hover:bg-[#1E4768] text-white transition">
-            Explore Investing
-          </a>
-          <a href="platforms.html" class="px-3.5 py-1.5 rounded-lg bg-[#0EA783] hover:bg-[#087F64] text-white transition">
-            Compare Platforms
-          </a>
-          <a href="calculators.html" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[#D0DCE7] transition">
-            Financial Calculators
-          </a>
-        </div>
+      <div class="mt-4 flex flex-wrap items-center gap-2.5 text-xs font-bold">
+        <a href="investing.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0EA783] hover:bg-[#087F64] text-white transition">
+          <span>Explore Investing</span>
+          <span>→</span>
+        </a>
+        <a href="platforms.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">
+          <span>Compare Platforms</span>
+        </a>
+        <a href="calculator.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#C6A66B]/20 hover:bg-[#C6A66B]/30 text-[#F3DFA2] border border-[#C6A66B]/40 transition">
+          <span>Financial Calculators</span>
+        </a>
       </div>
+    </div>
 
-      <!-- Right Summary Card (5 Cols) -->
-      <div class="lg:col-span-5">
-        <div class="bg-[#112E4A]/90 border border-[#1E4768] rounded-2xl p-5 sm:p-6 space-y-4 shadow-md">
-          <div class="flex items-center justify-between border-b border-[#1E4768] pb-3">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#34D399]">Wealth Snapshot</span>
-            <span class="text-[11px] text-[#9FB3C8] font-semibold">Modular Research Hub</span>
-          </div>
+    <!-- Right Quick Highlights -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5 lg:w-64 shrink-0">
+      <a href="investing.html" class="rounded-xl bg-[#153650]/80 hover:bg-[#153650] border border-white/10 p-3.5 transition">
+        <div class="text-[10px] uppercase tracking-wider text-[#34D399] font-extrabold">01 • Investing</div>
+        <div class="text-xs font-extrabold text-white mt-0.5">Stocks, ETFs, Real Estate &amp; Crypto</div>
+      </a>
 
-          <div class="grid grid-cols-3 gap-3 text-center">
-            <div class="bg-[#0C2238] border border-[#1E4768] rounded-xl p-3">
-              <div class="text-lg sm:text-xl font-extrabold text-white">500K+</div>
-              <div class="text-[10px] text-[#9FB3C8] mt-0.5">Monthly Readers</div>
-            </div>
-            <div class="bg-[#0C2238] border border-[#1E4768] rounded-xl p-3">
-              <div class="text-lg sm:text-xl font-extrabold text-[#C6A66B]">4.8/5</div>
-              <div class="text-[10px] text-[#9FB3C8] mt-0.5">Trusted Rating</div>
-            </div>
-            <div class="bg-[#0C2238] border border-[#1E4768] rounded-xl p-3">
-              <div class="text-lg sm:text-xl font-extrabold text-[#34D399]">100%</div>
-              <div class="text-[10px] text-[#9FB3C8] mt-0.5">Clear Guides</div>
-            </div>
-          </div>
+      <a href="platforms.html" class="rounded-xl bg-[#153650]/80 hover:bg-[#153650] border border-white/10 p-3.5 transition">
+        <div class="text-[10px] uppercase tracking-wider text-[#C6A66B] font-extrabold">02 • Platforms</div>
+        <div class="text-xs font-extrabold text-white mt-0.5">Brokers, Exchanges &amp; Robo-Advisors</div>
+      </a>
 
-          <div class="bg-[#0C2238]/80 border border-[#1E4768] rounded-xl p-3.5 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-xs font-extrabold text-white">Featured Guide: $10,000 Allocation</div>
-              <div class="text-[11px] text-[#9FB3C8] mt-0.5">Stocks, real estate, gold, or crypto breakdown</div>
-            </div>
-            <a href="investing.html" class="text-xs font-extrabold text-[#34D399] hover:text-white shrink-0 transition">
-              Read →
-            </a>
-          </div>
-        </div>
-      </div>
-
+      <a href="calculator.html" class="rounded-xl bg-[#153650]/80 hover:bg-[#153650] border border-white/10 p-3.5 transition">
+        <div class="text-[10px] uppercase tracking-wider text-[#D0DCE7] font-extrabold">03 • Calculators</div>
+        <div class="text-xs font-extrabold text-white mt-0.5">Categorized Planning Tools</div>
+      </a>
     </div>
   </div>
 </section>
