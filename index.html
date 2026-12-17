@@ -16,7 +16,7 @@
     }
   </style>
 </head>
-<body data-page="index" class="antialiased">
+<body data-page="home" class="antialiased">
 
   <!-- Header -->
   <div id="slot-header"></div>
@@ -24,14 +24,14 @@
   <!-- Hero -->
   <div id="slot-hero"></div>
 
-  <!-- Live Market Ticker (Right to Left) -->
+  <!-- Live Market Ticker -->
   <div id="slot-ticker"></div>
 
-  <!-- Main Content + Right Sidebar Layout -->
+  <!-- Main Content + Right Sidebar (12 Col Grid) -->
   <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- Left Main Column (8 Columns): 12 Ready-to-Use Section Slots -->
+      <!-- Left Main Column (8 Cols): 15 Independent Body Slots -->
       <div class="lg:col-span-8 space-y-6 min-w-0">
         <div id="sec-01"></div>
         <div id="sec-02"></div>
@@ -45,53 +45,97 @@
         <div id="sec-10"></div>
         <div id="sec-11"></div>
         <div id="sec-12"></div>
+        <div id="sec-13"></div>
+        <div id="sec-14"></div>
+        <div id="sec-15"></div>
       </div>
 
-      <!-- Right Sidebar Column (4 Columns) -->
+      <!-- Right Sidebar Column (4 Cols): 12 Independent Sidebar Slots -->
       <aside class="lg:col-span-4 space-y-6 min-w-0">
-        <div id="slot-sidebar"></div>
+        <div id="sb-01"></div>
+        <div id="sb-02"></div>
+        <div id="sb-03"></div>
+        <div id="sb-04"></div>
+        <div id="sb-05"></div>
+        <div id="sb-06"></div>
+        <div id="sb-07"></div>
+        <div id="sb-08"></div>
+        <div id="sb-09"></div>
+        <div id="sb-10"></div>
+        <div id="sb-11"></div>
+        <div id="sb-12"></div>
       </aside>
 
     </div>
   </main>
 
-  <!-- Footer -->
+  <!-- Separate Section Above Footer -->
+  <div id="slot-above-footer"></div>
+
+  <!-- Separate Footer -->
   <div id="slot-footer"></div>
 
   <script>
-    async function loadComponent(slotId, filePath) {
-      const el = document.getElementById(slotId);
-      if (!el) return;
+    async function zvLoad(targetId, path) {
+      const box = document.getElementById(targetId);
+      if (!box) return;
       try {
-        const res = await fetch(filePath);
-        if (res.ok) {
-          el.innerHTML = await res.text();
-        }
-      } catch (err) {
-        // ফাইল এখনো না বানালে কোনো এরর দেখাবে না, চুপচাপ স্কিপ করবে
+        const res = await fetch(path);
+        if (!res.ok) return;
+        const html = await res.text();
+        box.innerHTML = html;
+
+        // Execute inline scripts inside loaded component if present
+        box.querySelectorAll('script').forEach((oldScript) => {
+          const newScript = document.createElement('script');
+          Array.from(oldScript.attributes).forEach((attr) => {
+            newScript.setAttribute(attr.name, attr.value);
+          });
+          newScript.textContent = oldScript.textContent;
+          oldScript.replaceWith(newScript);
+        });
+      } catch (_) {
+        // Skip missing component files cleanly
       }
     }
 
-    // Core Layout
-    loadComponent('slot-header', 'components/header.html');
-    loadComponent('slot-hero', 'components/hero.html');
-    loadComponent('slot-ticker', 'components/ticker.html');
-    loadComponent('slot-sidebar', 'components/sidebar.html');
-    loadComponent('slot-footer', 'components/footer.html');
+    // Global Layout Components
+    zvLoad('slot-header', 'components/header.html');
+    zvLoad('slot-hero', 'components/hero.html');
+    zvLoad('slot-ticker', 'components/ticker.html');
+    zvLoad('slot-above-footer', 'components/above-footer.html');
+    zvLoad('slot-footer', 'components/footer.html');
 
-    // 12 Modular Body Sections
-    loadComponent('sec-01', 'components/sec-01-categories.html');
-    loadComponent('sec-02', 'components/sec-02-featured.html');
-    loadComponent('sec-03', 'components/sec-03-calculators.html');
-    loadComponent('sec-04', 'components/sec-04-comparisons.html');
-    loadComponent('sec-05', 'components/sec-05-articles.html');
-    loadComponent('sec-06', 'components/sec-06.html');
-    loadComponent('sec-07', 'components/sec-07.html');
-    loadComponent('sec-08', 'components/sec-08.html');
-    loadComponent('sec-09', 'components/sec-09.html');
-    loadComponent('sec-10', 'components/sec-10.html');
-    loadComponent('sec-11', 'components/sec-11.html');
-    loadComponent('sec-12', 'components/sec-12.html');
+    // Home Body Blocks (sec-01 to sec-15)
+    zvLoad('sec-01', 'components/sec-01-categories.html');
+    zvLoad('sec-02', 'components/sec-02-featured.html');
+    zvLoad('sec-03', 'components/sec-03-calculators.html');
+    zvLoad('sec-04', 'components/sec-04-comparisons.html');
+    zvLoad('sec-05', 'components/sec-05-articles.html');
+    zvLoad('sec-06', 'components/sec-06.html');
+    zvLoad('sec-07', 'components/sec-07.html');
+    zvLoad('sec-08', 'components/sec-08.html');
+    zvLoad('sec-09', 'components/sec-09.html');
+    zvLoad('sec-10', 'components/sec-10.html');
+    zvLoad('sec-11', 'components/sec-11.html');
+    zvLoad('sec-12', 'components/sec-12.html');
+    zvLoad('sec-13', 'components/sec-13.html');
+    zvLoad('sec-14', 'components/sec-14.html');
+    zvLoad('sec-15', 'components/sec-15.html');
+
+    // Home Sidebar Blocks (sb-01 to sb-12)
+    zvLoad('sb-01', 'components/sb-01.html');
+    zvLoad('sb-02', 'components/sb-02.html');
+    zvLoad('sb-03', 'components/sb-03.html');
+    zvLoad('sb-04', 'components/sb-04.html');
+    zvLoad('sb-05', 'components/sb-05.html');
+    zvLoad('sb-06', 'components/sb-06.html');
+    zvLoad('sb-07', 'components/sb-07.html');
+    zvLoad('sb-08', 'components/sb-08.html');
+    zvLoad('sb-09', 'components/sb-09.html');
+    zvLoad('sb-10', 'components/sb-10.html');
+    zvLoad('sb-11', 'components/sb-11.html');
+    zvLoad('sb-12', 'components/sb-12.html');
   </script>
 
 </body>
