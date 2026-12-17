@@ -1,0 +1,79 @@
+<!-- ==========================================================================
+     ZevoraFinance — Sidebar Newsletter Card Component
+     File: components/sidebar/newsletter-box.html
+     ========================================================================== -->
+
+<section class="section-card sidebar-newsletter-card" aria-labelledby="sidebarNewsletterHeading">
+  <span class="badge">WEEKLY DIGEST</span>
+  <h2 class="sidebar-card-title" id="sidebarNewsletterHeading" style="margin-top: 6px;">
+    Smart Wealth Notes
+  </h2>
+  <p class="sidebar-card-note">
+    Get top guides, calculator tips, and market summaries straight to your inbox.
+  </p>
+
+  <form class="sidebar-newsletter-form" id="sidebarNewsletterForm">
+    <label for="sidebarNewsletterEmail" class="sr-only">Email address</label>
+    <input
+      type="email"
+      id="sidebarNewsletterEmail"
+      class="sidebar-newsletter-input"
+      placeholder="Enter your email"
+      required
+    />
+    <button type="submit" class="btn btn-primary sidebar-newsletter-submit">
+      Subscribe Free
+    </button>
+  </form>
+
+  <p class="sidebar-newsletter-status" id="sidebarNewsletterStatus" role="status" aria-live="polite"></p>
+  <small class="sidebar-newsletter-privacy">No spam. Unsubscribe anytime.</small>
+</section>
+
+<style>
+  .sidebar-newsletter-card {
+    background: linear-gradient(180deg, var(--color-primary-tint) 0%, var(--color-bg-surface) 100%);
+    border-color: var(--color-primary-soft);
+  }
+
+  .sidebar-newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sidebar-newsletter-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-strong);
+    background-color: #ffffff;
+    color: var(--color-text-main);
+    font-size: 13.5px;
+  }
+
+  .sidebar-newsletter-input:focus {
+    outline: none;
+    border-color: var(--color-primary-light);
+  }
+
+  .sidebar-newsletter-submit {
+    width: 100%;
+    padding: 10px 14px;
+  }
+
+  .sidebar-newsletter-status {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    min-height: 16px;
+  }
+
+  .sidebar-newsletter-privacy {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--color-text-subtle);
+  }
+</style>
