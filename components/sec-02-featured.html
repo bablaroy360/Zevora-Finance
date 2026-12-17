@@ -1,71 +1,82 @@
-<section aria-labelledby="zv-calc-heading" class="rounded-2xl border border-[#CBEAD9] bg-[#EBF7F1] p-4 sm:p-5 shadow-xs">
-  <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5">
-    <div class="flex items-center gap-2.5">
-      <span class="w-8 h-8 rounded-lg bg-[#E2F5EE] border border-[#CBEAD9] text-[#087F64] flex items-center justify-center font-extrabold text-sm">
-        🧮
-      </span>
-      <div>
-        <h2 id="zv-calc-heading" class="text-base sm:text-lg font-extrabold text-[#0C2238] leading-tight">
-          Financial Calculators
+<section aria-labelledby="zv-featured-guide-heading" class="bg-white rounded-2xl border border-[#E5EAF0] p-4 sm:p-5 shadow-xs">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+    <!-- Left Large Featured Guide Card (7 Cols) -->
+    <a href="article.html?slug=where-to-invest-10000-2026" class="group lg:col-span-7 relative rounded-2xl overflow-hidden min-h-[260px] sm:min-h-[290px] flex flex-col justify-end p-5 sm:p-6 bg-[#0C2238] border border-[#E5EAF0]">
+      <img
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85"
+        alt="Financial skyscrapers and investment planning"
+        class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+      />
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(180deg, rgba(12, 34, 56, 0.25) 0%, rgba(12, 34, 56, 0.80) 55%, rgba(8, 26, 43, 0.96) 100%);"
+      ></div>
+
+      <div class="relative z-10 space-y-2">
+        <span class="inline-block bg-[#0EA783] text-white font-extrabold text-[10px] tracking-wider uppercase px-2.5 py-1 rounded-md">
+          FEATURED GUIDE
+        </span>
+
+        <h2 id="zv-featured-guide-heading" class="text-xl sm:text-2xl font-extrabold text-white leading-snug group-hover:text-[#34D399] transition-colors">
+          Where Should You Invest $10,000 in 2026?
         </h2>
-        <p class="text-[11px] text-[#25384A]">Plan better. Invest smarter.</p>
+
+        <p class="text-xs sm:text-[13px] text-[#D0DCE7] leading-relaxed line-clamp-2">
+          Stocks, real estate, or crypto? See the complete comparison with real data and expert insights.
+        </p>
+
+        <div class="pt-1.5">
+          <span class="inline-flex items-center gap-1.5 bg-[#0EA783] group-hover:bg-[#087F64] text-white font-bold text-xs px-4 py-2 rounded-lg transition">
+            <span>Read Full Guide</span>
+            <span>→</span>
+          </span>
+        </div>
       </div>
+    </a>
+
+    <!-- Right 2 Stacked Cards (5 Cols) -->
+    <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+      <a href="investing.html#stock-brokers" class="group flex-1 bg-white hover:border-[#0EA783] border border-[#E5EAF0] rounded-2xl p-3 flex items-center gap-3.5 transition shadow-2xs">
+        <img
+          src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80"
+          alt="Investment platforms comparison"
+          class="w-24 h-20 sm:w-28 sm:h-20 rounded-xl object-cover shrink-0 bg-[#0C2238]"
+        />
+        <div class="min-w-0 flex-1">
+          <h3 class="text-sm font-extrabold text-[#0C2238] group-hover:text-[#087F64] leading-snug transition-colors">
+            Best Investment Platforms for Beginners
+          </h3>
+          <p class="text-[11px] text-[#718096] mt-1 line-clamp-1">
+            Expert Review &amp; Comparison
+          </p>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-[#0EA783] mt-2">
+            <span>Read More</span>
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+
+      <a href="compare.html#gold-vs-bitcoin" class="group flex-1 bg-white hover:border-[#C6A66B] border border-[#E5EAF0] rounded-2xl p-3 flex items-center gap-3.5 transition shadow-2xs">
+        <img
+          src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=600&q=80"
+          alt="Gold vs Bitcoin analysis"
+          class="w-24 h-20 sm:w-28 sm:h-20 rounded-xl object-cover shrink-0 bg-[#0C2238]"
+        />
+        <div class="min-w-0 flex-1">
+          <h3 class="text-sm font-extrabold text-[#0C2238] group-hover:text-[#9A7A3E] leading-snug transition-colors">
+            Gold vs Bitcoin: Which Is a Better Investment?
+          </h3>
+          <p class="text-[11px] text-[#718096] mt-1 line-clamp-1">
+            Detailed Analysis
+          </p>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-[#0EA783] mt-2">
+            <span>Read More</span>
+            <span>→</span>
+          </span>
+        </div>
+      </a>
     </div>
 
-    <a href="calculators.html" class="text-xs font-bold text-[#087F64] hover:text-[#0C2238] transition">
-      View All Calculators →
-    </a>
-  </div>
-
-  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-2">
-    <a href="calculators.html#compound" class="group bg-white hover:border-[#0EA783] border border-[#E5EAF0] rounded-xl p-3 text-center flex flex-col justify-between transition">
-      <div>
-        <div class="w-9 h-9 mx-auto rounded-lg bg-[#E2F5EE] text-[#087F64] flex items-center justify-center text-base">🌱</div>
-        <h3 class="mt-2 text-xs font-extrabold text-[#0C2238] group-hover:text-[#087F64] leading-snug">
-          Compound Interest Calculator
-        </h3>
-      </div>
-      <span class="mt-2.5 text-[11px] font-bold text-[#0EA783]">Calculate Now →</span>
-    </a>
-
-    <a href="calculators.html#return" class="group bg-white hover:border-[#0EA783] border border-[#E5EAF0] rounded-xl p-3 text-center flex flex-col justify-between transition">
-      <div>
-        <div class="w-9 h-9 mx-auto rounded-lg bg-[#E2F5EE] text-[#087F64] flex items-center justify-center text-base">📈</div>
-        <h3 class="mt-2 text-xs font-extrabold text-[#0C2238] group-hover:text-[#087F64] leading-snug">
-          Investment Return Calculator
-        </h3>
-      </div>
-      <span class="mt-2.5 text-[11px] font-bold text-[#0EA783]">Calculate Now →</span>
-    </a>
-
-    <a href="calculators.html#mortgage" class="group bg-white hover:border-[#0EA783] border border-[#E5EAF0] rounded-xl p-3 text-center flex flex-col justify-between transition">
-      <div>
-        <div class="w-9 h-9 mx-auto rounded-lg bg-[#E2F5EE] text-[#087F64] flex items-center justify-center text-base">🏠</div>
-        <h3 class="mt-2 text-xs font-extrabold text-[#0C2238] group-hover:text-[#087F64] leading-snug">
-          Mortgage Calculator
-        </h3>
-      </div>
-      <span class="mt-2.5 text-[11px] font-bold text-[#0EA783]">Calculate Now →</span>
-    </a>
-
-    <a href="calculators.html#retirement" class="group bg-white hover:border-[#0EA783] border border-[#E5EAF0] rounded-xl p-3 text-center flex flex-col justify-between transition">
-      <div>
-        <div class="w-9 h-9 mx-auto rounded-lg bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center text-base">🏖️</div>
-        <h3 class="mt-2 text-xs font-extrabold text-[#0C2238] group-hover:text-[#087F64] leading-snug">
-          Retirement Calculator
-        </h3>
-      </div>
-      <span class="mt-2.5 text-[11px] font-bold text-[#0EA783]">Calculate Now →</span>
-    </a>
-
-    <a href="calculators.html#portfolio" class="group bg-white hover:border-[#0EA783] border border-[#E5EAF0] rounded-xl p-3 text-center flex flex-col justify-between transition col-span-2 sm:col-span-1">
-      <div>
-        <div class="w-9 h-9 mx-auto rounded-lg bg-[#E2F5EE] text-[#087F64] flex items-center justify-center text-base">🥧</div>
-        <h3 class="mt-2 text-xs font-extrabold text-[#0C2238] group-hover:text-[#087F64] leading-snug">
-          Portfolio Allocation Calculator
-        </h3>
-      </div>
-      <span class="mt-2.5 text-[11px] font-bold text-[#0EA783]">Calculate Now →</span>
-    </a>
   </div>
 </section>
