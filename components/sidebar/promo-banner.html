@@ -1,0 +1,123 @@
+<!-- ==========================================================================
+     ZevoraFinance — Sidebar Promo / CTA Banner Component
+     File: components/sidebar/promo-banner.html
+     ========================================================================== -->
+
+<section class="section-card sidebar-promo-card" aria-labelledby="sidebarPromoHeading">
+  <span class="promo-badge">FREE TOOLS</span>
+
+  <h2 class="promo-title" id="sidebarPromoHeading">
+    Plan Your Next Move With Confidence
+  </h2>
+
+  <p class="promo-desc">
+    Run quick scenarios with our Compound Interest, ROI, and Mortgage calculators—no signup required.
+  </p>
+
+  <ul class="promo-perks">
+    <li>Instant growth projections</li>
+    <li>Side-by-side return comparisons</li>
+    <li>Mobile-friendly &amp; fast</li>
+  </ul>
+
+  <div class="promo-actions">
+    <a href="pages/calculators.html" class="btn promo-btn-primary">Open Calculators →</a>
+    <a href="pages/platforms.html" class="btn promo-btn-ghost">Compare Platforms</a>
+  </div>
+</section>
+
+<style>
+  .sidebar-promo-card {
+    background:
+      radial-gradient(circle at 90% 10%, rgba(74, 222, 128, 0.25), transparent 50%),
+      linear-gradient(145deg, #06281e 0%, #0f5132 100%);
+    border: 1px solid rgba(74, 222, 128, 0.28);
+    color: #ffffff;
+  }
+
+  .promo-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(74, 222, 128, 0.18);
+    border: 1px solid rgba(134, 239, 172, 0.4);
+    color: #bbf7d0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+
+  .promo-title {
+    font-size: 17px;
+    line-height: 1.3;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  .promo-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #dcfce7;
+    margin-bottom: 12px;
+  }
+
+  .promo-perks {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .promo-perks li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 12.5px;
+    color: #e2e8f0;
+  }
+
+  .promo-perks li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #4ade80;
+    font-weight: 800;
+  }
+
+  .promo-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .promo-btn-primary {
+    width: 100%;
+    text-align: center;
+    background-color: #4ade80;
+    color: #06281e;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+  }
+
+  .promo-btn-primary:hover {
+    background-color: #86efac;
+  }
+
+  .promo-btn-ghost {
+    width: 100%;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: var(--radius-md);
+  }
+
+  .promo-btn-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+  }
+</style>
