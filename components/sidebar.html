@@ -1,143 +1,209 @@
-<!-- Today's Top Picks -->
-<div class="bg-white rounded-xl border border-slate-200/90 p-5 shadow-sm">
-  <h2 class="text-base font-extrabold text-[#0B2240] flex items-center gap-2 mb-4">
-    <span>🏆</span> Today's Top Picks
-  </h2>
-  <div class="space-y-3 divide-y divide-slate-100 text-xs">
-    <div class="pt-1 flex items-center justify-between gap-2">
-      <div class="flex items-start gap-2.5">
-        <span class="font-extrabold text-sm text-slate-400">1.</span>
-        <div>
-          <div class="font-bold text-[#0B2240]">Kikoff Credit Builder</div>
-          <div class="text-[11px] text-slate-500">Best for low monthly cost</div>
-        </div>
-      </div>
-      <span class="bg-emerald-50 text-[#00A859] border border-emerald-200 text-[11px] font-bold px-2.5 py-1 rounded-md shrink-0">$5/mo</span>
+<div class="space-y-5">
+
+  <!-- 1. Market Overview Widget (Illustrative Sample Data) -->
+  <section aria-labelledby="zv-market-heading" class="bg-white rounded-2xl border border-[#E5EAF0] p-4 sm:p-5 shadow-xs">
+    <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E5EAF0]">
+      <h2 id="zv-market-heading" class="text-sm font-extrabold text-[#0C2238] tracking-tight">
+        Market Overview
+      </h2>
+      <span class="inline-flex items-center gap-1.5 text-[10px] font-bold bg-[#E2F5EE] text-[#087F64] px-2 py-0.5 rounded-full">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#0EA783]"></span>
+        <span>Sample</span>
+      </span>
     </div>
 
-    <div class="pt-3 flex items-center justify-between gap-2">
-      <div class="flex items-start gap-2.5">
-        <span class="font-extrabold text-sm text-slate-400">2.</span>
-        <div>
-          <div class="font-bold text-[#0B2240]">Self Credit Builder</div>
-          <div class="text-[11px] text-slate-500">Best for savings + credit</div>
-        </div>
-      </div>
-      <span class="bg-emerald-50 text-[#00A859] border border-emerald-200 text-[11px] font-bold px-2.5 py-1 rounded-md shrink-0">$25/mo</span>
+    <!-- Index Tabs -->
+    <div class="grid grid-cols-3 gap-1.5 bg-[#F4F7FA] p-1 rounded-xl mt-3.5 text-[11px] font-bold">
+      <button type="button" onclick="zvSwitchIndex('sp500', this)" class="zv-idx-tab py-1.5 rounded-lg bg-[#0C2238] text-white transition">
+        S&amp;P 500
+      </button>
+      <button type="button" onclick="zvSwitchIndex('nasdaq', this)" class="zv-idx-tab py-1.5 rounded-lg text-[#25384A] hover:bg-white transition">
+        NASDAQ
+      </button>
+      <button type="button" onclick="zvSwitchIndex('dow', this)" class="zv-idx-tab py-1.5 rounded-lg text-[#25384A] hover:bg-white transition">
+        DOW JONES
+      </button>
     </div>
 
-    <div class="pt-3 flex items-center justify-between gap-2">
-      <div class="flex items-start gap-2.5">
-        <span class="font-extrabold text-sm text-slate-400">3.</span>
-        <div>
-          <div class="font-bold text-[#0B2240]">EarnIn</div>
-          <div class="text-[11px] text-slate-500">Best for quick cash</div>
-        </div>
+    <!-- Index Value + Mini Trend Bar -->
+    <div class="mt-3.5 flex items-end justify-between gap-2">
+      <div>
+        <div id="zv-idx-price" class="text-xl font-extrabold text-[#0C2238] tracking-tight">6,849.09</div>
+        <div id="zv-idx-change" class="text-xs font-bold text-[#087F64] mt-0.5">▲ +56.14 (+0.83%)</div>
       </div>
-      <span class="bg-emerald-50 text-[#00A859] border border-emerald-200 text-[11px] font-bold px-2.5 py-1 rounded-md shrink-0">Up to $100</span>
+      <div class="flex items-end gap-1 h-10 pb-0.5" aria-hidden="true">
+        <span class="w-1.5 h-4 rounded-xs bg-[#0EA783]/35"></span>
+        <span class="w-1.5 h-5 rounded-xs bg-[#0EA783]/50"></span>
+        <span class="w-1.5 h-3.5 rounded-xs bg-[#0EA783]/45"></span>
+        <span class="w-1.5 h-7 rounded-xs bg-[#0EA783]/70"></span>
+        <span class="w-1.5 h-8 rounded-xs bg-[#0EA783]/85"></span>
+        <span class="w-1.5 h-10 rounded-xs bg-[#0EA783]"></span>
+      </div>
     </div>
 
-    <div class="pt-3 flex items-center justify-between gap-2">
-      <div class="flex items-start gap-2.5">
-        <span class="font-extrabold text-sm text-slate-400">4.</span>
-        <div>
-          <div class="font-bold text-[#0B2240]">Brigit</div>
-          <div class="text-[11px] text-slate-500">Best for smaller amounts</div>
-        </div>
-      </div>
-      <span class="bg-emerald-50 text-[#00A859] border border-emerald-200 text-[11px] font-bold px-2.5 py-1 rounded-md shrink-0">Up to $250</span>
+    <!-- Timeframe Pills -->
+    <div class="grid grid-cols-5 gap-1 mt-3 pt-3 border-t border-[#E5EAF0] text-[10px] font-bold text-center">
+      <button type="button" onclick="zvSetRange(this)" class="zv-rng-btn py-1 rounded bg-[#E2F5EE] text-[#087F64]">1D</button>
+      <button type="button" onclick="zvSetRange(this)" class="zv-rng-btn py-1 rounded text-[#718096] hover:bg-[#F4F7FA]">1W</button>
+      <button type="button" onclick="zvSetRange(this)" class="zv-rng-btn py-1 rounded text-[#718096] hover:bg-[#F4F7FA]">1M</button>
+      <button type="button" onclick="zvSetRange(this)" class="zv-rng-btn py-1 rounded text-[#718096] hover:bg-[#F4F7FA]">1Y</button>
+      <button type="button" onclick="zvSetRange(this)" class="zv-rng-btn py-1 rounded text-[#718096] hover:bg-[#F4F7FA]">5Y</button>
     </div>
-  </div>
-  <a href="#comparison" class="block text-center text-xs font-bold text-[#1D63DC] hover:underline mt-4 pt-3 border-t border-slate-100">
-    View All Top Picks →
-  </a>
-</div>
+    <p class="text-[10px] text-[#718096] mt-2">Illustrative benchmark snapshot for layout preview.</p>
+  </section>
 
-<!-- Need Extra Cash Promo Card -->
-<div class="bg-[#0B2240] text-white rounded-xl p-5 shadow-sm relative overflow-hidden">
-  <div class="relative z-10">
-    <div class="flex items-center gap-2 text-sm font-extrabold mb-1">
-      <span class="w-6 h-6 rounded-full bg-[#1D63DC] inline-flex items-center justify-center text-xs">$</span>
-      <span>Need Extra Cash?</span>
+  <!-- 2. Smart Investing Newsletter Card -->
+  <section aria-labelledby="zv-news-heading" class="rounded-2xl bg-[#0C2238] text-white p-4 sm:p-5 border border-[#153650] shadow-xs">
+    <div class="flex items-center justify-between gap-2">
+      <h2 id="zv-news-heading" class="text-sm sm:text-base font-extrabold leading-snug">
+        Smart Investing Made Simple
+      </h2>
+      <span class="w-8 h-8 rounded-lg bg-[#0EA783]/20 text-[#34D399] flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      </span>
     </div>
-    <p class="text-xs text-slate-300 mb-4 max-w-[210px]">
-      Get up to $500 before your next paycheck with zero interest.
+    <p class="text-xs text-[#D0DCE7] mt-1.5 leading-relaxed">
+      Get expert tips, tools and strategies delivered to your inbox.
     </p>
-    <a href="article.html?slug=best-cash-advance-apps-2026" class="inline-flex items-center gap-1.5 bg-[#00A859] hover:bg-[#008F4C] text-white text-xs font-bold px-4 py-2.5 rounded-lg transition">
-      Check Cash Advance Options →
-    </a>
-  </div>
-  <div class="absolute -right-3 -bottom-3 text-6xl opacity-20 select-none">💵</div>
-</div>
 
-<!-- Financial Calculators Widget -->
-<div class="bg-white rounded-xl border border-slate-200/90 p-5 shadow-sm">
-  <h2 class="text-base font-extrabold text-[#0B2240] flex items-center gap-2">
-    <span>🧮</span> Financial Calculators
-  </h2>
-  <p class="text-[11px] text-slate-500 mt-0.5 mb-4">Plan smarter. Make better decisions.</p>
-
-  <div class="space-y-2.5 text-xs">
-    <a href="calculators.html#credit-sim" class="flex items-center justify-between p-3 rounded-lg border border-slate-200 hover:border-[#1D63DC] hover:bg-blue-50/40 transition">
-      <div class="flex items-center gap-3">
-        <span class="w-8 h-8 rounded-lg bg-blue-100 text-[#1D63DC] flex items-center justify-center font-bold text-sm">📊</span>
-        <div>
-          <div class="font-bold text-[#0B2240]">Credit Score Simulator</div>
-          <div class="text-[11px] text-slate-500">See how different actions impact your score.</div>
-        </div>
-      </div>
-      <span class="text-slate-400 font-bold">›</span>
-    </a>
-
-    <a href="calculators.html#loan-apr" class="flex items-center justify-between p-3 rounded-lg border border-slate-200 hover:border-[#1D63DC] hover:bg-blue-50/40 transition">
-      <div class="flex items-center gap-3">
-        <span class="w-8 h-8 rounded-lg bg-blue-100 text-[#1D63DC] flex items-center justify-center font-bold text-sm">💳</span>
-        <div>
-          <div class="font-bold text-[#0B2240]">Loan APR Calculator</div>
-          <div class="text-[11px] text-slate-500">Estimate your monthly payments.</div>
-        </div>
-      </div>
-      <span class="text-slate-400 font-bold">›</span>
-    </a>
-
-    <a href="calculators.html#utilization" class="flex items-center justify-between p-3 rounded-lg border border-slate-200 hover:border-[#1D63DC] hover:bg-blue-50/40 transition">
-      <div class="flex items-center gap-3">
-        <span class="w-8 h-8 rounded-lg bg-blue-100 text-[#1D63DC] flex items-center justify-center font-bold text-sm">📉</span>
-        <div>
-          <div class="font-bold text-[#0B2240]">Credit Utilization Calculator</div>
-          <div class="text-[11px] text-slate-500">Find your ideal utilization rate.</div>
-        </div>
-      </div>
-      <span class="text-slate-400 font-bold">›</span>
-    </a>
-  </div>
-
-  <a href="calculators.html" class="block text-center text-xs font-bold text-[#1D63DC] hover:underline mt-4 pt-3 border-t border-slate-100">
-    View All Calculators →
-  </a>
-</div>
-
-<!-- What Our Readers Say -->
-<div class="bg-white rounded-xl border border-slate-200/90 p-5 shadow-sm">
-  <h2 class="text-base font-extrabold text-[#0B2240] flex items-center gap-2">
-    <span>💬</span> What Our Readers Say
-  </h2>
-  <p class="text-[11px] text-slate-500 mt-0.5 mb-4">Real people. Real results.</p>
-
-  <div class="flex items-start gap-3">
-    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80" alt="Sarah M." class="w-11 h-11 rounded-full object-cover border border-slate-200 shrink-0" />
-    <div>
-      <div class="text-amber-400 text-xs tracking-wider mb-1">★★★★★</div>
-      <p class="text-xs text-slate-600 italic leading-relaxed">
-        "Kikoff helped me go from a 580 to a 680 in just 5 months. The process was super easy and affordable!"
+    <form onsubmit="event.preventDefault(); const msg = document.getElementById('zv-sub-msg'); if (msg) { msg.classList.remove('hidden'); }" class="mt-3.5 space-y-2">
+      <input
+        type="email"
+        required
+        placeholder="Your email address"
+        class="w-full h-9 px-3 rounded-lg bg-white text-[#25384A] placeholder-[#718096] text-xs focus:outline-none"
+      />
+      <button
+        type="submit"
+        class="w-full h-9 rounded-lg bg-[#0EA783] hover:bg-[#087F64] text-white font-bold text-xs transition"
+      >
+        Subscribe
+      </button>
+      <p id="zv-sub-msg" class="hidden text-[11px] text-[#34D399] font-semibold">
+        Subscribed! Weekly wealth insights will be sent.
       </p>
-      <div class="mt-2.5 flex items-center justify-between">
-        <div>
-          <div class="text-xs font-bold text-[#0B2240]">Sarah M.</div>
-          <div class="text-[10px] text-slate-400">Phoenix, AZ</div>
-        </div>
-        <span class="text-[10px] font-bold text-[#1D63DC]">Kikoff User</span>
-      </div>
+    </form>
+  </section>
+
+  <!-- 3. Popular Articles (1 - 5) -->
+  <section aria-labelledby="zv-popular-heading" class="bg-white rounded-2xl border border-[#E5EAF0] p-4 sm:p-5 shadow-xs">
+    <div class="flex items-center gap-2 pb-3 border-b border-[#E5EAF0]">
+      <span class="w-7 h-7 rounded-lg bg-[#C6A66B]/20 text-[#9A7A3E] flex items-center justify-center">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+        </svg>
+      </span>
+      <h2 id="zv-popular-heading" class="text-sm font-extrabold text-[#0C2238] tracking-tight">
+        Popular Articles
+      </h2>
     </div>
-  </div>
+
+    <div class="divide-y divide-[#E5EAF0] mt-1">
+      <a href="article.html?slug=boost-credit-score-2026" class="group py-2.5 flex items-center gap-3">
+        <span class="w-5 text-xs font-extrabold text-[#0EA783] shrink-0">1</span>
+        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=160&q=75" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#F4F7FA]" />
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-[#0C2238] group-hover:text-[#087F64] line-clamp-1 transition-colors">Best Credit &amp; Rewards Cards</div>
+          <div class="text-[10px] text-[#718096]">12 min read</div>
+        </div>
+      </a>
+
+      <a href="compare.html#stocks-vs-real-estate" class="group py-2.5 flex items-center gap-3">
+        <span class="w-5 text-xs font-extrabold text-[#0EA783] shrink-0">2</span>
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=160&q=75" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#F4F7FA]" />
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-[#0C2238] group-hover:text-[#087F64] line-clamp-1 transition-colors">Real Estate vs Stocks: Which Wins?</div>
+          <div class="text-[10px] text-[#718096]">10 min read</div>
+        </div>
+      </a>
+
+      <a href="guides.html" class="group py-2.5 flex items-center gap-3">
+        <span class="w-5 text-xs font-extrabold text-[#0EA783] shrink-0">3</span>
+        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=160&q=75" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#F4F7FA]" />
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-[#0C2238] group-hover:text-[#087F64] line-clamp-1 transition-colors">How to Build a Diversified Portfolio</div>
+          <div class="text-[10px] text-[#718096]">14 min read</div>
+        </div>
+      </a>
+
+      <a href="investing.html#crypto" class="group py-2.5 flex items-center gap-3">
+        <span class="w-5 text-xs font-extrabold text-[#0EA783] shrink-0">4</span>
+        <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=160&q=75" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#F4F7FA]" />
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-[#0C2238] group-hover:text-[#087F64] line-clamp-1 transition-colors">Crypto Investment: Risks &amp; Rewards</div>
+          <div class="text-[10px] text-[#718096]">11 min read</div>
+        </div>
+      </a>
+
+      <a href="blog.html" class="group py-2.5 flex items-center gap-3">
+        <span class="w-5 text-xs font-extrabold text-[#0EA783] shrink-0">5</span>
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=160&q=75" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#F4F7FA]" />
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-[#0C2238] group-hover:text-[#087F64] line-clamp-1 transition-colors">Smart Money Habits for Long-Term Wealth</div>
+          <div class="text-[10px] text-[#718096]">9 min read</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. Quick Links Card -->
+  <section aria-labelledby="zv-quick-heading" class="bg-white rounded-2xl border border-[#E5EAF0] p-4 sm:p-5 shadow-xs">
+    <h2 id="zv-quick-heading" class="text-sm font-extrabold text-[#0C2238] pb-3 border-b border-[#E5EAF0]">
+      Quick Links
+    </h2>
+    <ul class="mt-2.5 space-y-2 text-xs font-semibold text-[#25384A]">
+      <li><a href="guides.html" class="flex items-center justify-between py-1 hover:text-[#087F64] transition"><span>Investment Guides</span><span>→</span></a></li>
+      <li><a href="investing.html" class="flex items-center justify-between py-1 hover:text-[#087F64] transition"><span>Investment Platforms</span><span>→</span></a></li>
+      <li><a href="calculators.html" class="flex items-center justify-between py-1 hover:text-[#087F64] transition"><span>Financial Calculators</span><span>→</span></a></li>
+      <li><a href="compare.html" class="flex items-center justify-between py-1 hover:text-[#087F64] transition"><span>Asset Comparisons</span><span>→</span></a></li>
+      <li><a href="about.html" class="flex items-center justify-between py-1 hover:text-[#087F64] transition"><span>About ZevoraFinance</span><span>→</span></a></li>
+    </ul>
+  </section>
+
+  <!-- 5. Risk Management Tip Card -->
+  <section aria-labelledby="zv-risk-heading" class="rounded-2xl bg-[#EBF7F1] border border-[#CBEAD9] p-4 sm:p-5 shadow-xs">
+    <div class="flex items-center gap-2 text-[#087F64]">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+      </svg>
+      <h2 id="zv-risk-heading" class="text-xs font-extrabold uppercase tracking-wider">Risk Management Tip</h2>
+    </div>
+    <p class="text-xs text-[#25384A] mt-2 leading-relaxed">
+      Diversify across asset classes and avoid over-concentrating capital in a single high-volatility position.
+    </p>
+    <a href="guides.html" class="inline-flex items-center gap-1 text-xs font-extrabold text-[#087F64] hover:text-[#0C2238] mt-3 transition">
+      <span>Learn More</span>
+      <span>→</span>
+    </a>
+  </section>
+
 </div>
+
+<script>
+  (function initSidebarSample() {
+    const data = {
+      sp500: { price: '6,849.09', change: '▲ +56.14 (+0.83%)' },
+      nasdaq: { price: '21,420.50', change: '▲ +198.40 (+0.93%)' },
+      dow: { price: '44,915.20', change: '▲ +142.10 (+0.32%)' }
+    };
+    window.zvSwitchIndex = function(key, btn) {
+      const item = data[key] || data.sp500;
+      const p = document.getElementById('zv-idx-price');
+      const c = document.getElementById('zv-idx-change');
+      if (p) p.textContent = item.price;
+      if (c) c.textContent = item.change;
+      document.querySelectorAll('.zv-idx-tab').forEach(t => {
+        t.className = 'zv-idx-tab py-1.5 rounded-lg text-[#25384A] hover:bg-white transition';
+      });
+      if (btn) btn.className = 'zv-idx-tab py-1.5 rounded-lg bg-[#0C2238] text-white transition';
+    };
+    window.zvSetRange = function(btn) {
+      document.querySelectorAll('.zv-rng-btn').forEach(b => {
+        b.className = 'zv-rng-btn py-1 rounded text-[#718096] hover:bg-[#F4F7FA]';
+      });
+      if (btn) btn.className = 'zv-rng-btn py-1 rounded bg-[#E2F5EE] text-[#087F64]';
+    };
+  })();
+</script>
