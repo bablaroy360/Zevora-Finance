@@ -3,36 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZevoraFinance — Build Wealth. Invest With Confidence.</title>
+  <title>ZevoraFinance — Smart Investing, Platforms &amp; Calculators</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #F4F7FA;
-      color: #25384A;
-    }
-  </style>
 </head>
-<body data-page="home" class="antialiased">
+<body class="bg-[#F4F7FA] text-[#25384A] antialiased">
+  <!-- নতুন Header (অটো অ্যাক্টিভ হাইলাইটসহ) -->
+  <div id="zv-header"></div>
 
-  <!-- Header -->
-  <div id="slot-header"></div>
+  <!-- Ticker Bar -->
+  <div id="zv-ticker"></div>
 
-  <!-- Hero -->
-  <div id="slot-hero"></div>
+  <!-- হোমপেজের নিজস্ব Hero স্লট -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div id="zv-home-hero"></div>
+  </div>
 
-  <!-- Live Market Ticker -->
-  <div id="slot-ticker"></div>
-
-  <!-- Main Content + Right Sidebar (12 Col Grid) -->
-  <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Main Content + Sidebar Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- Left Main Column (8 Cols): 15 Independent Body Slots -->
-      <div class="lg:col-span-8 space-y-6 min-w-0">
+      <!-- Left / Main Body (Home এর সব সেকশন) -->
+      <div class="lg:col-span-8 space-y-6">
         <div id="sec-01"></div>
         <div id="sec-02"></div>
         <div id="sec-03"></div>
@@ -50,93 +40,59 @@
         <div id="sec-15"></div>
       </div>
 
-      <!-- Right Sidebar Column (4 Cols): 12 Independent Sidebar Slots -->
-      <aside class="lg:col-span-4 space-y-6 min-w-0">
+      <!-- Right Sidebar -->
+      <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
         <div id="sb-01"></div>
         <div id="sb-02"></div>
         <div id="sb-03"></div>
         <div id="sb-04"></div>
         <div id="sb-05"></div>
         <div id="sb-06"></div>
-        <div id="sb-07"></div>
-        <div id="sb-08"></div>
-        <div id="sb-09"></div>
-        <div id="sb-10"></div>
-        <div id="sb-11"></div>
-        <div id="sb-12"></div>
       </aside>
-
     </div>
   </main>
 
-  <!-- Separate Section Above Footer -->
-  <div id="slot-above-footer"></div>
-
-  <!-- Separate Footer -->
-  <div id="slot-footer"></div>
+  <!-- Footer -->
+  <div id="zv-footer"></div>
 
   <script>
-    async function zvLoad(targetId, path) {
-      const box = document.getElementById(targetId);
-      if (!box) return;
+    async function loadSlot(id, file) {
+      const el = document.getElementById(id);
+      if (!el) return;
       try {
-        const res = await fetch(path);
-        if (!res.ok) return;
-        const html = await res.text();
-        box.innerHTML = html;
-
-        // Execute inline scripts inside loaded component if present
-        box.querySelectorAll('script').forEach((oldScript) => {
-          const newScript = document.createElement('script');
-          Array.from(oldScript.attributes).forEach((attr) => {
-            newScript.setAttribute(attr.name, attr.value);
+        const res = await fetch(file);
+        if (res.ok) {
+          el.innerHTML = await res.text();
+          // কম্পোনেন্টের ভেতরের script রান করানোর জন্য (যেমন header-এর অ্যাক্টিভ মেনু হাইলাইট)
+          el.querySelectorAll("script").forEach((oldScript) => {
+            const s = document.createElement("script");
+            if (oldScript.src) s.src = oldScript.src;
+            else s.textContent = oldScript.textContent;
+            document.body.appendChild(s);
           });
-          newScript.textContent = oldScript.textContent;
-          oldScript.replaceWith(newScript);
-        });
-      } catch (_) {
-        // Skip missing component files cleanly
+        }
+      } catch (e) {
+        console.error("Failed to load:", file, e);
       }
     }
 
-    // Global Layout Components
-    zvLoad('slot-header', 'components/header.html');
-    zvLoad('slot-hero', 'components/hero.html');
-    zvLoad('slot-ticker', 'components/ticker.html');
-    zvLoad('slot-above-footer', 'components/above-footer.html');
-    zvLoad('slot-footer', 'components/footer.html');
+    // Header & Footer & Ticker
+    loadSlot("zv-header", "components/header.html");
+    loadSlot("zv-ticker", "components/ticker.html");
+    loadSlot("zv-home-hero", "components/home-hero.html");
+    loadSlot("zv-footer", "components/footer.html");
 
-    // Home Body Blocks (sec-01 to sec-15)
-    zvLoad('sec-01', 'components/sec-01-categories.html');
-    zvLoad('sec-02', 'components/sec-02-featured.html');
-    zvLoad('sec-03', 'components/sec-03-calculators.html');
-    zvLoad('sec-04', 'components/sec-04-comparisons.html');
-    zvLoad('sec-05', 'components/sec-05-articles.html');
-    zvLoad('sec-06', 'components/sec-06.html');
-    zvLoad('sec-07', 'components/sec-07.html');
-    zvLoad('sec-08', 'components/sec-08.html');
-    zvLoad('sec-09', 'components/sec-09.html');
-    zvLoad('sec-10', 'components/sec-10.html');
-    zvLoad('sec-11', 'components/sec-11.html');
-    zvLoad('sec-12', 'components/sec-12.html');
-    zvLoad('sec-13', 'components/sec-13.html');
-    zvLoad('sec-14', 'components/sec-14.html');
-    zvLoad('sec-15', 'components/sec-15.html');
+    // Home Body Sections (01 - 15)
+    for (let i = 1; i <= 15; i++) {
+      const num = String(i).padStart(2, "0");
+      loadSlot(`sec-${num}`, `components/sec-${num}.html`);
+    }
 
-    // Home Sidebar Blocks (sb-01 to sb-12)
-    zvLoad('sb-01', 'components/sb-01.html');
-    zvLoad('sb-02', 'components/sb-02.html');
-    zvLoad('sb-03', 'components/sb-03.html');
-    zvLoad('sb-04', 'components/sb-04.html');
-    zvLoad('sb-05', 'components/sb-05.html');
-    zvLoad('sb-06', 'components/sb-06.html');
-    zvLoad('sb-07', 'components/sb-07.html');
-    zvLoad('sb-08', 'components/sb-08.html');
-    zvLoad('sb-09', 'components/sb-09.html');
-    zvLoad('sb-10', 'components/sb-10.html');
-    zvLoad('sb-11', 'components/sb-11.html');
-    zvLoad('sb-12', 'components/sb-12.html');
+    // Sidebar Sections (01 - 06)
+    for (let i = 1; i <= 6; i++) {
+      const num = String(i).padStart(2, "0");
+      loadSlot(`sb-${num}`, `components/sb-${num}.html`);
+    }
   </script>
-
 </body>
 </html>
