@@ -1,0 +1,115 @@
+<!-- ==========================================================================
+     ZevoraFinance — Popular Financial Calculators Section Component
+     File: components/sections/calculators.html
+     ========================================================================== -->
+
+<section class="section-card calculators-section" aria-labelledby="calculatorsHeading">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title" id="calculatorsHeading">Popular Financial Calculators</h2>
+      <p class="section-subtitle">Estimate compounding, investment returns, mortgage payments, and retirement goals</p>
+    </div>
+    <a href="pages/calculators.html" class="section-link">All calculators →</a>
+  </div>
+
+  <div class="grid-3 calc-cards-grid">
+    <a href="pages/calculators.html#compound-interest" class="calc-card">
+      <div class="calc-card-top">
+        <span class="calc-icon" aria-hidden="true">📈</span>
+        <span class="calc-pill">Most Used</span>
+      </div>
+      <h3 class="calc-title">Compound Interest</h3>
+      <p class="calc-desc">See how regular contributions and compounding grow your money over time.</p>
+      <span class="calc-cta">Calculate now →</span>
+    </a>
+
+    <a href="pages/calculators.html#roi-calculator" class="calc-card">
+      <div class="calc-card-top">
+        <span class="calc-icon" aria-hidden="true">💹</span>
+        <span class="calc-pill">Returns</span>
+      </div>
+      <h3 class="calc-title">ROI Calculator</h3>
+      <p class="calc-desc">Measure percentage return and annualized performance on any investment.</p>
+      <span class="calc-cta">Calculate now →</span>
+    </a>
+
+    <a href="pages/calculators.html#mortgage-loan" class="calc-card">
+      <div class="calc-card-top">
+        <span class="calc-icon" aria-hidden="true">🏠</span>
+        <span class="calc-pill">Monthly Plan</span>
+      </div>
+      <h3 class="calc-title">Mortgage &amp; Loan</h3>
+      <p class="calc-desc">Break down monthly installments, total interest cost, and payoff schedules.</p>
+      <span class="calc-cta">Calculate now →</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .calc-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-surface);
+    transition: all var(--transition-fast);
+  }
+
+  .calc-card:hover {
+    border-color: var(--color-primary-light);
+    background-color: var(--color-primary-tint);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .calc-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .calc-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .calc-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    background-color: var(--color-primary-tint);
+    border: 1px solid var(--color-primary-soft);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+  }
+
+  .calc-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-text-main);
+  }
+
+  .calc-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  .calc-cta {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-top: 4px;
+  }
+</style>
