@@ -1,0 +1,97 @@
+<!-- ==========================================================================
+     ZevoraFinance — Explore Categories Grid Component
+     File: components/sections/categories.html
+     ========================================================================== -->
+
+<section class="section-card categories-section" aria-labelledby="categoriesHeading">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title" id="categoriesHeading">Explore Financial Topics</h2>
+      <p class="section-subtitle">Jump straight into key investing areas, market updates, tools, and guides</p>
+    </div>
+    <a href="pages/investing.html" class="section-link">All topics →</a>
+  </div>
+
+  <div class="grid-6 categories-grid">
+    <a href="pages/investing.html" class="category-tile">
+      <span class="category-icon" aria-hidden="true">📊</span>
+      <strong class="category-name">Investing</strong>
+      <span class="category-desc">Stocks, real estate, crypto &amp; income</span>
+    </a>
+
+    <a href="pages/markets.html" class="category-tile">
+      <span class="category-icon" aria-hidden="true">🌐</span>
+      <strong class="category-name">Markets</strong>
+      <span class="category-desc">Indices, gold, crypto &amp; macro</span>
+    </a>
+
+    <a href="pages/financial-news.html" class="category-tile">
+      <span class="category-icon" aria-hidden="true">📰</span>
+      <strong class="category-name">Financial News</strong>
+      <span class="category-desc">Daily market &amp; economy briefs</span>
+    </a>
+
+    <a href="pages/comparisons.html" class="category-tile">
+      <span class="category-icon" aria-hidden="true">⚖️</span>
+      <strong class="category-name">Comparisons</strong>
+      <span class="category-desc">Side-by-side asset &amp; product picks</span>
+    </a>
+
+    <a href="pages/platforms.html" class="category-tile">
+      <span class="category-icon" aria-hidden="true">🏦</span>
+      <strong class="category-name">Platforms</strong>
+      <span class="category-desc">Brokers, exchanges &amp; accounts</span>
+    </a>
+
+    <a href="pages/calculators.html" class="category-tile">
+      <span class="category-icon" aria-hidden="true">🧮</span>
+      <strong class="category-name">Calculators</strong>
+      <span class="category-desc">Compound, ROI, mortgage &amp; more</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .category-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 15px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-subtle);
+    transition: all var(--transition-fast);
+  }
+
+  .category-tile:hover {
+    background-color: var(--color-primary-tint);
+    border-color: var(--color-primary-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .category-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+  }
+
+  .category-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text-main);
+  }
+
+  .category-desc {
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+  }
+</style>
