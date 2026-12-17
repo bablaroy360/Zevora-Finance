@@ -1,0 +1,139 @@
+<style>
+  @keyframes zvTickerScroll {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  .zv-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: zvTickerScroll 32s linear infinite;
+  }
+  .zv-ticker-wrap:hover .zv-ticker-track {
+    animation-play-state: paused;
+  }
+</style>
+
+<div class="zv-ticker-wrap bg-[#0C2238] text-white border-y border-[#153650] overflow-hidden select-none">
+  <div class="max-w-[1280px] mx-auto flex items-center">
+    
+    <!-- বাম পাশের ফিক্সড ব্যাজ -->
+    <div class="relative z-10 bg-[#0EA783] text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-wider px-3 sm:px-4 py-2.5 flex items-center gap-1.5 shrink-0 shadow-md">
+      <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+      <span>Live Markets</span>
+    </div>
+
+    <!-- স্ক্রোলিং অংশ (Right → Left) -->
+    <div class="overflow-hidden flex-1 py-2.5">
+      <div class="zv-ticker-track items-center gap-8 text-xs font-semibold">
+        
+        <!-- সেট ১ -->
+        <div class="flex items-center gap-8 pr-8">
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#D0DCE7] font-bold">S&amp;P 500</span>
+            <span class="text-white font-extrabold">6,849.09</span>
+            <span class="text-[#34D399] bg-[#0EA783]/20 px-1.5 py-0.5 rounded text-[11px]">▲ +0.83%</span>
+          </span>
+          <span class="text-[#153650]">•</span>
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#D0DCE7] font-bold">NASDAQ</span>
+            <span class="text-white font-extrabold">21,420.50</span>
+            <span class="text-[#34D399] bg-[#0EA783]/20 px-1.5 py-0.5 rounded text-[11px]">▲ +0.93%</span>
+          </span>
+          <span class="text-[#153650]">•</span>
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#D0DCE7] font-bold">DOW JONES</span>
+            <span class="text-white font-extrabold">44,915.20</span>
+            <span class="text-[#34D399] bg-[#0EA783]/20 px-1.5 py-0.5 rounded text-[11px]">▲ +0.32%</span>
+          </span>
+          <span class="text-[#153650]">•</span>
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#C6A66B] font-bold">GOLD</span>
+            <span class="text-white font-extrabold">$2,684.30</span>
+            <span class="text-[#34D399] bg-[#0EA783]/20 px-1.5 py-0.5 rounded text-[11px]">▲ +0.41%</span>
+          </span>
+          <span class="text-[#153650]">•</span>
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#C6A66B] font-bold">BTC/USD</span>
+            <span class="text-white font-extrabold">$104,280</span>
+            <span class="text-[#F87171] bg-red-500/20 px-1.5 py-0.5 rounded text-[11px]">▼ -0.64%</span>
+          </span>
+          <span class="text-[#153650]">•</span>
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#D0DCE7] font-bold">AAPL</span>
+            <span class="text-white font-extrabold">$248.12</span>
+            <span class="text-[#34D399] bg-[#0EA783]/20 px-1.5 py-0.5 rounded text-[11px]">▲ +1.12%</span>
+          </span>
+          <span class="text-[#153650]">•</span>
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#D0DCE7] font-bold">NVDA</span>
+            <span class="text-white font-extrabold">$138.75</span>
+            <span class="text-[#34D399] bg-[#0EA783]/20 px-1.5 py-0.5 rounded text-[11px]">▲ +2.05%</span>
+          </span>
+          <span class="text-[#153650]">•</span>
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#D0DCE7] font-bold">EUR/USD</span>
+            <span class="text-white font-extrabold">1.0524</span>
+            <span class="text-[#F87171] bg-red-500/20 px-1.5 py-0.5 rounded text-[11px]">▼ -0.18%</span>
+          </span>
+        </div>
+
+        <!-- সেট ২ (লুপ একটানা চলার জন্য হুবহু কপি) -->
+        <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#D0DCE7] font-bold">S&amp;P 500</span>
+            <span class="text-white font-extrabold">6,849.09</span>
+            <span class="text-[#34D399] bg-[#0EA783]/20 px-1.5 py-0.5 rounded text-[11px]">▲ +0.83%</span>
+          </span>
+          <span class="text-[#153650]">•</span>
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#D0DCE7] font-bold">NASDAQ</span>
+            <span class="text-white font-extrabold">21,420.50</span>
+            <span class="text-[#34D399] bg-[#0EA783]/20 px-1.5 py-0.5 rounded text-[11px]">▲ +0.93%</span>
+          </span>
+          <span class="text-[#153650]">•</span>
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#D0DCE7] font-bold">DOW JONES</span>
+            <span class="text-white font-extrabold">44,915.20</span>
+            <span class="text-[#34D399] bg-[#0EA783]/20 px-1.5 py-0.5 rounded text-[11px]">▲ +0.32%</span>
+          </span>
+          <span class="text-[#153650]">•</span>
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#C6A66B] font-bold">GOLD</span>
+            <span class="text-white font-extrabold">$2,684.30</span>
+            <span class="text-[#34D399] bg-[#0EA783]/20 px-1.5 py-0.5 rounded text-[11px]">▲ +0.41%</span>
+          </span>
+          <span class="text-[#153650]">•</span>
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#C6A66B] font-bold">BTC/USD</span>
+            <span class="text-white font-extrabold">$104,280</span>
+            <span class="text-[#F87171] bg-red-500/20 px-1.5 py-0.5 rounded text-[11px]">▼ -0.64%</span>
+          </span>
+          <span class="text-[#153650]">•</span>
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#D0DCE7] font-bold">AAPL</span>
+            <span class="text-white font-extrabold">$248.12</span>
+            <span class="text-[#34D399] bg-[#0EA783]/20 px-1.5 py-0.5 rounded text-[11px]">▲ +1.12%</span>
+          </span>
+          <span class="text-[#153650]">•</span>
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#D0DCE7] font-bold">NVDA</span>
+            <span class="text-white font-extrabold">$138.75</span>
+            <span class="text-[#34D399] bg-[#0EA783]/20 px-1.5 py-0.5 rounded text-[11px]">▲ +2.05%</span>
+          </span>
+          <span class="text-[#153650]">•</span>
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="text-[#D0DCE7] font-bold">EUR/USD</span>
+            <span class="text-white font-extrabold">1.0524</span>
+            <span class="text-[#F87171] bg-red-500/20 px-1.5 py-0.5 rounded text-[11px]">▼ -0.18%</span>
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
