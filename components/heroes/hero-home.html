@@ -1,0 +1,285 @@
+<!-- ==========================================================================
+     ZevoraFinance — Home Page Hero Component
+     File: components/heroes/hero-home.html
+     ========================================================================== -->
+
+<section class="hero-home" aria-label="Wealth & Investing Hero">
+  <div class="container hero-home-grid">
+    <div class="hero-home-content">
+      <span class="hero-kicker">INVESTMENT &amp; WEALTH GUIDE</span>
+
+      <h1 class="hero-title">
+        Build Wealth.<br />
+        Invest With <span>Confidence.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Explore investment opportunities, compare financial products, use calculators, and get clear guidance for your financial future.
+      </p>
+
+      <form class="hero-search-box" id="heroSearchForm" role="search">
+        <label for="heroSearchInput" class="sr-only">Search investment guides, calculators</label>
+        <span class="hero-search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="heroSearchInput"
+          class="hero-search-input"
+          placeholder="Search investment guides, calculators, comparisons..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary hero-search-btn">Search</button>
+      </form>
+
+      <div class="hero-trust-row" aria-label="Trust Highlights">
+        <div class="hero-trust-item">
+          <span class="hero-trust-icon" aria-hidden="true">👥</span>
+          <div>
+            <strong>500K+</strong>
+            <span>Monthly Readers</span>
+          </div>
+        </div>
+
+        <div class="hero-trust-item">
+          <span class="hero-trust-icon" aria-hidden="true">⭐</span>
+          <div>
+            <strong>4.8/5</strong>
+            <span>Trusted Rating</span>
+          </div>
+        </div>
+
+        <div class="hero-trust-item">
+          <span class="hero-trust-icon" aria-hidden="true">🛡️</span>
+          <div>
+            <strong>100%</strong>
+            <span>Independent Advice</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-home-visual" aria-hidden="true">
+      <div class="hero-visual-card">
+        <div class="hero-visual-badge">📈 Long-Term Growth</div>
+        <div class="hero-visual-metric">
+          <small>Sample Portfolio Compounding</small>
+          <strong>+142.8%</strong>
+        </div>
+        <div class="hero-visual-bars">
+          <span style="height: 36%;"></span>
+          <span style="height: 52%;"></span>
+          <span style="height: 64%;"></span>
+          <span style="height: 78%;"></span>
+          <span style="height: 95%;"></span>
+        </div>
+        <p class="hero-visual-note">Smart asset allocation &amp; disciplined compounding</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-home {
+    background:
+      radial-gradient(circle at 85% 20%, rgba(22, 163, 74, 0.26), transparent 45%),
+      linear-gradient(125deg, #06281e 0%, #0f5132 58%, #14532d 100%);
+    color: #ffffff;
+    padding: 44px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .hero-home-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+    gap: 28px;
+    align-items: center;
+  }
+
+  .hero-kicker {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(22, 163, 74, 0.25);
+    border: 1px solid rgba(134, 239, 172, 0.45);
+    color: #bbf7d0;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-size: var(--font-size-4xl);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+    color: #ffffff;
+  }
+
+  .hero-title span {
+    color: #4ade80;
+  }
+
+  .hero-subtitle {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #e2e8f0;
+    max-width: 600px;
+    margin-bottom: 22px;
+  }
+
+  .hero-search-box {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: var(--radius-md);
+    padding: 6px;
+    max-width: 560px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 24px;
+  }
+
+  .hero-search-icon {
+    padding: 0 10px;
+    font-size: 16px;
+    color: var(--color-text-subtle);
+  }
+
+  .hero-search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: var(--color-text-main);
+    padding: 8px 6px;
+    background: transparent;
+  }
+
+  .hero-search-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+  }
+
+  .hero-trust-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-top: 6px;
+  }
+
+  .hero-trust-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-trust-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+  }
+
+  .hero-trust-item strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .hero-trust-item span {
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+
+  .hero-visual-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-xl);
+    padding: 22px;
+  }
+
+  .hero-visual-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(74, 222, 128, 0.18);
+    color: #86efac;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .hero-visual-metric small {
+    display: block;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+
+  .hero-visual-metric strong {
+    font-size: 28px;
+    font-weight: 800;
+    color: #4ade80;
+  }
+
+  .hero-visual-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 110px;
+    margin: 18px 0 14px;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background: rgba(6, 40, 30, 0.55);
+  }
+
+  .hero-visual-bars span {
+    flex: 1;
+    border-radius: 6px 6px 2px 2px;
+    background: linear-gradient(180deg, #4ade80, #16a34a);
+  }
+
+  .hero-visual-note {
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+
+  @media (max-width: 920px) {
+    .hero-home-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+      font-size: var(--font-size-3xl);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero-home {
+      padding: 30px 0;
+    }
+
+    .hero-title {
+      font-size: 26px;
+    }
+
+    .hero-search-box {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .hero-search-icon {
+      display: none;
+    }
+  }
+</style>
