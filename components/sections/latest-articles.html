@@ -1,0 +1,160 @@
+<!-- ==========================================================================
+     ZevoraFinance — Latest Articles Section Component
+     File: components/sections/latest-articles.html
+     ========================================================================== -->
+
+<section class="section-card latest-articles-section" aria-labelledby="latestArticlesHeading">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title" id="latestArticlesHeading">Latest Articles &amp; Insights</h2>
+      <p class="section-subtitle">Fresh guides, market breakdowns, and comparison notes updated regularly</p>
+    </div>
+    <a href="pages/financial-news.html" class="section-link">View all →</a>
+  </div>
+
+  <div class="latest-articles-list" id="latestArticlesList" data-placement="latest">
+    <article class="latest-article-item">
+      <div class="latest-article-thumb" aria-hidden="true">📈</div>
+      <div class="latest-article-content">
+        <div class="latest-article-meta">
+          <span class="latest-cat">Investing</span>
+          <span>•</span>
+          <time datetime="2026-12-17">Dec 17, 2026</time>
+          <span>•</span>
+          <span>6 min read</span>
+        </div>
+        <h3 class="latest-article-title">
+          <a href="article.html?id=how-to-build-a-balanced-investment-portfolio">
+            How to Build a Balanced Investment Portfolio for Long-Term Growth
+          </a>
+        </h3>
+        <p class="latest-article-excerpt">
+          Practical steps to diversify across asset classes and manage portfolio risk without overcomplicating your plan.
+        </p>
+      </div>
+    </article>
+
+    <article class="latest-article-item">
+      <div class="latest-article-thumb" aria-hidden="true">⚖️</div>
+      <div class="latest-article-content">
+        <div class="latest-article-meta">
+          <span class="latest-cat">Comparisons</span>
+          <span>•</span>
+          <time datetime="2026-12-16">Dec 16, 2026</time>
+          <span>•</span>
+          <span>7 min read</span>
+        </div>
+        <h3 class="latest-article-title">
+          <a href="article.html?id=stocks-vs-real-estate-2026">
+            Stocks vs Real Estate: Which Fits Your Financial Goals Better?
+          </a>
+        </h3>
+        <p class="latest-article-excerpt">
+          A side-by-side look at returns, liquidity, upkeep costs, and suitability for beginners and experienced investors.
+        </p>
+      </div>
+    </article>
+
+    <article class="latest-article-item">
+      <div class="latest-article-thumb" aria-hidden="true">🧮</div>
+      <div class="latest-article-content">
+        <div class="latest-article-meta">
+          <span class="latest-cat">Guides</span>
+          <span>•</span>
+          <time datetime="2026-12-15">Dec 15, 2026</time>
+          <span>•</span>
+          <span>5 min read</span>
+        </div>
+        <h3 class="latest-article-title">
+          <a href="article.html?id=compound-interest-explained">
+            Compound Interest Explained: How Small Monthly Habits Multiply
+          </a>
+        </h3>
+        <p class="latest-article-excerpt">
+          See how time in the market and consistent monthly deposits turn modest savings into meaningful wealth.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .latest-articles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .latest-article-item {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-subtle);
+    transition: all var(--transition-fast);
+  }
+
+  .latest-article-item:hover {
+    background-color: var(--color-primary-tint);
+    border-color: var(--color-primary-light);
+  }
+
+  .latest-article-thumb {
+    width: 76px;
+    height: 76px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--color-primary-soft), var(--color-primary-tint));
+    border: 1px solid var(--color-primary-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+
+  .latest-article-meta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-subtle);
+    margin-bottom: 5px;
+  }
+
+  .latest-cat {
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .latest-article-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-text-main);
+    line-height: 1.35;
+    margin-bottom: 5px;
+  }
+
+  .latest-article-title a:hover {
+    color: var(--color-primary);
+  }
+
+  .latest-article-excerpt {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 560px) {
+    .latest-article-item {
+      grid-template-columns: 1fr;
+    }
+
+    .latest-article-thumb {
+      width: 100%;
+      height: 110px;
+    }
+  }
+</style>
