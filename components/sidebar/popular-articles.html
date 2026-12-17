@@ -1,0 +1,115 @@
+<!-- ==========================================================================
+     ZevoraFinance — Sidebar Popular Articles Card Component
+     File: components/sidebar/popular-articles.html
+     ========================================================================== -->
+
+<section class="section-card sidebar-popular-card" aria-labelledby="sidebarPopularHeading">
+  <div class="sidebar-card-head">
+    <h2 class="sidebar-card-title" id="sidebarPopularHeading">Popular Articles</h2>
+    <a href="pages/guides.html" class="sidebar-card-link">All guides →</a>
+  </div>
+
+  <ol class="popular-articles-list" id="popularArticlesList" data-placement="popular">
+    <li class="popular-article-item">
+      <span class="popular-rank" aria-hidden="true">01</span>
+      <div class="popular-article-body">
+        <a href="article.html?id=how-to-build-a-balanced-investment-portfolio" class="popular-article-title">
+          How to Build a Balanced Investment Portfolio
+        </a>
+        <span class="popular-article-meta">Investing • 8 min read</span>
+      </div>
+    </li>
+
+    <li class="popular-article-item">
+      <span class="popular-rank" aria-hidden="true">02</span>
+      <div class="popular-article-body">
+        <a href="article.html?id=stocks-vs-real-estate-2026" class="popular-article-title">
+          Stocks vs Real Estate: Pros, Cons &amp; Returns
+        </a>
+        <span class="popular-article-meta">Comparisons • 7 min read</span>
+      </div>
+    </li>
+
+    <li class="popular-article-item">
+      <span class="popular-rank" aria-hidden="true">03</span>
+      <div class="popular-article-body">
+        <a href="article.html?id=gold-vs-bitcoin-guide" class="popular-article-title">
+          Gold vs Bitcoin as an Inflation Hedge
+        </a>
+        <span class="popular-article-meta">Comparisons • 6 min read</span>
+      </div>
+    </li>
+
+    <li class="popular-article-item">
+      <span class="popular-rank" aria-hidden="true">04</span>
+      <div class="popular-article-body">
+        <a href="article.html?id=compound-interest-explained" class="popular-article-title">
+          Compound Interest Explained With Examples
+        </a>
+        <span class="popular-article-meta">Guides • 5 min read</span>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<style>
+  .popular-articles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .popular-article-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-fast);
+  }
+
+  .popular-article-item:hover {
+    background-color: var(--color-primary-tint);
+    border-color: var(--color-primary-light);
+  }
+
+  .popular-rank {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--color-primary-dark);
+    background-color: var(--color-primary-soft);
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .popular-article-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .popular-article-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--color-text-main);
+    line-height: 1.35;
+  }
+
+  .popular-article-title:hover {
+    color: var(--color-primary);
+  }
+
+  .popular-article-meta {
+    font-size: 11.5px;
+    color: var(--color-text-subtle);
+  }
+</style>
