@@ -1,138 +1,72 @@
-<section aria-labelledby="zv-calc-heading" class="rounded-2xl border border-[#CBEAD9] bg-[#EBF7F1] p-5 sm:p-6 shadow-xs">
-  <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#CBEAD9]">
+<section aria-labelledby="zv-calc-heading" class="rounded-2xl border border-[#CBEAD9] bg-[#EBF7F1] p-4 sm:p-5 shadow-xs">
+  <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5">
     <div class="flex items-center gap-2.5">
-      <span class="w-8 h-8 rounded-lg bg-[#0C2238] text-[#0EA783] flex items-center justify-center shadow-xs">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-        </svg>
+      <span class="w-8 h-8 rounded-lg bg-[#E2F5EE] border border-[#CBEAD9] text-[#087F64] flex items-center justify-center font-extrabold text-sm">
+        🧮
       </span>
       <div>
-        <h2 id="zv-calc-heading" class="text-base sm:text-lg font-extrabold text-[#0C2238] tracking-tight">
+        <h2 id="zv-calc-heading" class="text-base sm:text-lg font-extrabold text-[#0C2238] leading-tight">
           Financial Calculators
         </h2>
-        <p class="text-[11px] text-[#25384A]">
-          Plan better. Invest smarter with interactive wealth tools.
-        </p>
+        <p class="text-[11px] text-[#25384A]">Plan better. Invest smarter.</p>
       </div>
     </div>
 
-    <a href="calculators.html" class="inline-flex items-center gap-1 text-xs font-bold text-[#087F64] hover:text-[#0C2238] transition">
-      <span>View All Calculators</span>
-      <span>→</span>
+    <a href="calculators.html" class="text-xs font-bold text-[#087F64] hover:text-[#0C2238] transition">
+      View All Calculators →
     </a>
   </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-4">
-    <!-- 1. Compound Interest Calculator -->
-    <a href="calculators.html#compound" class="group bg-white hover:border-[#0EA783] border border-[#E5EAF0] rounded-xl p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+  <!-- 5 Equal Cards in One Row on Desktop (Matching Blueprint) -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-2">
+    <a href="calculators.html#compound" class="group bg-white hover:border-[#0EA783] border border-[#E5EAF0] rounded-xl p-3 text-center flex flex-col justify-between transition">
       <div>
-        <div class="w-9 h-9 rounded-lg bg-[#E2F5EE] text-[#087F64] group-hover:bg-[#0EA783] group-hover:text-white flex items-center justify-center transition-colors">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-          </svg>
-        </div>
-        <h3 class="mt-3 text-xs sm:text-sm font-extrabold text-[#0C2238] group-hover:text-[#087F64] transition-colors">
+        <div class="w-9 h-9 mx-auto rounded-lg bg-[#E2F5EE] text-[#087F64] flex items-center justify-center text-base">🌱</div>
+        <h3 class="mt-2 text-xs font-extrabold text-[#0C2238] group-hover:text-[#087F64] leading-snug">
           Compound Interest Calculator
         </h3>
-        <p class="text-[11px] text-[#718096] mt-1 leading-snug">
-          See how recurring contributions grow over time.
-        </p>
       </div>
-      <span class="inline-flex items-center gap-1 text-xs font-bold text-[#0EA783] mt-3">
-        <span>Calculate Now</span>
-        <span>→</span>
-      </span>
+      <span class="mt-2.5 text-[11px] font-bold text-[#0EA783]">Calculate Now →</span>
     </a>
 
-    <!-- 2. Investment Return Calculator -->
-    <a href="calculators.html#return" class="group bg-white hover:border-[#0EA783] border border-[#E5EAF0] rounded-xl p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+    <a href="calculators.html#return" class="group bg-white hover:border-[#0EA783] border border-[#E5EAF0] rounded-xl p-3 text-center flex flex-col justify-between transition">
       <div>
-        <div class="w-9 h-9 rounded-lg bg-[#0C2238] text-[#34D399] group-hover:bg-[#0EA783] group-hover:text-white flex items-center justify-center transition-colors">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
-          </svg>
-        </div>
-        <h3 class="mt-3 text-xs sm:text-sm font-extrabold text-[#0C2238] group-hover:text-[#087F64] transition-colors">
+        <div class="w-9 h-9 mx-auto rounded-lg bg-[#E2F5EE] text-[#087F64] flex items-center justify-center text-base">📈</div>
+        <h3 class="mt-2 text-xs font-extrabold text-[#0C2238] group-hover:text-[#087F64] leading-snug">
           Investment Return Calculator
         </h3>
-        <p class="text-[11px] text-[#718096] mt-1 leading-snug">
-          Estimate net portfolio gains and annual yield.
-        </p>
       </div>
-      <span class="inline-flex items-center gap-1 text-xs font-bold text-[#0EA783] mt-3">
-        <span>Calculate Now</span>
-        <span>→</span>
-      </span>
+      <span class="mt-2.5 text-[11px] font-bold text-[#0EA783]">Calculate Now →</span>
     </a>
 
-    <!-- 3. Mortgage Calculator -->
-    <a href="calculators.html#mortgage" class="group bg-white hover:border-[#153650] border border-[#E5EAF0] rounded-xl p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+    <a href="calculators.html#mortgage" class="group bg-white hover:border-[#0EA783] border border-[#E5EAF0] rounded-xl p-3 text-center flex flex-col justify-between transition">
       <div>
-        <div class="w-9 h-9 rounded-lg bg-[#153650] text-white group-hover:bg-[#0C2238] flex items-center justify-center transition-colors">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-          </svg>
-        </div>
-        <h3 class="mt-3 text-xs sm:text-sm font-extrabold text-[#0C2238] group-hover:text-[#153650] transition-colors">
+        <div class="w-9 h-9 mx-auto rounded-lg bg-[#E2F5EE] text-[#087F64] flex items-center justify-center text-base">🏠</div>
+        <h3 class="mt-2 text-xs font-extrabold text-[#0C2238] group-hover:text-[#087F64] leading-snug">
           Mortgage Calculator
         </h3>
-        <p class="text-[11px] text-[#718096] mt-1 leading-snug">
-          Break down monthly home payments and interest.
-        </p>
       </div>
-      <span class="inline-flex items-center gap-1 text-xs font-bold text-[#0EA783] mt-3">
-        <span>Calculate Now</span>
-        <span>→</span>
-      </span>
+      <span class="mt-2.5 text-[11px] font-bold text-[#0EA783]">Calculate Now →</span>
     </a>
 
-    <!-- 4. Retirement Calculator -->
-    <a href="calculators.html#retirement" class="group bg-white hover:border-[#0EA783] border border-[#E5EAF0] rounded-xl p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+    <a href="calculators.html#retirement" class="group bg-white hover:border-[#0EA783] border border-[#E5EAF0] rounded-xl p-3 text-center flex flex-col justify-between transition">
       <div>
-        <div class="w-9 h-9 rounded-lg bg-[#E2F5EE] text-[#087F64] group-hover:bg-[#0EA783] group-hover:text-white flex items-center justify-center transition-colors">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </div>
-        <h3 class="mt-3 text-xs sm:text-sm font-extrabold text-[#0C2238] group-hover:text-[#087F64] transition-colors">
+        <div class="w-9 h-9 mx-auto rounded-lg bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center text-base">🏖️</div>
+        <h3 class="mt-2 text-xs font-extrabold text-[#0C2238] group-hover:text-[#087F64] leading-snug">
           Retirement Calculator
         </h3>
-        <p class="text-[11px] text-[#718096] mt-1 leading-snug">
-          Project long-term retirement savings targets.
-        </p>
       </div>
-      <span class="inline-flex items-center gap-1 text-xs font-bold text-[#0EA783] mt-3">
-        <span>Calculate Now</span>
-        <span>→</span>
-      </span>
+      <span class="mt-2.5 text-[11px] font-bold text-[#0EA783]">Calculate Now →</span>
     </a>
 
-    <!-- 5. Portfolio Allocation Calculator -->
-    <a href="calculators.html#portfolio" class="group bg-white hover:border-[#C6A66B] border border-[#E5EAF0] rounded-xl p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm sm:col-span-2 lg:col-span-2">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <div class="inline-flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-lg bg-[#0C2238] text-[#C6A66B] group-hover:bg-[#C6A66B] group-hover:text-[#0C2238] flex items-center justify-center transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="text-xs sm:text-sm font-extrabold text-[#0C2238] group-hover:text-[#087F64] transition-colors">
-                Portfolio Allocation Calculator
-              </h3>
-              <p class="text-[11px] text-[#718096]">
-                Balance stocks, bonds, real estate &amp; cash by risk level.
-              </p>
-            </div>
-          </div>
-        </div>
-        <span class="inline-flex items-center gap-1 text-xs font-bold text-[#0EA783] shrink-0">
-          <span>Calculate Now</span>
-          <span>→</span>
-        </span>
+    <a href="calculators.html#portfolio" class="group bg-white hover:border-[#0EA783] border border-[#E5EAF0] rounded-xl p-3 text-center flex flex-col justify-between transition col-span-2 sm:col-span-1">
+      <div>
+        <div class="w-9 h-9 mx-auto rounded-lg bg-[#E2F5EE] text-[#087F64] flex items-center justify-center text-base">🥧</div>
+        <h3 class="mt-2 text-xs font-extrabold text-[#0C2238] group-hover:text-[#087F64] leading-snug">
+          Portfolio Allocation Calculator
+        </h3>
       </div>
+      <span class="mt-2.5 text-[11px] font-bold text-[#0EA783]">Calculate Now →</span>
     </a>
   </div>
 </section>
