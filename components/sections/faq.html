@@ -1,0 +1,142 @@
+<!-- ==========================================================================
+     ZevoraFinance — Frequently Asked Questions (FAQ) Section Component
+     File: components/sections/faq.html
+     ========================================================================== -->
+
+<section class="section-card faq-section" aria-labelledby="faqHeading">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title" id="faqHeading">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Quick answers about investing, calculators, comparisons, and using ZevoraFinance</p>
+    </div>
+    <a href="pages/guides.html" class="section-link">More guides →</a>
+  </div>
+
+  <div class="faq-list" id="faqAccordion">
+    <details class="faq-item" open>
+      <summary class="faq-question">How does ZevoraFinance help me make investment decisions?</summary>
+      <div class="faq-answer">
+        <p>
+          ZevoraFinance provides structured educational guides, asset and platform comparisons, daily financial news, and interactive calculators so you can evaluate risk, fees, and long-term goals before taking action.
+        </p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-question">Are the financial calculators free to use?</summary>
+      <div class="faq-answer">
+        <p>
+          Yes. All calculators on ZevoraFinance—including compound interest, ROI, and loan/mortgage planning tools—are free to access and designed for quick scenario planning.
+        </p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-question">Is the content on ZevoraFinance personalized financial advice?</summary>
+      <div class="faq-answer">
+        <p>
+          No. All articles, comparisons, and market notes are for informational and educational purposes only and should not be treated as personalized licensed financial or tax advice.
+        </p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-question">How often are articles and market updates published?</summary>
+      <div class="faq-answer">
+        <p>
+          We regularly publish new investing guides, side-by-side comparisons, and daily financial news briefs to keep readers informed on key trends.
+        </p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<script type="application/ld+json" data-cfasync="false">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does ZevoraFinance help me make investment decisions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ZevoraFinance provides structured educational guides, asset and platform comparisons, daily financial news, and interactive calculators so you can evaluate risk, fees, and long-term goals before taking action."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the financial calculators free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All calculators on ZevoraFinance—including compound interest, ROI, and loan/mortgage planning tools—are free to access and designed for quick scenario planning."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the content on ZevoraFinance personalized financial advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All articles, comparisons, and market notes are for informational and educational purposes only and should not be treated as personalized licensed financial or tax advice."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .faq-item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-subtle);
+    overflow: hidden;
+    transition: border-color var(--transition-fast);
+  }
+
+  .faq-item[open] {
+    background-color: var(--color-primary-tint);
+    border-color: var(--color-primary-light);
+  }
+
+  .faq-question {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--color-text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question::after {
+    content: "+";
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .faq-item[open] .faq-question::after {
+    content: "−";
+  }
+
+  .faq-answer {
+    padding: 0 16px 14px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+</style>
