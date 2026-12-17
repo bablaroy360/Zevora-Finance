@@ -1,0 +1,112 @@
+<!-- ==========================================================================
+     ZevoraFinance — Top Announcement & Utility Bar Component
+     File: components/top-ticker.html
+     ========================================================================== -->
+
+<div class="top-ticker-bar" role="region" aria-label="Top Announcement">
+  <div class="container top-ticker-inner">
+    <div class="top-ticker-left">
+      <span class="top-ticker-dot" aria-hidden="true"></span>
+      <span>Trusted Financial Guidance for a Wealthier Tomorrow</span>
+    </div>
+
+    <div class="top-ticker-right">
+      <nav class="top-utility-links" aria-label="Utility Navigation">
+        <a href="pages/guides.html">About</a>
+        <span aria-hidden="true">|</span>
+        <a href="pages/guides.html#contact">Contact</a>
+        <span aria-hidden="true">|</span>
+        <a href="pages/guides.html#editorial-policy">Editorial Policy</a>
+      </nav>
+
+      <div class="top-social-links" aria-label="Social Links">
+        <a href="#youtube" aria-label="YouTube" title="YouTube">▶</a>
+        <a href="#linkedin" aria-label="LinkedIn" title="LinkedIn">in</a>
+        <a href="#x" aria-label="X" title="X">𝕏</a>
+        <a href="#facebook" aria-label="Facebook" title="Facebook">f</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .top-ticker-bar {
+    background-color: var(--color-bg-dark);
+    color: #e2e8f0;
+    font-size: var(--font-size-xs);
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .top-ticker-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .top-ticker-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #cbd5e1;
+    font-weight: 500;
+  }
+
+  .top-ticker-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--color-primary-light);
+  }
+
+  .top-ticker-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .top-utility-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #cbd5e1;
+  }
+
+  .top-utility-links a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  .top-social-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .top-social-links a {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .top-social-links a:hover {
+    background: var(--color-primary-light);
+    color: #ffffff;
+  }
+
+  @media (max-width: 640px) {
+    .top-ticker-inner {
+      justify-content: center;
+      text-align: center;
+    }
+  }
+</style>
