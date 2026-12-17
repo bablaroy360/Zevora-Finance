@@ -1,209 +1,167 @@
 <div class="space-y-5">
 
-  <!-- 1. Market Overview Widget (Illustrative Sample Data) -->
+  <!-- Market Overview (With Line Chart Matching Blueprint) -->
   <section aria-labelledby="zv-market-heading" class="bg-white rounded-2xl border border-[#E5EAF0] p-4 sm:p-5 shadow-xs">
     <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E5EAF0]">
-      <h2 id="zv-market-heading" class="text-sm font-extrabold text-[#0C2238] tracking-tight">
+      <h2 id="zv-market-heading" class="text-sm sm:text-base font-extrabold text-[#0C2238]">
         Market Overview
       </h2>
-      <span class="inline-flex items-center gap-1.5 text-[10px] font-bold bg-[#E2F5EE] text-[#087F64] px-2 py-0.5 rounded-full">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#0EA783]"></span>
+      <span class="inline-flex items-center gap-1 text-[11px] font-bold text-[#087F64]">
+        <span class="w-2 h-2 rounded-full bg-[#0EA783]"></span>
         <span>Sample</span>
       </span>
     </div>
 
-    <!-- Index Tabs -->
-    <div class="grid grid-cols-3 gap-1.5 bg-[#F4F7FA] p-1 rounded-xl mt-3.5 text-[11px] font-bold">
-      <button type="button" onclick="zvSwitchIndex('sp500', this)" class="zv-idx-tab py-1.5 rounded-lg bg-[#0C2238] text-white transition">
-        S&amp;P 500
-      </button>
-      <button type="button" onclick="zvSwitchIndex('nasdaq', this)" class="zv-idx-tab py-1.5 rounded-lg text-[#25384A] hover:bg-white transition">
-        NASDAQ
-      </button>
-      <button type="button" onclick="zvSwitchIndex('dow', this)" class="zv-idx-tab py-1.5 rounded-lg text-[#25384A] hover:bg-white transition">
-        DOW JONES
-      </button>
+    <div class="grid grid-cols-3 gap-1 bg-[#F4F7FA] p-1 rounded-lg mt-3 text-[11px] font-bold">
+      <button type="button" onclick="zvSwitchIdx('sp500', this)" class="zv-idx py-1.5 rounded-md bg-white text-[#0C2238] shadow-2xs">S&amp;P 500</button>
+      <button type="button" onclick="zvSwitchIdx('nasdaq', this)" class="zv-idx py-1.5 rounded-md text-[#718096]">NASDAQ</button>
+      <button type="button" onclick="zvSwitchIdx('dow', this)" class="zv-idx py-1.5 rounded-md text-[#718096]">DOW JONES</button>
     </div>
 
-    <!-- Index Value + Mini Trend Bar -->
-    <div class="mt-3.5 flex items-end justify-between gap-2">
+    <div class="mt-3 flex items-center justify-between gap-2">
       <div>
-        <div id="zv-idx-price" class="text-xl font-extrabold text-[#0C2238] tracking-tight">6,849.09</div>
-        <div id="zv-idx-change" class="text-xs font-bold text-[#087F64] mt-0.5">▲ +56.14 (+0.83%)</div>
+        <div id="zv-price" class="text-xl sm:text-2xl font-extrabold text-[#0C2238]">6,849.09</div>
+        <div id="zv-chg" class="text-xs font-bold text-[#087F64]">▲ +56.14 (+0.83%)</div>
       </div>
-      <div class="flex items-end gap-1 h-10 pb-0.5" aria-hidden="true">
-        <span class="w-1.5 h-4 rounded-xs bg-[#0EA783]/35"></span>
-        <span class="w-1.5 h-5 rounded-xs bg-[#0EA783]/50"></span>
-        <span class="w-1.5 h-3.5 rounded-xs bg-[#0EA783]/45"></span>
-        <span class="w-1.5 h-7 rounded-xs bg-[#0EA783]/70"></span>
-        <span class="w-1.5 h-8 rounded-xs bg-[#0EA783]/85"></span>
-        <span class="w-1.5 h-10 rounded-xs bg-[#0EA783]"></span>
-      </div>
+
+      <svg class="w-28 h-12 shrink-0" viewBox="0 0 120 48" fill="none">
+        <path d="M2 38 L22 30 L40 34 L62 18 L82 23 L102 10 L118 6 L118 46 L2 46 Z" fill="#E2F5EE" />
+        <polyline points="2,38 22,30 40,34 62,18 82,23 102,10 118,6" stroke="#0EA783" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
     </div>
 
-    <!-- Timeframe Pills -->
-    <div class="grid grid-cols-5 gap-1 mt-3 pt-3 border-t border-[#E5EAF0] text-[10px] font-bold text-center">
-      <button type="button" onclick="zvSetRange(this)" class="zv-rng-btn py-1 rounded bg-[#E2F5EE] text-[#087F64]">1D</button>
-      <button type="button" onclick="zvSetRange(this)" class="zv-rng-btn py-1 rounded text-[#718096] hover:bg-[#F4F7FA]">1W</button>
-      <button type="button" onclick="zvSetRange(this)" class="zv-rng-btn py-1 rounded text-[#718096] hover:bg-[#F4F7FA]">1M</button>
-      <button type="button" onclick="zvSetRange(this)" class="zv-rng-btn py-1 rounded text-[#718096] hover:bg-[#F4F7FA]">1Y</button>
-      <button type="button" onclick="zvSetRange(this)" class="zv-rng-btn py-1 rounded text-[#718096] hover:bg-[#F4F7FA]">5Y</button>
+    <div class="grid grid-cols-5 gap-1 mt-3 pt-2.5 border-t border-[#E5EAF0] text-[10px] font-bold text-center">
+      <button type="button" onclick="zvRange(this)" class="zv-rng py-1 rounded bg-[#E2F5EE] text-[#087F64]">1D</button>
+      <button type="button" onclick="zvRange(this)" class="zv-rng py-1 rounded text-[#718096]">1W</button>
+      <button type="button" onclick="zvRange(this)" class="zv-rng py-1 rounded text-[#718096]">1M</button>
+      <button type="button" onclick="zvRange(this)" class="zv-rng py-1 rounded text-[#718096]">1Y</button>
+      <button type="button" onclick="zvRange(this)" class="zv-rng py-1 rounded text-[#718096]">5Y</button>
     </div>
-    <p class="text-[10px] text-[#718096] mt-2">Illustrative benchmark snapshot for layout preview.</p>
   </section>
 
-  <!-- 2. Smart Investing Newsletter Card -->
+  <!-- Smart Investing Made Simple (Blueprint Dark Navy + Envelope Style) -->
   <section aria-labelledby="zv-news-heading" class="rounded-2xl bg-[#0C2238] text-white p-4 sm:p-5 border border-[#153650] shadow-xs">
-    <div class="flex items-center justify-between gap-2">
-      <h2 id="zv-news-heading" class="text-sm sm:text-base font-extrabold leading-snug">
-        Smart Investing Made Simple
-      </h2>
-      <span class="w-8 h-8 rounded-lg bg-[#0EA783]/20 text-[#34D399] flex items-center justify-center shrink-0">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-      </span>
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h2 id="zv-news-heading" class="text-base font-extrabold leading-snug">
+          Smart Investing Made Simple
+        </h2>
+        <p class="text-xs text-[#D0DCE7] mt-1 leading-relaxed">
+          Get expert tips, tools and strategies delivered to your inbox.
+        </p>
+      </div>
+      <div class="w-11 h-11 rounded-xl bg-amber-100 text-[#0C2238] flex items-center justify-center text-xl shrink-0">
+        ✉️
+      </div>
     </div>
-    <p class="text-xs text-[#D0DCE7] mt-1.5 leading-relaxed">
-      Get expert tips, tools and strategies delivered to your inbox.
-    </p>
 
-    <form onsubmit="event.preventDefault(); const msg = document.getElementById('zv-sub-msg'); if (msg) { msg.classList.remove('hidden'); }" class="mt-3.5 space-y-2">
+    <form onsubmit="event.preventDefault(); document.getElementById('zv-news-ok').classList.remove('hidden');" class="mt-3.5 flex items-center gap-2">
       <input
         type="email"
         required
         placeholder="Your email address"
-        class="w-full h-9 px-3 rounded-lg bg-white text-[#25384A] placeholder-[#718096] text-xs focus:outline-none"
+        class="flex-1 min-w-0 h-10 px-3 rounded-lg bg-white text-[#25384A] placeholder-[#718096] text-xs focus:outline-none"
       />
-      <button
-        type="submit"
-        class="w-full h-9 rounded-lg bg-[#0EA783] hover:bg-[#087F64] text-white font-bold text-xs transition"
-      >
+      <button type="submit" class="h-10 px-4 rounded-lg bg-[#0EA783] hover:bg-[#087F64] text-white font-bold text-xs shrink-0 transition">
         Subscribe
       </button>
-      <p id="zv-sub-msg" class="hidden text-[11px] text-[#34D399] font-semibold">
-        Subscribed! Weekly wealth insights will be sent.
-      </p>
     </form>
+    <p id="zv-news-ok" class="hidden text-[11px] text-[#34D399] font-semibold mt-2">Subscribed successfully.</p>
   </section>
 
-  <!-- 3. Popular Articles (1 - 5) -->
-  <section aria-labelledby="zv-popular-heading" class="bg-white rounded-2xl border border-[#E5EAF0] p-4 sm:p-5 shadow-xs">
-    <div class="flex items-center gap-2 pb-3 border-b border-[#E5EAF0]">
-      <span class="w-7 h-7 rounded-lg bg-[#C6A66B]/20 text-[#9A7A3E] flex items-center justify-center">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
-        </svg>
-      </span>
-      <h2 id="zv-popular-heading" class="text-sm font-extrabold text-[#0C2238] tracking-tight">
-        Popular Articles
-      </h2>
-    </div>
-
+  <!-- Popular Articles (1 - 5) -->
+  <section aria-labelledby="zv-pop-heading" class="bg-white rounded-2xl border border-[#E5EAF0] p-4 sm:p-5 shadow-xs">
+    <h2 id="zv-pop-heading" class="text-sm sm:text-base font-extrabold text-[#0C2238] pb-3 border-b border-[#E5EAF0]">
+      🔥 Popular Articles
+    </h2>
     <div class="divide-y divide-[#E5EAF0] mt-1">
       <a href="article.html?slug=boost-credit-score-2026" class="group py-2.5 flex items-center gap-3">
-        <span class="w-5 text-xs font-extrabold text-[#0EA783] shrink-0">1</span>
-        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=160&q=75" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#F4F7FA]" />
+        <span class="w-4 text-xs font-extrabold text-[#0EA783] shrink-0">1</span>
+        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=160&q=75" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0" />
         <div class="min-w-0">
-          <div class="text-xs font-bold text-[#0C2238] group-hover:text-[#087F64] line-clamp-1 transition-colors">Best Credit &amp; Rewards Cards</div>
+          <div class="text-xs font-bold text-[#0C2238] group-hover:text-[#087F64] line-clamp-1">Best Credit Cards for 2026</div>
           <div class="text-[10px] text-[#718096]">12 min read</div>
         </div>
       </a>
-
       <a href="compare.html#stocks-vs-real-estate" class="group py-2.5 flex items-center gap-3">
-        <span class="w-5 text-xs font-extrabold text-[#0EA783] shrink-0">2</span>
-        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=160&q=75" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#F4F7FA]" />
+        <span class="w-4 text-xs font-extrabold text-[#0EA783] shrink-0">2</span>
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=160&q=75" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0" />
         <div class="min-w-0">
-          <div class="text-xs font-bold text-[#0C2238] group-hover:text-[#087F64] line-clamp-1 transition-colors">Real Estate vs Stocks: Which Wins?</div>
+          <div class="text-xs font-bold text-[#0C2238] group-hover:text-[#087F64] line-clamp-1">Real Estate vs Stocks: Which Wins?</div>
           <div class="text-[10px] text-[#718096]">10 min read</div>
         </div>
       </a>
-
       <a href="guides.html" class="group py-2.5 flex items-center gap-3">
-        <span class="w-5 text-xs font-extrabold text-[#0EA783] shrink-0">3</span>
-        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=160&q=75" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#F4F7FA]" />
+        <span class="w-4 text-xs font-extrabold text-[#0EA783] shrink-0">3</span>
+        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=160&q=75" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0" />
         <div class="min-w-0">
-          <div class="text-xs font-bold text-[#0C2238] group-hover:text-[#087F64] line-clamp-1 transition-colors">How to Build a Diversified Portfolio</div>
+          <div class="text-xs font-bold text-[#0C2238] group-hover:text-[#087F64] line-clamp-1">How to Build a Diversified Portfolio</div>
           <div class="text-[10px] text-[#718096]">14 min read</div>
         </div>
       </a>
-
       <a href="investing.html#crypto" class="group py-2.5 flex items-center gap-3">
-        <span class="w-5 text-xs font-extrabold text-[#0EA783] shrink-0">4</span>
-        <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=160&q=75" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#F4F7FA]" />
+        <span class="w-4 text-xs font-extrabold text-[#0EA783] shrink-0">4</span>
+        <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=160&q=75" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0" />
         <div class="min-w-0">
-          <div class="text-xs font-bold text-[#0C2238] group-hover:text-[#087F64] line-clamp-1 transition-colors">Crypto Investment: Risks &amp; Rewards</div>
+          <div class="text-xs font-bold text-[#0C2238] group-hover:text-[#087F64] line-clamp-1">Crypto Investment: Risks and Rewards</div>
           <div class="text-[10px] text-[#718096]">11 min read</div>
         </div>
       </a>
-
       <a href="blog.html" class="group py-2.5 flex items-center gap-3">
-        <span class="w-5 text-xs font-extrabold text-[#0EA783] shrink-0">5</span>
-        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=160&q=75" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#F4F7FA]" />
+        <span class="w-4 text-xs font-extrabold text-[#0EA783] shrink-0">5</span>
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=160&q=75" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0" />
         <div class="min-w-0">
-          <div class="text-xs font-bold text-[#0C2238] group-hover:text-[#087F64] line-clamp-1 transition-colors">Smart Money Habits for Long-Term Wealth</div>
+          <div class="text-xs font-bold text-[#0C2238] group-hover:text-[#087F64] line-clamp-1">Smart Money Habits for Long-Term Wealth</div>
           <div class="text-[10px] text-[#718096]">9 min read</div>
         </div>
       </a>
     </div>
   </section>
 
-  <!-- 4. Quick Links Card -->
-  <section aria-labelledby="zv-quick-heading" class="bg-white rounded-2xl border border-[#E5EAF0] p-4 sm:p-5 shadow-xs">
-    <h2 id="zv-quick-heading" class="text-sm font-extrabold text-[#0C2238] pb-3 border-b border-[#E5EAF0]">
-      Quick Links
+  <!-- Quick Links -->
+  <section aria-labelledby="zv-ql-heading" class="bg-white rounded-2xl border border-[#E5EAF0] p-4 sm:p-5 shadow-xs">
+    <h2 id="zv-ql-heading" class="text-sm font-extrabold text-[#0C2238] pb-3 border-b border-[#E5EAF0]">
+      🔗 Quick Links
     </h2>
     <ul class="mt-2.5 space-y-2 text-xs font-semibold text-[#25384A]">
-      <li><a href="guides.html" class="flex items-center justify-between py-1 hover:text-[#087F64] transition"><span>Investment Guides</span><span>→</span></a></li>
-      <li><a href="investing.html" class="flex items-center justify-between py-1 hover:text-[#087F64] transition"><span>Investment Platforms</span><span>→</span></a></li>
-      <li><a href="calculators.html" class="flex items-center justify-between py-1 hover:text-[#087F64] transition"><span>Financial Calculators</span><span>→</span></a></li>
-      <li><a href="compare.html" class="flex items-center justify-between py-1 hover:text-[#087F64] transition"><span>Asset Comparisons</span><span>→</span></a></li>
-      <li><a href="about.html" class="flex items-center justify-between py-1 hover:text-[#087F64] transition"><span>About ZevoraFinance</span><span>→</span></a></li>
+      <li><a href="guides.html" class="flex items-center justify-between py-1 hover:text-[#087F64]"><span>Investment Guides</span><span>→</span></a></li>
+      <li><a href="investing.html" class="flex items-center justify-between py-1 hover:text-[#087F64]"><span>Investment Platforms</span><span>→</span></a></li>
+      <li><a href="calculators.html" class="flex items-center justify-between py-1 hover:text-[#087F64]"><span>Financial Calculators</span><span>→</span></a></li>
+      <li><a href="compare.html" class="flex items-center justify-between py-1 hover:text-[#087F64]"><span>Asset Comparisons</span><span>→</span></a></li>
+      <li><a href="about.html" class="flex items-center justify-between py-1 hover:text-[#087F64]"><span>About Zevora</span><span>→</span></a></li>
     </ul>
   </section>
 
-  <!-- 5. Risk Management Tip Card -->
-  <section aria-labelledby="zv-risk-heading" class="rounded-2xl bg-[#EBF7F1] border border-[#CBEAD9] p-4 sm:p-5 shadow-xs">
-    <div class="flex items-center gap-2 text-[#087F64]">
-      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-      </svg>
-      <h2 id="zv-risk-heading" class="text-xs font-extrabold uppercase tracking-wider">Risk Management Tip</h2>
-    </div>
-    <p class="text-xs text-[#25384A] mt-2 leading-relaxed">
-      Diversify across asset classes and avoid over-concentrating capital in a single high-volatility position.
+  <!-- Risk Management Tip -->
+  <section aria-labelledby="zv-rm-heading" class="rounded-2xl bg-[#EBF7F1] border border-[#CBEAD9] p-4 sm:p-5 shadow-xs">
+    <h2 id="zv-rm-heading" class="text-sm font-extrabold text-[#0C2238]">🛡️ Risk Management Tip</h2>
+    <p class="text-xs text-[#25384A] mt-1.5 leading-relaxed">
+      Diversify your investments to reduce risk and build a more stable portfolio.
     </p>
-    <a href="guides.html" class="inline-flex items-center gap-1 text-xs font-extrabold text-[#087F64] hover:text-[#0C2238] mt-3 transition">
-      <span>Learn More</span>
-      <span>→</span>
+    <a href="guides.html" class="inline-block text-xs font-extrabold text-[#087F64] hover:text-[#0C2238] mt-2.5">
+      Learn More →
     </a>
   </section>
 
 </div>
 
 <script>
-  (function initSidebarSample() {
-    const data = {
-      sp500: { price: '6,849.09', change: '▲ +56.14 (+0.83%)' },
-      nasdaq: { price: '21,420.50', change: '▲ +198.40 (+0.93%)' },
-      dow: { price: '44,915.20', change: '▲ +142.10 (+0.32%)' }
+  (function() {
+    const map = {
+      sp500: { p: '6,849.09', c: '▲ +56.14 (+0.83%)' },
+      nasdaq: { p: '21,420.50', c: '▲ +198.40 (+0.93%)' },
+      dow: { p: '44,915.20', c: '▲ +142.10 (+0.32%)' }
     };
-    window.zvSwitchIndex = function(key, btn) {
-      const item = data[key] || data.sp500;
-      const p = document.getElementById('zv-idx-price');
-      const c = document.getElementById('zv-idx-change');
-      if (p) p.textContent = item.price;
-      if (c) c.textContent = item.change;
-      document.querySelectorAll('.zv-idx-tab').forEach(t => {
-        t.className = 'zv-idx-tab py-1.5 rounded-lg text-[#25384A] hover:bg-white transition';
-      });
-      if (btn) btn.className = 'zv-idx-tab py-1.5 rounded-lg bg-[#0C2238] text-white transition';
+    window.zvSwitchIdx = function(k, btn) {
+      const d = map[k] || map.sp500;
+      document.getElementById('zv-price').textContent = d.p;
+      document.getElementById('zv-chg').textContent = d.c;
+      document.querySelectorAll('.zv-idx').forEach(b => b.className = 'zv-idx py-1.5 rounded-md text-[#718096]');
+      btn.className = 'zv-idx py-1.5 rounded-md bg-white text-[#0C2238] shadow-2xs';
     };
-    window.zvSetRange = function(btn) {
-      document.querySelectorAll('.zv-rng-btn').forEach(b => {
-        b.className = 'zv-rng-btn py-1 rounded text-[#718096] hover:bg-[#F4F7FA]';
-      });
-      if (btn) btn.className = 'zv-rng-btn py-1 rounded bg-[#E2F5EE] text-[#087F64]';
+    window.zvRange = function(btn) {
+      document.querySelectorAll('.zv-rng').forEach(b => b.className = 'zv-rng py-1 rounded text-[#718096]');
+      btn.className = 'zv-rng py-1 rounded bg-[#E2F5EE] text-[#087F64]';
     };
   })();
 </script>
