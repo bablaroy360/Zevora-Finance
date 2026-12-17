@@ -1,0 +1,361 @@
+<!-- ==========================================================================
+     ZevoraFinance — Main Navigation Header, Submenus & Search Bar
+     File: components/navbar.html
+     ========================================================================== -->
+
+<header class="site-header" id="siteHeader">
+  <div class="container navbar-inner">
+    <!-- Brand Logo -->
+    <a href="index.html" class="brand-logo" aria-label="ZevoraFinance Home">
+      <span class="brand-mark" aria-hidden="true">📈</span>
+      <span class="brand-text-wrap">
+        <span class="brand-name">Zevora<span>Finance</span></span>
+        <span class="brand-tagline">Build Wealth. Invest With Confidence.</span>
+      </span>
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      type="button"
+      class="nav-mobile-toggle"
+      id="navMobileToggle"
+      aria-label="Toggle Navigation Menu"
+      aria-expanded="false"
+    >
+      ☰
+    </button>
+
+    <!-- Primary Navigation (8 Main Menus) -->
+    <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
+      <ul class="nav-list">
+        <!-- 1. Home (No Submenu) -->
+        <li class="nav-item">
+          <a href="index.html" class="nav-link is-active">Home</a>
+        </li>
+
+        <!-- 2. Investing (With Submenus) -->
+        <li class="nav-item has-dropdown">
+          <a href="pages/investing.html" class="nav-link">
+            Investing <span class="nav-caret" aria-hidden="true">▾</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="pages/investing.html#stock-investing">Stock Investing</a></li>
+            <li><a href="pages/investing.html#real-estate-investing">Real Estate Investing</a></li>
+            <li><a href="pages/investing.html#crypto-investing">Crypto Investing</a></li>
+            <li><a href="pages/investing.html#dividend-passive-income">Dividend &amp; Passive Income</a></li>
+            <li><a href="pages/investing.html#portfolio-allocation">Portfolio Allocation</a></li>
+          </ul>
+        </li>
+
+        <!-- 3. Markets (With Submenus) -->
+        <li class="nav-item has-dropdown">
+          <a href="pages/markets.html" class="nav-link">
+            Markets <span class="nav-caret" aria-hidden="true">▾</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="pages/markets.html#stocks-indices">Stocks &amp; Indices</a></li>
+            <li><a href="pages/markets.html#gold-commodities">Gold &amp; Commodities</a></li>
+            <li><a href="pages/markets.html#crypto-market">Crypto Market</a></li>
+            <li><a href="pages/markets.html#forex-macro-trends">Forex &amp; Macro Trends</a></li>
+          </ul>
+        </li>
+
+        <!-- 4. Financial News (Daily 2-3 News) -->
+        <li class="nav-item">
+          <a href="pages/financial-news.html" class="nav-link">Financial News</a>
+        </li>
+
+        <!-- 5. Comparisons (With Submenus) -->
+        <li class="nav-item has-dropdown">
+          <a href="pages/comparisons.html" class="nav-link">
+            Comparisons <span class="nav-caret" aria-hidden="true">▾</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="pages/comparisons.html#stocks-vs-real-estate">Stocks vs Real Estate</a></li>
+            <li><a href="pages/comparisons.html#gold-vs-bitcoin">Gold vs Bitcoin</a></li>
+            <li><a href="pages/comparisons.html#credit-cards-vs-debit-cards">Credit Cards vs Debit Cards</a></li>
+            <li><a href="pages/comparisons.html#investing-vs-trading">Investing vs Trading</a></li>
+          </ul>
+        </li>
+
+        <!-- 6. Platforms (With Submenus) -->
+        <li class="nav-item has-dropdown">
+          <a href="pages/platforms.html" class="nav-link">
+            Platforms <span class="nav-caret" aria-hidden="true">▾</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="pages/platforms.html#stock-brokers">Stock Brokers</a></li>
+            <li><a href="pages/platforms.html#crypto-exchanges">Crypto Exchanges</a></li>
+            <li><a href="pages/platforms.html#banking-cards">Banking &amp; Cards</a></li>
+          </ul>
+        </li>
+
+        <!-- 7. Calculators (No Submenu) -->
+        <li class="nav-item">
+          <a href="pages/calculators.html" class="nav-link">Calculators</a>
+        </li>
+
+        <!-- 8. Guides (No Submenu) -->
+        <li class="nav-item">
+          <a href="pages/guides.html" class="nav-link">Guides</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Header Search Form -->
+    <form class="nav-search-form" id="headerSearchForm" role="search">
+      <label for="headerSearchInput" class="sr-only">Search articles, calculators, guides</label>
+      <input
+        type="search"
+        id="headerSearchInput"
+        class="nav-search-input"
+        placeholder="Search articles, tools..."
+        autocomplete="off"
+      />
+      <button type="submit" class="nav-search-btn" aria-label="Search">🔍</button>
+    </form>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background-color: var(--color-bg-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 68px;
+  }
+
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary-light));
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .brand-text-wrap {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--color-primary-dark);
+    letter-spacing: -0.02em;
+  }
+
+  .brand-name span {
+    color: var(--color-primary-light);
+  }
+
+  .brand-tagline {
+    font-size: 10.5px;
+    color: var(--color-text-subtle);
+    font-weight: 500;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 11px;
+    border-radius: var(--radius-pill);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--color-text-main);
+    white-space: nowrap;
+  }
+
+  .nav-link:hover,
+  .nav-item.has-dropdown:hover > .nav-link {
+    background-color: var(--color-primary-tint);
+    color: var(--color-primary-dark);
+  }
+
+  .nav-link.is-active {
+    background-color: var(--color-primary-light);
+    color: #ffffff;
+  }
+
+  .nav-caret {
+    font-size: 11px;
+    opacity: 0.75;
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 225px;
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: all var(--transition-fast);
+    z-index: 1000;
+  }
+
+  .nav-item.has-dropdown:hover .dropdown-menu,
+  .nav-item.has-dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dropdown-menu a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-main);
+  }
+
+  .dropdown-menu a:hover {
+    background-color: var(--color-primary-tint);
+    color: var(--color-primary-dark);
+    font-weight: 600;
+  }
+
+  .nav-search-form {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    padding: 3px 4px 3px 12px;
+    max-width: 215px;
+    width: 100%;
+  }
+
+  .nav-search-form:focus-within {
+    border-color: var(--color-primary-light);
+    background-color: #ffffff;
+  }
+
+  .nav-search-input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 12.5px;
+    color: var(--color-text-main);
+  }
+
+  .nav-search-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .nav-search-btn:hover {
+    background-color: var(--color-primary-soft);
+  }
+
+  .nav-mobile-toggle {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    font-size: 18px;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-main);
+  }
+
+  @media (max-width: 1120px) {
+    .nav-search-form {
+      display: none;
+    }
+  }
+
+  @media (max-width: 920px) {
+    .nav-mobile-toggle {
+      display: inline-flex;
+    }
+
+    .primary-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: var(--color-bg-surface);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: var(--shadow-md);
+      padding: 14px 20px 18px;
+    }
+
+    .primary-nav.is-open {
+      display: block;
+    }
+
+    .nav-list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    .nav-link {
+      justify-content: space-between;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .dropdown-menu {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      box-shadow: none;
+      border: none;
+      border-left: 2px solid var(--color-primary-soft);
+      margin-left: 12px;
+      padding: 4px 0 6px 10px;
+    }
+  }
+</style>
