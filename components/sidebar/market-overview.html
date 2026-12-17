@@ -1,0 +1,156 @@
+<!-- ==========================================================================
+     ZevoraFinance — Sidebar Market Overview Card Component
+     File: components/sidebar/market-overview.html
+     ========================================================================== -->
+
+<section class="section-card sidebar-market-card" aria-labelledby="sidebarMarketHeading">
+  <div class="sidebar-card-head">
+    <h2 class="sidebar-card-title" id="sidebarMarketHeading">Market Overview</h2>
+    <a href="pages/markets.html" class="sidebar-card-link">Markets →</a>
+  </div>
+
+  <p class="sidebar-card-note">Key market snapshots &amp; asset class monitors</p>
+
+  <ul class="market-overview-list">
+    <li class="market-row">
+      <div class="market-row-info">
+        <strong>S&amp;P 500</strong>
+        <span>US Equity Index</span>
+      </div>
+      <div class="market-row-val">
+        <span class="market-price">5,985.40</span>
+        <span class="market-change is-up">+0.68%</span>
+      </div>
+    </li>
+
+    <li class="market-row">
+      <div class="market-row-info">
+        <strong>Gold (Spot)</strong>
+        <span>Per oz • Safe Haven</span>
+      </div>
+      <div class="market-row-val">
+        <span class="market-price">$2,648.20</span>
+        <span class="market-change is-up">+0.42%</span>
+      </div>
+    </li>
+
+    <li class="market-row">
+      <div class="market-row-info">
+        <strong>Bitcoin (BTC)</strong>
+        <span>Digital Asset</span>
+      </div>
+      <div class="market-row-val">
+        <span class="market-price">$96,420</span>
+        <span class="market-change is-down">-0.85%</span>
+      </div>
+    </li>
+
+    <li class="market-row">
+      <div class="market-row-info">
+        <strong>DXY Index</strong>
+        <span>US Dollar Strength</span>
+      </div>
+      <div class="market-row-val">
+        <span class="market-price">106.35</span>
+        <span class="market-change is-up">+0.19%</span>
+      </div>
+    </li>
+  </ul>
+
+  <div class="market-disclaimer">
+    Reference overview for educational tracking.
+  </div>
+</section>
+
+<style>
+  .sidebar-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-text-main);
+  }
+
+  .sidebar-card-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .sidebar-card-link:hover {
+    text-decoration: underline;
+  }
+
+  .sidebar-card-note {
+    font-size: 12px;
+    color: var(--color-text-subtle);
+    margin-bottom: 12px;
+  }
+
+  .market-overview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .market-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+  }
+
+  .market-row-info strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text-main);
+    line-height: 1.25;
+  }
+
+  .market-row-info span {
+    font-size: 11px;
+    color: var(--color-text-subtle);
+  }
+
+  .market-row-val {
+    text-align: right;
+  }
+
+  .market-price {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text-main);
+    line-height: 1.25;
+  }
+
+  .market-change {
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .market-change.is-up {
+    color: var(--color-success);
+  }
+
+  .market-change.is-down {
+    color: var(--color-danger);
+  }
+
+  .market-disclaimer {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--color-text-subtle);
+  }
+</style>
