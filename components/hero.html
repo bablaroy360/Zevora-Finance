@@ -1,105 +1,93 @@
-<section class="relative overflow-hidden bg-[#0C2238] text-white border-b border-[#153650]">
-  <!-- Full-Width Background Image (Right Side 100% Clear & Sharp) -->
-  <img
-    src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1920&q=90"
-    alt="Wealth growth and investment confidence"
-    class="absolute inset-0 w-full h-full object-cover object-right brightness-105 contrast-105 select-none pointer-events-none"
-  />
-
-  <!-- Mobile Readability Overlay -->
-  <div class="absolute inset-0 bg-[#0C2238]/85 md:hidden pointer-events-none"></div>
-
-  <!-- Desktop Left-Only Dark Gradient (Fades completely to transparent on the right) -->
+<section aria-labelledby="zv-hero-heading" class="relative overflow-hidden bg-[#0C2238] text-white border-b border-[#153650]">
+  <!-- Subtle Background Glow -->
   <div
-    class="hidden md:block absolute inset-0 pointer-events-none"
-    style="background: linear-gradient(90deg, rgba(12, 34, 56, 0.94) 0%, rgba(12, 34, 56, 0.82) 38%, rgba(12, 34, 56, 0.30) 58%, rgba(12, 34, 56, 0.00) 75%);"
+    aria-hidden="true"
+    class="absolute inset-0 pointer-events-none"
+    style="background: radial-gradient(circle at 80% 35%, rgba(14, 167, 131, 0.22) 0%, rgba(12, 34, 56, 0.05) 55%, rgba(8, 25, 42, 0.92) 100%);"
   ></div>
 
-  <!-- Desktop Left-Only Soft Blur (Right side stays completely unblurred) -->
-  <div
-    class="hidden md:block absolute inset-y-0 left-0 w-[54%] backdrop-blur-[3px] pointer-events-none"
-    style="-webkit-mask-image: linear-gradient(to right, black 62%, transparent 100%); mask-image: linear-gradient(to right, black 62%, transparent 100%);"
-  ></div>
+  <div class="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
-  <div class="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+      <!-- Left Content (7 Cols) -->
+      <div class="lg:col-span-7 space-y-4">
+        <span class="inline-flex items-center gap-2 bg-[#0EA783]/20 text-[#34D399] border border-[#0EA783]/30 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#34D399]"></span>
+          <span>Investment &amp; Wealth Guide</span>
+        </span>
 
-      <!-- Left Content Column -->
-      <div class="lg:col-span-7 space-y-5 min-w-0">
-        <div>
-          <span class="inline-block bg-[#0EA783] text-white font-extrabold text-[10px] sm:text-[11px] tracking-wider uppercase px-3 py-1 rounded-md mb-3 shadow-xs">
-            INVESTMENT & WEALTH GUIDE
-          </span>
+        <h1 id="zv-hero-heading" class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15]">
+          Build Wealth. Invest With <span class="text-[#34D399]">Confidence.</span>
+        </h1>
 
-          <h1 class="text-3xl sm:text-4xl lg:text-[48px] font-extrabold leading-[1.12] tracking-tight text-white">
-            Build Wealth.<br/>
-            Invest With <span class="text-[#0EA783]">Confidence.</span>
-          </h1>
+        <p class="text-sm sm:text-base text-[#D0DCE7] leading-relaxed max-w-xl">
+          Explore investment opportunities, compare financial products, and use practical calculators to plan your long-term financial future.
+        </p>
 
-          <p class="text-[#D0DCE7] text-sm sm:text-base max-w-xl mt-3 leading-relaxed">
-            Explore investment opportunities, compare financial products and get expert guidance for your financial future.
-          </p>
-        </div>
-
-        <!-- Search Bar -->
-        <form
-          onsubmit="event.preventDefault(); const q = document.getElementById('zv-hero-search')?.value || ''; window.location.href = 'blog.html?q=' + encodeURIComponent(q);"
-          class="bg-white rounded-xl p-1.5 shadow-xl max-w-xl flex items-center gap-2"
-        >
-          <div class="flex items-center gap-2.5 pl-3 flex-1 min-w-0">
-            <svg class="w-4 h-4 text-[#718096] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
-            </svg>
+        <!-- Quick Search Bar -->
+        <form action="blog.html" method="get" class="pt-1 max-w-lg">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-white p-1.5 rounded-2xl shadow-sm">
             <input
-              id="zv-hero-search"
-              type="text"
-              placeholder="Search investment guides, calculators..."
-              class="w-full h-10 bg-transparent text-xs sm:text-sm text-[#25384A] placeholder-[#718096] focus:outline-none"
+              type="search"
+              name="q"
+              placeholder="Search investment guides, platforms, calculators..."
+              class="flex-1 h-10 px-3.5 rounded-xl bg-transparent text-[#25384A] placeholder-[#718096] text-xs sm:text-sm focus:outline-none"
             />
+            <button
+              type="submit"
+              class="h-10 px-5 rounded-xl bg-[#0EA783] hover:bg-[#087F64] text-white font-bold text-xs sm:text-sm shrink-0 transition"
+            >
+              Search
+            </button>
           </div>
-          <button
-            type="submit"
-            class="h-10 px-5 sm:px-6 rounded-lg bg-[#0EA783] hover:bg-[#087F64] text-white font-bold text-xs sm:text-sm transition shrink-0"
-          >
-            Search
-          </button>
         </form>
 
-        <!-- 3 Trust Badges -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 max-w-xl">
-          <div class="flex items-center gap-2.5 bg-[#0C2238]/75 border border-white/15 rounded-xl px-3 py-2.5">
-            <span class="w-8 h-8 rounded-lg bg-[#0EA783]/25 text-[#34D399] flex items-center justify-center shrink-0 font-bold">👥</span>
-            <div class="leading-tight">
-              <div class="text-xs sm:text-sm font-extrabold text-white">500K+</div>
-              <div class="text-[11px] text-[#D0DCE7]">Monthly Readers</div>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-2.5 bg-[#0C2238]/75 border border-white/15 rounded-xl px-3 py-2.5">
-            <span class="w-8 h-8 rounded-lg bg-[#C6A66B]/25 text-[#FBBF24] flex items-center justify-center shrink-0 font-bold">★</span>
-            <div class="leading-tight">
-              <div class="text-xs sm:text-sm font-extrabold text-white">4.8/5</div>
-              <div class="text-[11px] text-[#D0DCE7]">Trusted Rating</div>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-2.5 bg-[#0C2238]/75 border border-white/15 rounded-xl px-3 py-2.5">
-            <span class="w-8 h-8 rounded-lg bg-[#0EA783]/25 text-[#34D399] flex items-center justify-center shrink-0 font-bold">🛡️</span>
-            <div class="leading-tight">
-              <div class="text-xs sm:text-sm font-extrabold text-white">100%</div>
-              <div class="text-[11px] text-[#D0DCE7]">Independent Advice</div>
-            </div>
-          </div>
+        <!-- Quick Category Links (No Back Buttons) -->
+        <div class="pt-1 flex flex-wrap items-center gap-2 text-xs font-bold">
+          <a href="investing.html" class="px-3.5 py-1.5 rounded-lg bg-[#153650] hover:bg-[#1E4768] text-white transition">
+            Explore Investing
+          </a>
+          <a href="platforms.html" class="px-3.5 py-1.5 rounded-lg bg-[#0EA783] hover:bg-[#087F64] text-white transition">
+            Compare Platforms
+          </a>
+          <a href="calculators.html" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[#D0DCE7] transition">
+            Financial Calculators
+          </a>
         </div>
       </div>
 
-      <!-- Right Column Kept Open so Clear Background Image Shines Through -->
-      <div class="hidden lg:flex lg:col-span-5 justify-end items-end">
-        <div class="bg-[#0C2238]/65 border border-white/15 rounded-xl px-4 py-3 text-right shadow-lg">
-          <p class="text-white font-extrabold text-sm leading-snug">
-            Smarter Research<br/>
-            <span class="text-[#34D399]">Stronger Portfolio</span>
-          </p>
+      <!-- Right Summary Card (5 Cols) -->
+      <div class="lg:col-span-5">
+        <div class="bg-[#112E4A]/90 border border-[#1E4768] rounded-2xl p-5 sm:p-6 space-y-4 shadow-md">
+          <div class="flex items-center justify-between border-b border-[#1E4768] pb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#34D399]">Wealth Snapshot</span>
+            <span class="text-[11px] text-[#9FB3C8] font-semibold">Modular Research Hub</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-[#0C2238] border border-[#1E4768] rounded-xl p-3">
+              <div class="text-lg sm:text-xl font-extrabold text-white">500K+</div>
+              <div class="text-[10px] text-[#9FB3C8] mt-0.5">Monthly Readers</div>
+            </div>
+            <div class="bg-[#0C2238] border border-[#1E4768] rounded-xl p-3">
+              <div class="text-lg sm:text-xl font-extrabold text-[#C6A66B]">4.8/5</div>
+              <div class="text-[10px] text-[#9FB3C8] mt-0.5">Trusted Rating</div>
+            </div>
+            <div class="bg-[#0C2238] border border-[#1E4768] rounded-xl p-3">
+              <div class="text-lg sm:text-xl font-extrabold text-[#34D399]">100%</div>
+              <div class="text-[10px] text-[#9FB3C8] mt-0.5">Clear Guides</div>
+            </div>
+          </div>
+
+          <div class="bg-[#0C2238]/80 border border-[#1E4768] rounded-xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-extrabold text-white">Featured Guide: $10,000 Allocation</div>
+              <div class="text-[11px] text-[#9FB3C8] mt-0.5">Stocks, real estate, gold, or crypto breakdown</div>
+            </div>
+            <a href="investing.html" class="text-xs font-extrabold text-[#34D399] hover:text-white shrink-0 transition">
+              Read →
+            </a>
+          </div>
         </div>
       </div>
 
