@@ -1,0 +1,103 @@
+<!-- ==========================================================================
+     ZevoraFinance — Sidebar Quick Links Card Component
+     File: components/sidebar/quick-links.html
+     ========================================================================== -->
+
+<section class="section-card sidebar-quick-links-card" aria-labelledby="sidebarQuickLinksHeading">
+  <div class="sidebar-card-head">
+    <h2 class="sidebar-card-title" id="sidebarQuickLinksHeading">Quick Tools &amp; Links</h2>
+  </div>
+
+  <nav aria-label="Quick Links">
+    <ul class="quick-links-list">
+      <li>
+        <a href="pages/calculators.html#compound-interest" class="quick-link-item">
+          <span class="quick-link-icon" aria-hidden="true">🧮</span>
+          <span class="quick-link-text">Compound Interest Calculator</span>
+          <span class="quick-link-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="pages/calculators.html#roi-calculator" class="quick-link-item">
+          <span class="quick-link-icon" aria-hidden="true">💹</span>
+          <span class="quick-link-text">ROI Calculator</span>
+          <span class="quick-link-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="pages/comparisons.html#stocks-vs-real-estate" class="quick-link-item">
+          <span class="quick-link-icon" aria-hidden="true">⚖️</span>
+          <span class="quick-link-text">Stocks vs Real Estate</span>
+          <span class="quick-link-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="pages/platforms.html#stock-brokers" class="quick-link-item">
+          <span class="quick-link-icon" aria-hidden="true">🏦</span>
+          <span class="quick-link-text">Compare Stock Brokers</span>
+          <span class="quick-link-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="pages/financial-news.html" class="quick-link-item">
+          <span class="quick-link-icon" aria-hidden="true">📰</span>
+          <span class="quick-link-text">Daily Financial News</span>
+          <span class="quick-link-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</section>
+
+<style>
+  .quick-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .quick-link-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-main);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+  }
+
+  .quick-link-item:hover {
+    background-color: var(--color-primary-tint);
+    border-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+  }
+
+  .quick-link-icon {
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .quick-link-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .quick-link-arrow {
+    color: var(--color-primary);
+    font-weight: 700;
+    transition: transform var(--transition-fast);
+  }
+
+  .quick-link-item:hover .quick-link-arrow {
+    transform: translateX(3px);
+  }
+</style>
