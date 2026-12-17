@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZevoraFinance — Build Wealth. Invest With Confidence.</title>
+  <meta
+    name="description"
+    content="Explore investment opportunities, financial calculators, market insights, platform comparisons, and wealth-building guides on ZevoraFinance."
+  />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body>
+  <!-- 1. Top Ticker / Announcement Bar Slot -->
+  <div id="slot-top-ticker"></div>
+
+  <!-- 2. Main Navigation & Search Header Slot -->
+  <div id="slot-navbar"></div>
+
+  <!-- 3. Home Hero Section Slot -->
+  <div id="slot-hero-home"></div>
+
+  <!-- 4. Main 2-Column Body: Content Sections + Sidebar Cards -->
+  <main class="page-main">
+    <div class="container">
+      <div class="content-sidebar-grid">
+        <!-- Left Main Content Column -->
+        <div class="main-column">
+          <div id="slot-section-categories"></div>
+          <div id="slot-section-featured-guide"></div>
+          <div id="slot-section-calculators"></div>
+          <div id="slot-section-comparisons"></div>
+          <div id="slot-section-latest-articles"></div>
+          <div id="slot-section-faq"></div>
+        </div>
+
+        <!-- Right Sidebar Column (Each card in its own file) -->
+        <aside class="sidebar-column" aria-label="Sidebar Widgets">
+          <div id="slot-sidebar-market-overview"></div>
+          <div id="slot-sidebar-newsletter"></div>
+          <div id="slot-sidebar-popular-articles"></div>
+          <div id="slot-sidebar-quick-links"></div>
+          <div id="slot-sidebar-promo-banner"></div>
+          <div id="slot-sidebar-risk-tip"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- 5. Footer Section Slot -->
+  <div id="slot-footer"></div>
+
+  <!-- Component Loader -->
+  <script src="js/loader.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      ZevoraLoader.loadComponents([
+        { selector: "#slot-top-ticker", path: "components/top-ticker.html" },
+        { selector: "#slot-navbar", path: "components/navbar.html" },
+        { selector: "#slot-hero-home", path: "components/heroes/hero-home.html" },
+        { selector: "#slot-section-categories", path: "components/sections/categories.html" },
+        { selector: "#slot-section-featured-guide", path: "components/sections/featured-guide.html" },
+        { selector: "#slot-section-calculators", path: "components/sections/calculators.html" },
+        { selector: "#slot-section-comparisons", path: "components/sections/comparisons.html" },
+        { selector: "#slot-section-latest-articles", path: "components/sections/latest-articles.html" },
+        { selector: "#slot-section-faq", path: "components/sections/faq.html" },
+        { selector: "#slot-sidebar-market-overview", path: "components/sidebar/market-overview.html" },
+        { selector: "#slot-sidebar-newsletter", path: "components/sidebar/newsletter-box.html" },
+        { selector: "#slot-sidebar-popular-articles", path: "components/sidebar/popular-articles.html" },
+        { selector: "#slot-sidebar-quick-links", path: "components/sidebar/quick-links.html" },
+        { selector: "#slot-sidebar-promo-banner", path: "components/sidebar/promo-banner.html" },
+        { selector: "#slot-sidebar-risk-tip", path: "components/sidebar/risk-tip.html" },
+        { selector: "#slot-footer", path: "components/footer.html" }
+      ]);
+    });
+  </script>
+</body>
+</html>
