@@ -10,12 +10,14 @@
   <!-- Header -->
   <div id="zv-header"></div>
 
-  <!-- Ticker Bar -->
-  <div id="zv-ticker"></div>
-
   <!-- Home Hero Section -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
     <div id="zv-home-hero"></div>
+  </div>
+
+  <!-- Ticker Bar (Hero-এর নিচে) -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div id="zv-ticker"></div>
   </div>
 
   <!-- Main Body + Sidebar Grid -->
@@ -95,8 +97,8 @@
     };
 
     loadSlot("zv-header", "components/header.html");
-    loadSlot("zv-ticker", "components/ticker.html");
     loadSlot("zv-home-hero", "components/hero.html");
+    loadSlot("zv-ticker", "components/ticker.html");
     loadSlot("zv-above-footer", "components/above-footer.html");
     loadSlot("zv-footer", "components/footer.html");
 
