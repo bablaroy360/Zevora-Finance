@@ -1,0 +1,66 @@
+<!-- ==========================================================================
+     ZevoraFinance — ROI Calculator Component
+     File: components/calculators/roi-calculator.html
+     ========================================================================== -->
+
+<section class="section-card calc-tool-card" id="roi-calculator" aria-labelledby="roiHeading">
+  <div class="calc-head">
+    <span class="calc-badge">RETURN METRIC</span>
+    <h2 class="section-title" id="roiHeading">ROI Calculator</h2>
+    <p class="section-subtitle">
+      Calculate net profit and percentage return on investment from your initial cost and final value.
+    </p>
+  </div>
+
+  <div class="calc-form-grid">
+    <div class="calc-field">
+      <label for="roiInvested">Amount Invested ($)</label>
+      <input type="number" id="roiInvested" value="10000" min="0.01" step="100" />
+    </div>
+
+    <div class="calc-field">
+      <label for="roiReturned">Amount Returned ($)</label>
+      <input type="number" id="roiReturned" value="14500" min="0" step="100" />
+    </div>
+  </div>
+
+  <div class="calc-result-box" aria-live="polite">
+    <div class="calc-metric">
+      <strong>Net Profit</strong>
+      <span id="roiProfit">$0</span>
+    </div>
+    <div class="calc-metric">
+      <strong>ROI (%)</strong>
+      <span id="roiPercent">0%</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const fmtUSD = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0
+    });
+
+    function calculateROI() {
+      const invested = Math.max(0.01, Number(document.getElementById("roiInvested")?.value) || 0.01);
+      const returned = Math.max(0, Number(document.getElementById("roiReturned")?.value) || 0);
+      const profit = returned - invested;
+      const roi = (profit / invested) * 100;
+
+      const elProfit = document.getElementById("roiProfit");
+      const elPercent = document.getElementById("roiPercent");
+
+      if (elProfit) elProfit.textContent = fmtUSD.format(profit);
+      if (elPercent) elPercent.textContent = `${roi.toFixed(2)}%`;
+    }
+
+    ["roiInvested", "roiReturned"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", calculateROI);
+    });
+
+    calculateROI();
+  })();
+</script>
