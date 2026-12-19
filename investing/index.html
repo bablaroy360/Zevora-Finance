@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investing Guides — ZevoraFinance</title>
+  <meta name="description" content="Explore stock, real estate, crypto, dividend, and portfolio allocation guides on ZevoraFinance." />
+  <link rel="canonical" href="https://zevorafinance.com/investing/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+</head>
+<body>
+  <div id="slot-top-ticker"></div>
+  <div id="slot-navbar"></div>
+
+  <main class="page-main">
+    <div class="container">
+      <div id="slot-hero"></div>
+
+      <div class="content-sidebar-grid">
+        <div class="main-column">
+          <section class="section-card">
+            <h1>Investing Guides</h1>
+            <p>Explore stock, real estate, crypto, dividend, and portfolio allocation guides on ZevoraFinance.</p>
+            <div id="slot-section-content"></div>
+          </section>
+        </div>
+
+        <aside class="sidebar-column" aria-label="Sidebar Widgets">
+          <div id="slot-sidebar-market-overview"></div>
+          <div id="slot-sidebar-newsletter"></div>
+          <div id="slot-sidebar-popular"></div>
+          <div id="slot-sidebar-risk-tip"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="slot-footer"></div>
+
+  <script src="/js/loader.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      ZevoraLoader.loadComponents([
+        { selector: "#slot-top-ticker", path: "/components/top-ticker.html" },
+        { selector: "#slot-navbar", path: "/components/navbar.html" },
+        { selector: "#slot-hero", path: "/components/heroes/hero-investing.html" },
+        { selector: "#slot-sidebar-market-overview", path: "/components/sidebar/market-overview.html" },
+        { selector: "#slot-sidebar-newsletter", path: "/components/sidebar/newsletter-box.html" },
+        { selector: "#slot-sidebar-popular", path: "/components/sidebar/popular-articles.html" },
+        { selector: "#slot-sidebar-risk-tip", path: "/components/sidebar/risk-tip.html" },
+        { selector: "#slot-footer", path: "/components/footer.html" }
+      ]);
+    });
+  </script>
+</body>
+</html>
