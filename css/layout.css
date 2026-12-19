@@ -484,3 +484,44 @@
 .disclaimer-box strong {
   color: var(--color-navy);
 }
+/* ==========================================================================
+   Main 2-Column Dashboard Grid (Left Content + Right Modular Sidebar)
+   Matches index.html & category hub pages (.content-sidebar-grid)
+   ========================================================================== */
+
+.page-main {
+  padding: 20px 0 48px;
+}
+
+.content-sidebar-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-width, 300px);
+  gap: var(--layout-gap, 24px);
+  align-items: start;
+}
+
+.main-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: calc(var(--header-height, 76px) + 18px);
+}
+
+@media (max-width: 1024px) {
+  .content-sidebar-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .sidebar-column {
+    position: static;
+  }
+}
