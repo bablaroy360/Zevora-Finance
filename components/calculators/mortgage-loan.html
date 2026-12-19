@@ -1,0 +1,88 @@
+<!-- ==========================================================================
+     ZevoraFinance — Mortgage & Loan Calculator Component
+     File: components/calculators/mortgage-loan.html
+     ========================================================================== -->
+
+<section class="section-card calc-tool-card" id="mortgage-loan" aria-labelledby="loanHeading">
+  <div class="calc-head">
+    <span class="calc-badge">DEBT PLANNING</span>
+    <h2 class="section-title" id="loanHeading">Mortgage &amp; Loan Calculator</h2>
+    <p class="section-subtitle">
+      Estimate monthly repayments, total interest cost, and full payoff amount for home or personal loans.
+    </p>
+  </div>
+
+  <div class="calc-form-grid">
+    <div class="calc-field">
+      <label for="loanAmount">Loan Amount ($)</label>
+      <input type="number" id="loanAmount" value="250000" min="100" step="1000" />
+    </div>
+
+    <div class="calc-field">
+      <label for="loanRate">Annual Interest Rate (%)</label>
+      <input type="number" id="loanRate" value="6.2" min="0" max="40" step="0.1" />
+    </div>
+
+    <div class="calc-field">
+      <label for="loanYears">Term (Years)</label>
+      <input type="number" id="loanYears" value="30" min="1" max="50" step="1" />
+    </div>
+  </div>
+
+  <div class="calc-result-box" aria-live="polite">
+    <div class="calc-metric">
+      <strong>Monthly Payment</strong>
+      <span id="loanMonthly">$0</span>
+    </div>
+    <div class="calc-metric">
+      <strong>Total Interest</strong>
+      <span id="loanInterest">$0</span>
+    </div>
+    <div class="calc-metric">
+      <strong>Total Paid</strong>
+      <span id="loanTotal">$0</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const fmtUSD = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0
+    });
+
+    function calculateLoan() {
+      const principal = Math.max(0, Number(document.getElementById("loanAmount")?.value) || 0);
+      const annualRate = Math.max(0, Number(document.getElementById("loanRate")?.value) || 0);
+      const years = Math.max(1, Number(document.getElementById("loanYears")?.value) || 1);
+
+      const monthlyRate = annualRate / 100 / 12;
+      const months = years * 12;
+
+      const monthly =
+        monthlyRate === 0
+          ? principal / months
+          : (principal * (monthlyRate * Math.pow(1 + monthlyRate, months))) /
+            (Math.pow(1 + monthlyRate, months) - 1);
+
+      const totalPaid = monthly * months;
+      const totalInterest = Math.max(0, totalPaid - principal);
+
+      const elMonthly = document.getElementById("loanMonthly");
+      const elInterest = document.getElementById("loanInterest");
+      const elTotal = document.getElementById("loanTotal");
+
+      if (elMonthly) elMonthly.textContent = fmtUSD.format(monthly);
+      if (elInterest) elInterest.textContent = fmtUSD.format(totalInterest);
+      if (elTotal) elTotal.textContent = fmtUSD.format(totalPaid);
+    }
+
+    ["loanAmount", "loanRate", "loanYears"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", calculateLoan);
+    });
+
+    calculateLoan();
+  })();
+</script>
