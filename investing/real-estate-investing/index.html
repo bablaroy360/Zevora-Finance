@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Estate Investing — ZevoraFinance</title>
+  <meta name="description" content="Explore real estate investing guides, rental cash flow, REITs, property valuation, and financing basics on ZevoraFinance." />
+  <link rel="canonical" href="https://zevorafinance.com/investing/real-estate-investing/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+</head>
+<body>
+  <div id="slot-top-ticker"></div>
+  <div id="slot-navbar"></div>
+
+  <main class="page-main">
+    <div class="container">
+      <nav class="zf-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/investing/">Investing</a>
+        <span>/</span>
+        <span aria-current="page">Real Estate Investing</span>
+      </nav>
+
+      <div class="content-sidebar-grid">
+        <div class="main-column">
+          <section class="section-card">
+            <span class="zf-sub-badge">INVESTING SUB-CATEGORY</span>
+            <h1>Real Estate Investing</h1>
+            <p>
+              Evaluate rental yield, REITs, financing costs, maintenance reserves, and long-term
+              property appreciation without hype.
+            </p>
+
+            <div class="zf-topic-grid">
+              <a href="/comparisons/stocks-vs-real-estate/" class="zf-topic-card">
+                <strong>Stocks vs Real Estate</strong>
+                <span>Compare net yields, liquidity, leverage, and management effort.</span>
+              </a>
+              <a href="/calculators/" class="zf-topic-card">
+                <strong>Mortgage &amp; Loan Calculator</strong>
+                <span>Estimate monthly payments, interest totals, and payoff timelines.</span>
+              </a>
+              <a href="/investing/dividend-passive-income/" class="zf-topic-card">
+                <strong>Dividend &amp; Passive Income</strong>
+                <span>See how REIT distributions compare with equity dividends.</span>
+              </a>
+              <a href="/investing/portfolio-allocation/" class="zf-topic-card">
+                <strong>Portfolio Allocation</strong>
+                <span>Balance illiquid property exposure with liquid reserves.</span>
+              </a>
+            </div>
+
+            <div id="slot-section-content"></div>
+          </section>
+        </div>
+
+        <aside class="sidebar-column" aria-label="Sidebar Widgets">
+          <div id="slot-sidebar-market-overview"></div>
+          <div id="slot-sidebar-newsletter"></div>
+          <div id="slot-sidebar-popular"></div>
+          <div id="slot-sidebar-risk-tip"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="slot-footer"></div>
+
+  <style>
+    .zf-breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #64748b;
+      margin-bottom: 18px;
+    }
+    .zf-breadcrumb a {
+      color: #0f766e;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .zf-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    .zf-sub-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #0f766e;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .zf-topic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .zf-topic-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #0f172a;
+      background: #ffffff;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .zf-topic-card:hover {
+      border-color: #0f766e;
+      transform: translateY(-2px);
+    }
+    .zf-topic-card strong {
+      font-size: 15px;
+      color: #0f766e;
+    }
+    .zf-topic-card span {
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.45;
+    }
+    @media (max-width: 720px) {
+      .zf-topic-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://zevorafinance.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Investing", "item": "https://zevorafinance.com/investing/" },
+        { "@type": "ListItem", "position": 3, "name": "Real Estate Investing", "item": "https://zevorafinance.com/investing/real-estate-investing/" }
+      ]
+    }
+  </script>
+
+  <script src="/js/loader.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      ZevoraLoader.loadComponents([
+        { selector: "#slot-top-ticker", path: "/components/top-ticker.html" },
+        { selector: "#slot-navbar", path: "/components/navbar.html" },
+        { selector: "#slot-sidebar-market-overview", path: "/components/sidebar/market-overview.html" },
+        { selector: "#slot-sidebar-newsletter", path: "/components/sidebar/newsletter-box.html" },
+        { selector: "#slot-sidebar-popular", path: "/components/sidebar/popular-articles.html" },
+        { selector: "#slot-sidebar-risk-tip", path: "/components/sidebar/risk-tip.html" },
+        { selector: "#slot-footer", path: "/components/footer.html" }
+      ]);
+    });
+  </script>
+</body>
+</html>
