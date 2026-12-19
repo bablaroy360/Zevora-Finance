@@ -1,0 +1,161 @@
+<section class="zf-hero-sub" aria-label="Investing Hero">
+  <div class="zf-hero-sub-inner">
+    <div class="zf-hero-sub-copy">
+      <span class="zf-hero-pill">INVESTING HUB</span>
+      <h1>Build Long-Term Wealth With Discipline</h1>
+      <p>
+        Explore practical guides on stocks, real estate, crypto, dividend income, and smart
+        portfolio allocation.
+      </p>
+      <div class="zf-hero-sub-actions">
+        <a href="/investing/stock-investing/" class="zf-btn-primary">Stock Investing</a>
+        <a href="/calculators/" class="zf-btn-secondary">Open Calculators</a>
+      </div>
+    </div>
+
+    <div class="zf-hero-sub-card">
+      <div class="zf-hero-card-label">Core Focus Areas</div>
+      <ul class="zf-hero-card-list">
+        <li><span>Stocks &amp; Index Funds</span><strong>Core Growth</strong></li>
+        <li><span>Dividend &amp; Passive</span><strong>Cash Flow</strong></li>
+        <li><span>Real Estate &amp; REITs</span><strong>Hard Assets</strong></li>
+        <li><span>Portfolio Allocation</span><strong>Risk Balance</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .zf-hero-sub {
+    background: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #115e59 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 36px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 16px 36px rgba(6, 78, 59, 0.18);
+  }
+
+  .zf-hero-sub-inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .zf-hero-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+
+  .zf-hero-sub-copy h1 {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 3.6vw, 40px);
+    line-height: 1.15;
+    color: #ffffff;
+  }
+
+  .zf-hero-sub-copy p {
+    margin: 0 0 20px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+
+  .zf-hero-sub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .zf-btn-primary,
+  .zf-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+  }
+
+  .zf-btn-primary {
+    background: #ffffff;
+    color: #064e3b;
+  }
+
+  .zf-btn-primary:hover {
+    transform: translateY(-1px);
+  }
+
+  .zf-btn-secondary {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  .zf-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .zf-hero-sub-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    padding: 20px;
+    backdrop-filter: blur(8px);
+  }
+
+  .zf-hero-card-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #a7f3d0;
+    margin-bottom: 12px;
+  }
+
+  .zf-hero-card-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .zf-hero-card-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 13.5px;
+  }
+
+  .zf-hero-card-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .zf-hero-card-list strong {
+    color: #ffffff;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 860px) {
+    .zf-hero-sub-inner {
+      grid-template-columns: 1fr;
+    }
+    .zf-hero-sub {
+      padding: 26px 20px;
+    }
+  }
+</style>
