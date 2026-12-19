@@ -1,284 +1,228 @@
 <!-- ==========================================================================
-     ZevoraFinance — Global Footer Component
-     File: components/footer.html
+     ZevoraFinance.com — Global Footer (Dark Navy #081A2B · 4 Columns)
      ========================================================================== -->
 
-<footer class="site-footer" role="contentinfo">
-  <div class="container">
-    <div class="footer-grid">
-      <!-- Brand Column -->
-      <div class="footer-brand-col">
-        <a href="index.html" class="footer-logo" aria-label="ZevoraFinance Home">
-          <span class="footer-logo-mark" aria-hidden="true">📈</span>
-          <span class="footer-logo-text">
-            <strong>Zevora<span>Finance</span></strong>
-            <small>Build Wealth. Invest With Confidence.</small>
-          </span>
-        </a>
-
-        <p class="footer-about">
-          Independent financial education, comparisons, calculators, and daily market insights for smarter long-term decisions.
-        </p>
-
-        <div class="footer-social" aria-label="Social Media">
-          <a href="#youtube" aria-label="YouTube" title="YouTube">▶</a>
-          <a href="#linkedin" aria-label="LinkedIn" title="LinkedIn">in</a>
-          <a href="#x" aria-label="X" title="X">𝕏</a>
-          <a href="#facebook" aria-label="Facebook" title="Facebook">f</a>
-        </div>
-      </div>
-
-      <!-- Explore Links -->
-      <div class="footer-col">
-        <h3>Explore</h3>
-        <ul>
-          <li><a href="pages/investing.html">Investing</a></li>
-          <li><a href="pages/markets.html">Markets</a></li>
-          <li><a href="pages/financial-news.html">Financial News</a></li>
-          <li><a href="pages/comparisons.html">Comparisons</a></li>
-          <li><a href="pages/platforms.html">Platforms</a></li>
-          <li><a href="pages/calculators.html">Calculators</a></li>
-        </ul>
-      </div>
-
-      <!-- Learn Links -->
-      <div class="footer-col">
-        <h3>Learn</h3>
-        <ul>
-          <li><a href="pages/guides.html">Investment Guides</a></li>
-          <li><a href="pages/investing.html#stock-investing">Stock Investing</a></li>
-          <li><a href="pages/investing.html#real-estate-investing">Real Estate</a></li>
-          <li><a href="pages/investing.html#crypto-investing">Crypto Investing</a></li>
-          <li><a href="pages/guides.html#risk-management">Risk Management</a></li>
-        </ul>
-      </div>
-
-      <!-- Company Links -->
-      <div class="footer-col">
-        <h3>Company</h3>
-        <ul>
-          <li><a href="pages/guides.html#about">About Zevora</a></li>
-          <li><a href="pages/guides.html#contact">Contact</a></li>
-          <li><a href="pages/guides.html#editorial-policy">Editorial Policy</a></li>
-          <li><a href="pages/guides.html#advertise">Advertise</a></li>
-        </ul>
-      </div>
-
-      <!-- Legal Links -->
-      <div class="footer-col">
-        <h3>Legal</h3>
-        <ul>
-          <li><a href="pages/guides.html#privacy-policy">Privacy Policy</a></li>
-          <li><a href="pages/guides.html#terms-of-use">Terms of Use</a></li>
-          <li><a href="pages/guides.html#affiliate-disclosure">Affiliate Disclosure</a></li>
-          <li><a href="pages/guides.html#risk-disclaimer">Risk Disclaimer</a></li>
-        </ul>
-      </div>
-
-      <!-- Newsletter Column -->
-      <div class="footer-newsletter-col">
-        <h3>Join Our Newsletter</h3>
-        <p>Get the latest investment insights, calculators, and daily market summaries.</p>
-        <form class="footer-newsletter-form" id="footerNewsletterForm">
-          <label for="footerEmail" class="sr-only">Email address</label>
-          <input
-            type="email"
-            id="footerEmail"
-            class="footer-newsletter-input"
-            placeholder="Your email address"
-            required
-          />
-          <button type="submit" class="btn btn-primary footer-newsletter-btn">Subscribe</button>
-        </form>
-      </div>
-    </div>
-
-    <!-- Bottom Copyright Bar -->
-    <div class="footer-bottom">
-      <p>© 2026 ZevoraFinance. All rights reserved.</p>
-      <div class="footer-bottom-links">
-        <a href="pages/guides.html#terms-of-use">Terms</a>
-        <a href="pages/guides.html#privacy-policy">Privacy</a>
-        <a href="pages/guides.html#risk-disclaimer">Disclaimer</a>
-      </div>
-    </div>
-  </div>
-</footer>
-
 <style>
-  .site-footer {
-    background-color: var(--color-bg-dark);
-    color: #cbd5e1;
-    padding-top: 48px;
-    padding-bottom: 24px;
-    margin-top: 40px;
+  .zf-footer {
+    background-color: var(--color-navy-dark, #081A2B);
+    color: #CBD5E1;
+    margin-top: 48px;
+    border-top: 4px solid var(--color-emerald, #0EA783);
   }
 
-  .footer-grid {
+  .zf-footer-inner {
+    max-width: var(--container-max, 1260px);
+    margin: 0 auto;
+    padding: 52px 24px 28px;
+  }
+
+  .zf-footer-top {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr 1.5fr;
-    gap: 28px;
-    padding-bottom: 34px;
+    grid-template-columns: minmax(220px, 1.35fr) repeat(4, minmax(0, 1fr));
+    gap: 32px 24px;
+    padding-bottom: 36px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
-  .footer-logo {
+  .zf-footer-brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 14px;
+    text-decoration: none;
+    margin-bottom: 12px;
   }
 
-  .footer-logo-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
-    color: #ffffff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px;
-  }
-
-  .footer-logo-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
-  }
-
-  .footer-logo-text strong {
-    font-size: 18px;
-    color: #ffffff;
+  .zf-footer-brand-name {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.3rem;
     font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
   }
 
-  .footer-logo-text strong span {
-    color: var(--color-primary-light);
+  .zf-footer-tagline {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-gold, #C6A66B);
+    margin: 0 0 10px 0;
   }
 
-  .footer-logo-text small {
-    font-size: 10.5px;
-    color: #94a3b8;
-  }
-
-  .footer-about {
-    font-size: 13px;
+  .zf-footer-desc {
+    font-size: 0.875rem;
     line-height: 1.6;
-    color: #94a3b8;
-    margin-bottom: 16px;
+    color: #94A3B8;
+    margin: 0;
+    max-width: 280px;
   }
 
-  .footer-social {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .footer-social a {
-    width: 30px;
-    height: 30px;
-    border-radius: 6px;
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #e2e8f0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
+  .zf-footer-col h4 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.95rem;
     font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 14px 0;
+    letter-spacing: 0.01em;
   }
 
-  .footer-social a:hover {
-    background-color: var(--color-primary-light);
-    color: #ffffff;
-  }
-
-  .footer-col h3,
-  .footer-newsletter-col h3 {
-    font-size: 14px;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 14px;
-  }
-
-  .footer-col ul {
+  .zf-footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
     gap: 9px;
   }
 
-  .footer-col a {
-    font-size: 13px;
-    color: #94a3b8;
+  .zf-footer-links a {
+    font-size: 0.875rem;
+    color: #94A3B8;
+    text-decoration: none;
+    transition: color 150ms ease, padding-left 150ms ease;
   }
 
-  .footer-col a:hover {
-    color: #ffffff;
-    text-decoration: underline;
+  .zf-footer-links a:hover {
+    color: #FFFFFF;
+    padding-left: 3px;
   }
 
-  .footer-newsletter-col p {
-    font-size: 13px;
-    color: #94a3b8;
-    margin-bottom: 12px;
+  .zf-footer-disclaimer {
+    margin: 24px 0 18px;
+    padding: 14px 18px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3px solid var(--color-gold, #C6A66B);
+    border-radius: 10px;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: #94A3B8;
   }
 
-  .footer-newsletter-form {
-    display: flex;
-    gap: 8px;
+  .zf-footer-disclaimer strong {
+    color: #E2E8F0;
   }
 
-  .footer-newsletter-input {
-    flex: 1;
-    min-width: 0;
-    padding: 9px 12px;
-    border-radius: var(--radius-md);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background-color: rgba(255, 255, 255, 0.96);
-    color: var(--color-text-main);
-    font-size: 13px;
-  }
-
-  .footer-newsletter-btn {
-    padding: 9px 14px;
-    white-space: nowrap;
-  }
-
-  .footer-bottom {
+  .zf-footer-bottom {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding-top: 20px;
-    font-size: 12.5px;
-    color: #94a3b8;
     flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 16px;
+    font-size: 0.84rem;
+    color: #94A3B8;
   }
 
-  .footer-bottom-links {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+  .zf-footer-bottom a {
+    color: #CBD5E1;
+    text-decoration: none;
   }
 
-  .footer-bottom-links a:hover {
-    color: #ffffff;
+  .zf-footer-bottom a:hover {
+    color: var(--color-emerald, #0EA783);
   }
 
-  @media (max-width: 1080px) {
-    .footer-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  @media (max-width: 1024px) {
+    .zf-footer-top {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .zf-footer-about {
+      grid-column: 1 / -1;
     }
   }
 
-  @media (max-width: 640px) {
-    .footer-grid {
+  @media (max-width: 560px) {
+    .zf-footer-inner {
+      padding: 40px 16px 24px;
+    }
+    .zf-footer-top {
       grid-template-columns: 1fr;
       gap: 24px;
     }
-
-    .footer-newsletter-form {
-      flex-direction: column;
-    }
   }
 </style>
+
+<footer class="zf-footer" role="contentinfo">
+  <div class="zf-footer-inner">
+    <div class="zf-footer-top">
+      <!-- Brand Summary -->
+      <div class="zf-footer-about">
+        <a href="/" class="zf-footer-brand" aria-label="ZevoraFinance Home">
+          <svg width="36" height="36" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="42" height="42" rx="10" fill="#0EA783"/>
+            <path d="M11 13H31L18 29H31" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="31" cy="13" r="2.4" fill="#C6A66B"/>
+          </svg>
+          <span class="zf-footer-brand-name">Zevora</span>
+        </a>
+        <p class="zf-footer-tagline">Build Wealth. Invest With Confidence.</p>
+        <p class="zf-footer-desc">
+          Educational financial research, investment comparisons, and interactive calculators designed to help you make informed long-term money decisions.
+        </p>
+      </div>
+
+      <!-- Column 1: Explore -->
+      <div class="zf-footer-col">
+        <h4>Explore</h4>
+        <ul class="zf-footer-links">
+          <li><a href="/investing/">Investing</a></li>
+          <li><a href="/markets/">Markets</a></li>
+          <li><a href="/financial-news/">Financial News</a></li>
+          <li><a href="/comparisons/">Comparisons</a></li>
+          <li><a href="/guides/">Guides</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 2: Tools -->
+      <div class="zf-footer-col">
+        <h4>Tools</h4>
+        <ul class="zf-footer-links">
+          <li><a href="/calculators/">All Calculators</a></li>
+          <li><a href="/calculators/#investment">Investment Calculators</a></li>
+          <li><a href="/calculators/#real-estate">Real Estate Calculators</a></li>
+          <li><a href="/calculators/#retirement">Retirement Calculators</a></li>
+          <li><a href="/calculators/#savings">Savings Calculators</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Company -->
+      <div class="zf-footer-col">
+        <h4>Company</h4>
+        <ul class="zf-footer-links">
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/editorial-policy/">Editorial Policy</a></li>
+          <li><a href="/affiliate-disclosure/">Affiliate Disclosure</a></li>
+          <li><a href="/advertiser-disclosure/">Advertiser Disclosure</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Legal -->
+      <div class="zf-footer-col">
+        <h4>Legal</h4>
+        <ul class="zf-footer-links">
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-use/">Terms of Use</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="/financial-disclaimer/">Financial Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="zf-footer-disclaimer">
+      <strong>Financial Disclaimer:</strong> Zevora provides educational information and research for general informational purposes only. The content and calculators on this website do not constitute personalized financial, investment, tax, or legal advice. Calculations are estimates based on the inputs and assumptions provided and may not reflect actual outcomes. Investing involves risk, including the possible loss of principal.
+    </div>
+
+    <div class="zf-footer-bottom">
+      <span>&copy; <span id="zf-year">2026</span> ZevoraFinance.com. All rights reserved.</span>
+      <span>Educational Financial Research &amp; Tools</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var yearEl = document.getElementById('zf-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+  })();
+</script>
