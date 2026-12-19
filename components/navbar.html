@@ -10,10 +10,17 @@
 
     <nav class="zf-nav" aria-label="Primary Navigation">
       <ul class="zf-nav-list">
-        <li class="zf-nav-item"><a href="/" class="zf-nav-link">Home</a></li>
+        <li class="zf-nav-item" data-route="/">
+          <a href="/" class="zf-nav-link">Home</a>
+        </li>
 
-        <li class="zf-nav-item zf-has-drop">
-          <a href="/investing/" class="zf-nav-link">Investing</a>
+        <li class="zf-nav-item zf-has-drop" data-route="/investing/">
+          <a href="/investing/" class="zf-nav-link">
+            <span>Investing</span>
+            <svg class="zf-caret" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
           <ul class="zf-dropdown">
             <li><a href="/investing/">All Investing</a></li>
             <li><a href="/investing/stock-investing/">Stock Investing</a></li>
@@ -24,8 +31,13 @@
           </ul>
         </li>
 
-        <li class="zf-nav-item zf-has-drop">
-          <a href="/markets/" class="zf-nav-link">Markets</a>
+        <li class="zf-nav-item zf-has-drop" data-route="/markets/">
+          <a href="/markets/" class="zf-nav-link">
+            <span>Markets</span>
+            <svg class="zf-caret" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
           <ul class="zf-dropdown">
             <li><a href="/markets/">All Markets</a></li>
             <li><a href="/markets/stocks-indices/">Stocks &amp; Indices</a></li>
@@ -35,10 +47,17 @@
           </ul>
         </li>
 
-        <li class="zf-nav-item"><a href="/financial-news/" class="zf-nav-link">Financial News</a></li>
+        <li class="zf-nav-item" data-route="/financial-news/">
+          <a href="/financial-news/" class="zf-nav-link">Financial News</a>
+        </li>
 
-        <li class="zf-nav-item zf-has-drop">
-          <a href="/comparisons/" class="zf-nav-link">Comparisons</a>
+        <li class="zf-nav-item zf-has-drop" data-route="/comparisons/">
+          <a href="/comparisons/" class="zf-nav-link">
+            <span>Comparisons</span>
+            <svg class="zf-caret" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
           <ul class="zf-dropdown">
             <li><a href="/comparisons/">All Comparisons</a></li>
             <li><a href="/comparisons/stocks-vs-real-estate/">Stocks vs Real Estate</a></li>
@@ -48,8 +67,13 @@
           </ul>
         </li>
 
-        <li class="zf-nav-item zf-has-drop">
-          <a href="/platforms/" class="zf-nav-link">Platforms</a>
+        <li class="zf-nav-item zf-has-drop" data-route="/platforms/">
+          <a href="/platforms/" class="zf-nav-link">
+            <span>Platforms</span>
+            <svg class="zf-caret" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
           <ul class="zf-dropdown">
             <li><a href="/platforms/">All Platforms</a></li>
             <li><a href="/platforms/stock-brokers/">Stock Brokers</a></li>
@@ -58,8 +82,13 @@
           </ul>
         </li>
 
-        <li class="zf-nav-item"><a href="/calculators/" class="zf-nav-link">Calculators</a></li>
-        <li class="zf-nav-item"><a href="/guides/" class="zf-nav-link">Guides</a></li>
+        <li class="zf-nav-item" data-route="/calculators/">
+          <a href="/calculators/" class="zf-nav-link">Calculators</a>
+        </li>
+
+        <li class="zf-nav-item" data-route="/guides/">
+          <a href="/guides/" class="zf-nav-link">Guides</a>
+        </li>
       </ul>
     </nav>
   </div>
@@ -71,14 +100,14 @@
     top: 0;
     z-index: 1000;
     background: #ffffff;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e2e8f0;
   }
 
   .zf-nav-wrap {
-    max-width: 1200px;
+    max-width: 1220px;
     margin: 0 auto;
     padding: 0 16px;
-    min-height: 64px;
+    min-height: 66px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -126,7 +155,7 @@
   .zf-nav-list {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -138,54 +167,102 @@
   }
 
   .zf-nav-link {
-    display: inline-block;
-    padding: 10px 12px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 18px 12px;
     font-size: 14px;
     font-weight: 600;
     color: #1e293b;
     text-decoration: none;
     white-space: nowrap;
-    border-radius: 6px;
+    transition: color 0.2s ease, background-color 0.2s ease;
   }
 
-  .zf-nav-link:hover {
-    background: #f1f5f9;
+  .zf-caret {
+    width: 12px;
+    height: 12px;
+    opacity: 0.72;
+    transition: transform 0.22s ease, opacity 0.2s ease;
+  }
+
+  .zf-nav-item:hover > .zf-nav-link,
+  .zf-nav-item:focus-within > .zf-nav-link {
     color: #0f766e;
+    background: #f0fdfa;
   }
 
-  .zf-dropdown {
-    display: none;
+  .zf-has-drop:hover .zf-caret,
+  .zf-has-drop:focus-within .zf-caret {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+
+  /* Active menu indicator (color + soft pill + bottom bar) */
+  .zf-nav-item.is-active > .zf-nav-link {
+    color: #0f766e;
+    background: #ecfdf5;
+  }
+
+  .zf-nav-item.is-active > .zf-nav-link::after {
+    content: "";
     position: absolute;
-    top: 100%;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(90deg, #0f766e, #10b981);
+  }
+
+  /* Dropdown card design */
+  .zf-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
     left: 0;
-    min-width: 225px;
-    padding: 8px 0;
+    min-width: 245px;
+    padding: 8px;
     margin: 0;
     list-style: none;
     background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
     z-index: 1200;
   }
 
   .zf-has-drop:hover > .zf-dropdown,
   .zf-has-drop:focus-within > .zf-dropdown {
-    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
   }
 
   .zf-dropdown a {
-    display: block;
-    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
     font-size: 13.5px;
+    font-weight: 500;
     color: #334155;
     text-decoration: none;
     white-space: nowrap;
+    border-radius: 8px;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
   }
 
-  .zf-dropdown a:hover {
-    background: #f1f5f9;
+  .zf-dropdown a:hover,
+  .zf-dropdown a.is-sub-active {
+    background: #f0fdfa;
     color: #0f766e;
+    font-weight: 600;
+    transform: translateX(3px);
   }
 
   @media (max-width: 980px) {
@@ -197,5 +274,49 @@
       width: 100%;
       overflow-x: auto;
     }
+    .zf-nav-link {
+      padding: 10px 12px;
+    }
+    .zf-dropdown {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      box-shadow: none;
+      border-radius: 8px;
+      margin-top: 4px;
+      display: none;
+    }
+    .zf-has-drop:hover > .zf-dropdown,
+    .zf-has-drop:focus-within > .zf-dropdown {
+      display: block;
+    }
   }
 </style>
+
+<script>
+  (function () {
+    const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+    const items = document.querySelectorAll(".zf-nav-item[data-route]");
+
+    items.forEach((item) => {
+      const route = (item.getAttribute("data-route") || "/").replace(/\/+$/, "") || "/";
+      const isHomeMatch = route === "/" && currentPath === "/";
+      const isSectionMatch =
+        route !== "/" && (currentPath === route || currentPath.startsWith(route + "/"));
+
+      if (isHomeMatch || isSectionMatch) {
+        item.classList.add("is-active");
+      }
+
+      const subLinks = item.querySelectorAll(".zf-dropdown a");
+      subLinks.forEach((link) => {
+        const href = (link.getAttribute("href") || "").replace(/\/+$/, "") || "/";
+        if (currentPath === href) {
+          link.classList.add("is-sub-active");
+          item.classList.add("is-active");
+        }
+      });
+    });
+  })();
+</script>
