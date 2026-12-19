@@ -1,31 +1,105 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — Global Sticky Header & Navigation (v2.5)
-     Height: 76px · Single-line Desktop Menu · Mobile Slide-Out Drawer
+     ZevoraFinance.com — Top Utility Bar + Sticky Header (Dashboard Edition)
+     Matched to ZevoraFinance Wealth Dashboard reference design
      ========================================================================== -->
 
 <style>
-  .zf-header {
-    position: sticky;
-    top: 0;
-    z-index: var(--z-header, 500);
-    width: 100%;
-    height: var(--header-height, 76px);
-    background-color: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--color-border, #E5EAF0);
-    box-shadow: 0 2px 10px rgba(12, 34, 56, 0.04);
+  /* Top Dark Utility Bar */
+  .zf-topbar {
+    background-color: var(--color-navy-dark, #041B2D);
+    color: #D8E6F0;
+    font-size: 0.78rem;
+    height: var(--topbar-height, 36px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .zf-header-inner {
-    max-width: var(--container-max, 1260px);
+  .zf-topbar-inner {
+    max-width: var(--container-max, 1320px);
     height: 100%;
     margin: 0 auto;
     padding: 0 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 16px;
+  }
+
+  .zf-topbar-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: #E2EEF5;
+    white-space: nowrap;
+  }
+
+  .zf-topbar-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+  }
+
+  .zf-topbar-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .zf-topbar-links a {
+    color: #CBDCE8;
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .zf-topbar-links a:hover {
+    color: var(--color-emerald-bright, #12C478);
+  }
+
+  .zf-topbar-sep {
+    color: rgba(255, 255, 255, 0.25);
+  }
+
+  .zf-topbar-social {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .zf-topbar-social a {
+    color: #E2EEF5;
+    display: inline-flex;
+    align-items: center;
+    transition: color 150ms ease;
+  }
+
+  .zf-topbar-social a:hover {
+    color: var(--color-emerald-bright, #12C478);
+  }
+
+  /* Main White Sticky Header */
+  .zf-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header, 500);
+    width: 100%;
+    height: var(--header-height, 76px);
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--color-border, #DCE7EC);
+    box-shadow: 0 2px 12px rgba(4, 27, 45, 0.05);
+  }
+
+  .zf-header-inner {
+    max-width: var(--container-max, 1320px);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
   }
 
   /* Brand */
@@ -37,29 +111,32 @@
     flex-shrink: 0;
   }
 
-  .zf-brand-text {
+  .zf-brand-copy {
     display: flex;
     flex-direction: column;
-    line-height: 1.1;
+    line-height: 1.08;
   }
 
   .zf-brand-name {
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 1.35rem;
+    font-size: 1.4rem;
     font-weight: 800;
-    color: var(--color-navy, #0C2238);
     letter-spacing: -0.025em;
+    color: var(--color-navy, #072B44);
   }
 
-  .zf-brand-sub {
+  .zf-brand-name span {
+    color: var(--color-emerald, #05A863);
+  }
+
+  .zf-brand-tagline {
     font-size: 0.68rem;
     font-weight: 600;
-    color: var(--color-gold, #C6A66B);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    color: var(--color-text-muted, #5B7083);
+    margin-top: 2px;
   }
 
-  /* Desktop Navigation */
+  /* Desktop Nav Links */
   .zf-nav {
     display: flex;
     align-items: center;
@@ -74,49 +151,48 @@
     position: relative;
   }
 
+  .zf-nav-item::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 12px;
+  }
+
   .zf-nav-link {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 8px 12px;
-    border-radius: 8px;
+    padding: 8px 13px;
+    border-radius: 10px;
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--color-text, #25384A);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-navy, #072B44);
     text-decoration: none;
     white-space: nowrap;
-    position: relative;
-    transition: background-color 160ms ease, color 160ms ease;
+    transition: background-color 150ms ease, color 150ms ease;
   }
 
   .zf-nav-link:hover {
-    background-color: var(--color-bg, #F4F7FA);
-    color: var(--color-navy, #0C2238);
+    background-color: var(--color-tint-soft, #F0F7F9);
+    color: var(--color-emerald, #05A863);
   }
 
+  /* Active Route — Solid Emerald Pill (Exact Screenshot Style) */
   .zf-nav-link.active {
-    background-color: var(--color-emerald-soft, #E2F5EE);
-    color: var(--color-emerald-hover, #0B8B6D);
-    font-weight: 700;
-  }
-
-  .zf-nav-link.active::after {
-    content: '';
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: -14px;
-    height: 3px;
-    border-radius: 3px 3px 0 0;
-    background-color: var(--color-emerald, #0EA783);
+    background-color: var(--color-emerald, #05A863);
+    color: #FFFFFF !important;
+    padding: 8px 18px;
+    box-shadow: 0 3px 10px rgba(5, 168, 99, 0.25);
   }
 
   .zf-chevron {
-    width: 14px;
-    height: 14px;
-    transition: transform 180ms ease;
+    width: 13px;
+    height: 13px;
     opacity: 0.7;
+    transition: transform 180ms ease;
   }
 
   .zf-nav-item:hover .zf-chevron,
@@ -125,21 +201,21 @@
     opacity: 1;
   }
 
-  /* Dropdown Panel */
+  /* Dropdown Menu */
   .zf-dropdown {
     position: absolute;
     top: calc(100% + 10px);
     left: 0;
-    min-width: 260px;
+    min-width: 245px;
     background-color: #FFFFFF;
-    border: 1px solid var(--color-border, #E5EAF0);
+    border: 1px solid var(--color-border, #DCE7EC);
     border-radius: 14px;
     padding: 8px;
-    box-shadow: 0 14px 36px rgba(12, 34, 56, 0.12);
+    box-shadow: 0 14px 36px rgba(4, 27, 45, 0.12);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(8px);
-    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+    transform: translateY(6px);
+    transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
     z-index: var(--z-dropdown, 600);
   }
 
@@ -150,114 +226,113 @@
     transform: translateY(0);
   }
 
-  /* Invisible hover bridge so dropdown stays open when moving mouse down */
-  .zf-nav-item::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 100%;
-    height: 12px;
-  }
-
   .zf-dropdown a {
     display: flex;
     flex-direction: column;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border-radius: 9px;
     text-decoration: none;
-    transition: background-color 150ms ease;
+    transition: background-color 140ms ease;
   }
 
   .zf-dropdown a:hover {
-    background-color: var(--color-bg, #F4F7FA);
+    background-color: var(--color-tint-soft, #F0F7F9);
   }
 
   .zf-drop-title {
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 700;
-    color: var(--color-navy, #0C2238);
-    line-height: 1.25;
+    color: var(--color-navy, #072B44);
   }
 
   .zf-dropdown a:hover .zf-drop-title {
-    color: var(--color-emerald, #0EA783);
+    color: var(--color-emerald, #05A863);
   }
 
   .zf-drop-desc {
-    font-size: 0.78rem;
-    color: var(--color-text-muted, #718096);
-    margin-top: 2px;
-    line-height: 1.3;
+    font-size: 0.76rem;
+    color: var(--color-text-muted, #5B7083);
     white-space: normal;
+    margin-top: 1px;
   }
 
-  /* Right Actions */
-  .zf-actions {
+  /* Pill Search Box (Right) */
+  .zf-header-right {
     display: flex;
     align-items: center;
     gap: 10px;
     flex-shrink: 0;
   }
 
-  .zf-icon-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    border: 1px solid var(--color-border, #E5EAF0);
-    background-color: #FFFFFF;
-    color: var(--color-navy, #0C2238);
+  .zf-search-pill {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 230px;
+  }
+
+  .zf-search-pill input {
+    width: 100%;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 40px 0 16px !important;
+    border-radius: 9999px !important;
+    border: 1.5px solid var(--color-border, #DCE7EC) !important;
+    background-color: #F7FAFC !important;
+    font-size: 0.86rem !important;
+    color: var(--color-navy, #072B44) !important;
+  }
+
+  .zf-search-pill input:focus {
+    background-color: #FFFFFF !important;
+    border-color: var(--color-emerald, #05A863) !important;
+    box-shadow: 0 0 0 3px rgba(5, 168, 99, 0.14) !important;
+  }
+
+  .zf-search-pill button {
+    position: absolute;
+    right: 6px;
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: transparent;
+    color: var(--color-navy, #072B44);
+    border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: border-color 160ms ease, background-color 160ms ease;
   }
 
-  .zf-icon-btn:hover {
-    border-color: var(--color-emerald, #0EA783);
-    background-color: var(--color-emerald-soft, #E2F5EE);
-    color: var(--color-emerald-hover, #0B8B6D);
+  .zf-search-pill button:hover {
+    color: var(--color-emerald, #05A863);
   }
 
-  .zf-cta-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 40px;
-    padding: 0 16px;
-    border-radius: 10px;
-    background-color: var(--color-emerald, #0EA783);
-    color: #FFFFFF !important;
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.875rem;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: background-color 160ms ease;
-  }
-
-  .zf-cta-btn:hover {
-    background-color: var(--color-emerald-hover, #0B8B6D);
-  }
-
+  /* Mobile Hamburger */
   .zf-menu-toggle {
     display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--color-border, #DCE7EC);
+    background-color: #FFFFFF;
+    color: var(--color-navy, #072B44);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
   }
 
-  /* Mobile Drawer */
+  /* Mobile Slide-Out Drawer */
   .zf-drawer-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background-color: rgba(8, 26, 43, 0.55);
+    background: rgba(4, 27, 45, 0.55);
     z-index: 950;
   }
 
-  .zf-drawer-overlay.open {
-    display: block;
-  }
+  .zf-drawer-overlay.open { display: block; }
 
   .zf-drawer {
     position: fixed;
@@ -265,26 +340,23 @@
     right: -100%;
     width: min(320px, 88vw);
     height: 100vh;
-    background-color: #FFFFFF;
+    background: #FFFFFF;
     z-index: 960;
     display: flex;
     flex-direction: column;
-    box-shadow: -12px 0 40px rgba(8, 26, 43, 0.18);
-    transition: right 240ms ease;
+    box-shadow: -12px 0 40px rgba(4, 27, 45, 0.22);
+    transition: right 220ms ease;
     overflow-y: auto;
   }
 
-  .zf-drawer.open {
-    right: 0;
-  }
+  .zf-drawer.open { right: 0; }
 
   .zf-drawer-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 16px 20px;
-    border-bottom: 1px solid var(--color-border, #E5EAF0);
-    background-color: var(--color-navy, #0C2238);
+    background: var(--color-navy-dark, #041B2D);
     color: #FFFFFF;
   }
 
@@ -299,12 +371,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 14px;
+    padding: 11px 14px;
     border-radius: 10px;
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     font-weight: 700;
-    color: var(--color-navy, #0C2238);
+    color: var(--color-navy, #072B44);
     text-decoration: none;
     background: none;
     border: none;
@@ -313,76 +385,93 @@
     cursor: pointer;
   }
 
-  .zf-drawer-link:hover {
-    background-color: var(--color-bg, #F4F7FA);
-  }
+  .zf-drawer-link:hover { background: var(--color-tint-soft, #F0F7F9); }
 
   .zf-drawer-sub {
     display: none;
     flex-direction: column;
-    padding-left: 14px;
-    margin-bottom: 6px;
-    border-left: 2px solid var(--color-emerald, #0EA783);
-    margin-left: 14px;
+    margin: 0 0 6px 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--color-emerald, #05A863);
   }
 
-  .zf-drawer-sub.open {
-    display: flex;
-  }
+  .zf-drawer-sub.open { display: flex; }
 
   .zf-drawer-sub a {
-    padding: 9px 12px;
-    font-size: 0.9rem;
-    color: var(--color-text, #25384A);
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    color: var(--color-text, #1E3345);
     text-decoration: none;
     border-radius: 8px;
   }
 
   .zf-drawer-sub a:hover {
-    background-color: var(--color-emerald-soft, #E2F5EE);
-    color: var(--color-emerald-hover, #0B8B6D);
+    background: var(--color-emerald-soft, #E5F6EF);
+    color: var(--color-emerald-hover, #048F54);
   }
 
-  /* Responsive Breakpoints */
-  @media (max-width: 1080px) {
-    .zf-nav-link {
-      padding: 8px 9px;
-      font-size: 0.87rem;
-    }
-    .zf-cta-btn {
-      display: none;
-    }
+  /* Responsive */
+  @media (max-width: 1140px) {
+    .zf-search-pill { width: 175px; }
+    .zf-nav-link { padding: 8px 9px; font-size: 0.86rem; }
   }
 
-  @media (max-width: 920px) {
-    .zf-header-inner {
-      padding: 0 16px;
-    }
-    .zf-nav {
-      display: none;
-    }
-    .zf-menu-toggle {
-      display: inline-flex;
-    }
+  @media (max-width: 980px) {
+    .zf-nav { display: none; }
+    .zf-search-pill { display: none; }
+    .zf-menu-toggle { display: inline-flex; }
+    .zf-topbar-right { display: none; }
+    .zf-header-inner, .zf-topbar-inner { padding: 0 16px; }
   }
 </style>
 
+<!-- Top Dark Utility Bar -->
+<div class="zf-topbar">
+  <div class="zf-topbar-inner">
+    <div class="zf-topbar-left">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 17l5-5 4 4 7-8" stroke="#12C478" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M16 8h4v4" stroke="#12C478" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Trusted Financial Guidance for a Wealthier Tomorrow</span>
+    </div>
+    <div class="zf-topbar-right">
+      <div class="zf-topbar-links">
+        <a href="/about/">About</a>
+        <span class="zf-topbar-sep">|</span>
+        <a href="/contact/">Contact</a>
+        <span class="zf-topbar-sep">|</span>
+        <a href="/editorial-policy/">Editorial Policy</a>
+      </div>
+      <div class="zf-topbar-social" aria-label="Social Media">
+        <a href="#" aria-label="YouTube"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4V9Z"/></svg></a>
+        <a href="#" aria-label="X"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2H21l-6.6 7.5L22.2 22h-6.1l-4.8-6.3L5.8 22H3l7.1-8.1L2 2h6.3l4.3 5.7L18.2 2Zm-1.1 18h1.7L7.2 3.9H5.4L17.1 20Z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1C17.2 2.1 16 2 14.6 2 11.9 2 10 3.7 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Sticky White Header -->
 <header class="zf-header" role="banner">
   <div class="zf-header-inner">
     <!-- Left: Brand Logo -->
     <a href="/" class="zf-brand" aria-label="ZevoraFinance Home">
-      <svg width="38" height="38" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect width="42" height="42" rx="10" fill="#0C2238"/>
-        <path d="M11 13H31L18 29H31" stroke="#0EA783" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="31" cy="13" r="2.4" fill="#C6A66B"/>
+      <svg width="42" height="42" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="4" y="25" width="7" height="13" rx="2" fill="#072B44"/>
+        <rect x="14" y="19" width="7" height="19" rx="2" fill="#0A6F58"/>
+        <rect x="24" y="13" width="7" height="25" rx="2" fill="#05A863"/>
+        <path d="M5 20L17 11L25 16L37 6" stroke="#12C478" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M30 6H37V13" stroke="#12C478" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <div class="zf-brand-text">
-        <span class="zf-brand-name">Zevora</span>
-        <span class="zf-brand-sub">Finance</span>
+      <div class="zf-brand-copy">
+        <span class="zf-brand-name">Zevora<span>Finance</span></span>
+        <span class="zf-brand-tagline">Build Wealth. Invest With Confidence.</span>
       </div>
     </a>
 
-    <!-- Center: Desktop Navigation -->
+    <!-- Center: Navigation Menu -->
     <nav aria-label="Main Navigation">
       <ul class="zf-nav">
         <li class="zf-nav-item">
@@ -392,129 +481,109 @@
         <li class="zf-nav-item">
           <a href="/investing/" class="zf-nav-link" data-nav-path="/investing/">
             Investing
-            <svg class="zf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="zf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </a>
           <div class="zf-dropdown" role="menu">
-            <a href="/investing/stock-investing/" role="menuitem">
-              <span class="zf-drop-title">Stock Investing</span>
-              <span class="zf-drop-desc">Equity research, valuations &amp; long-term strategy</span>
-            </a>
-            <a href="/investing/real-estate-investing/" role="menuitem">
-              <span class="zf-drop-title">Real Estate Investing</span>
-              <span class="zf-drop-desc">REITs, rental yield, cash flow &amp; property ROI</span>
-            </a>
-            <a href="/investing/crypto-investing/" role="menuitem">
-              <span class="zf-drop-title">Crypto Investing</span>
-              <span class="zf-drop-desc">Digital assets, custody &amp; volatility rules</span>
-            </a>
-            <a href="/investing/dividend-passive-income/" role="menuitem">
-              <span class="zf-drop-title">Dividend &amp; Passive Income</span>
-              <span class="zf-drop-desc">DRIP, yield sustainability &amp; income streams</span>
-            </a>
-            <a href="/investing/portfolio-allocation/" role="menuitem">
-              <span class="zf-drop-title">Portfolio Allocation</span>
-              <span class="zf-drop-desc">Diversification, asset mix &amp; rebalancing</span>
-            </a>
+            <a href="/investing/stock-investing/"><span class="zf-drop-title">Stock Investing</span><span class="zf-drop-desc">Equities, ETFs &amp; long-term strategy</span></a>
+            <a href="/investing/real-estate-investing/"><span class="zf-drop-title">Real Estate Investing</span><span class="zf-drop-desc">REITs, rentals &amp; cash flow</span></a>
+            <a href="/investing/crypto-investing/"><span class="zf-drop-title">Crypto Investing</span><span class="zf-drop-desc">Digital assets &amp; risk rules</span></a>
+            <a href="/investing/dividend-passive-income/"><span class="zf-drop-title">Dividend &amp; Passive Income</span><span class="zf-drop-desc">DRIP &amp; yield sustainability</span></a>
+            <a href="/investing/portfolio-allocation/"><span class="zf-drop-title">Portfolio Allocation</span><span class="zf-drop-desc">Diversification &amp; rebalancing</span></a>
           </div>
         </li>
 
         <li class="zf-nav-item">
           <a href="/markets/" class="zf-nav-link" data-nav-path="/markets/">
             Markets
-            <svg class="zf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="zf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </a>
           <div class="zf-dropdown" role="menu">
-            <a href="/markets/stocks-indices/" role="menuitem">
-              <span class="zf-drop-title">Stocks &amp; Indices</span>
-              <span class="zf-drop-desc">S&amp;P 500, Nasdaq, Dow Jones &amp; market trends</span>
-            </a>
-            <a href="/markets/gold-commodities/" role="menuitem">
-              <span class="zf-drop-title">Gold &amp; Commodities</span>
-              <span class="zf-drop-desc">Bullion, inflation hedges &amp; commodity cycles</span>
-            </a>
-            <a href="/markets/crypto-market/" role="menuitem">
-              <span class="zf-drop-title">Crypto Market</span>
-              <span class="zf-drop-desc">Liquidity, dominance &amp; market structure</span>
-            </a>
-            <a href="/markets/forex-macro-trends/" role="menuitem">
-              <span class="zf-drop-title">Forex &amp; Macro Trends</span>
-              <span class="zf-drop-desc">Interest rates, inflation &amp; central bank policy</span>
-            </a>
+            <a href="/markets/stocks-indices/"><span class="zf-drop-title">Stocks &amp; Indices</span><span class="zf-drop-desc">S&amp;P 500, Nasdaq &amp; Dow Jones</span></a>
+            <a href="/markets/gold-commodities/"><span class="zf-drop-title">Gold &amp; Commodities</span><span class="zf-drop-desc">Bullion &amp; inflation hedges</span></a>
+            <a href="/markets/crypto-market/"><span class="zf-drop-title">Crypto Market</span><span class="zf-drop-desc">Liquidity &amp; dominance</span></a>
+            <a href="/markets/forex-macro-trends/"><span class="zf-drop-title">Forex &amp; Macro Trends</span><span class="zf-drop-desc">Rates, inflation &amp; FX</span></a>
           </div>
-        </li>
-
-        <li class="zf-nav-item">
-          <a href="/financial-news/" class="zf-nav-link" data-nav-path="/financial-news/">Financial News</a>
         </li>
 
         <li class="zf-nav-item">
           <a href="/comparisons/" class="zf-nav-link" data-nav-path="/comparisons/">
             Comparisons
-            <svg class="zf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="zf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </a>
           <div class="zf-dropdown" role="menu">
-            <a href="/comparisons/stocks-vs-real-estate/" role="menuitem">
-              <span class="zf-drop-title">Stocks vs Real Estate</span>
-              <span class="zf-drop-desc">Liquidity, leverage &amp; long-term returns</span>
-            </a>
-            <a href="/comparisons/gold-vs-bitcoin/" role="menuitem">
-              <span class="zf-drop-title">Gold vs Bitcoin</span>
-              <span class="zf-drop-desc">Scarcity, custody &amp; store-of-value trade-offs</span>
-            </a>
-            <a href="/comparisons/credit-cards-vs-debit-cards/" role="menuitem">
-              <span class="zf-drop-title">Credit vs Debit Cards</span>
-              <span class="zf-drop-desc">Fraud protection, rewards &amp; credit building</span>
-            </a>
-            <a href="/comparisons/investing-vs-trading/" role="menuitem">
-              <span class="zf-drop-title">Investing vs Trading</span>
-              <span class="zf-drop-desc">Time horizon, fees, taxes &amp; risk rules</span>
-            </a>
+            <a href="/comparisons/stocks-vs-real-estate/"><span class="zf-drop-title">Stocks vs Real Estate</span><span class="zf-drop-desc">Liquidity vs leverage</span></a>
+            <a href="/comparisons/gold-vs-bitcoin/"><span class="zf-drop-title">Gold vs Bitcoin</span><span class="zf-drop-desc">Store-of-value trade-offs</span></a>
+            <a href="/comparisons/credit-cards-vs-debit-cards/"><span class="zf-drop-title">Credit vs Debit Cards</span><span class="zf-drop-desc">Rewards &amp; protection</span></a>
+            <a href="/comparisons/investing-vs-trading/"><span class="zf-drop-title">Investing vs Trading</span><span class="zf-drop-desc">Horizon, fees &amp; risk</span></a>
           </div>
         </li>
 
         <li class="zf-nav-item">
-          <a href="/calculators/" class="zf-nav-link" data-nav-path="/calculators/">Calculators</a>
+          <a href="/platforms/" class="zf-nav-link" data-nav-path="/platforms/">
+            Platforms
+            <svg class="zf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+          <div class="zf-dropdown" role="menu">
+            <a href="/platforms/"><span class="zf-drop-title">Top Investment Platforms</span><span class="zf-drop-desc">Expert affiliate reviews &amp; comparisons</span></a>
+            <a href="/platforms/#brokers"><span class="zf-drop-title">Stock Brokers</span><span class="zf-drop-desc">Low-fee brokerage accounts</span></a>
+            <a href="/platforms/#crypto"><span class="zf-drop-title">Crypto Exchanges</span><span class="zf-drop-desc">Secure digital asset platforms</span></a>
+            <a href="/platforms/#cards"><span class="zf-drop-title">Banking &amp; Credit Cards</span><span class="zf-drop-desc">High-yield savings &amp; rewards cards</span></a>
+          </div>
         </li>
 
         <li class="zf-nav-item">
-          <a href="/guides/" class="zf-nav-link" data-nav-path="/guides/">Guides</a>
+          <a href="/calculators/" class="zf-nav-link" data-nav-path="/calculators/">
+            Tools
+            <svg class="zf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+          <div class="zf-dropdown" role="menu">
+            <a href="/calculators/"><span class="zf-drop-title">All 15 Calculators</span><span class="zf-drop-desc">Interactive financial toolkit</span></a>
+            <a href="/calculators/compound-interest/"><span class="zf-drop-title">Compound Interest</span><span class="zf-drop-desc">Growth projections with PDF report</span></a>
+            <a href="/calculators/investment-return/"><span class="zf-drop-title">Investment Return</span><span class="zf-drop-desc">Total &amp; annualized ROI</span></a>
+            <a href="/calculators/mortgage/"><span class="zf-drop-title">Mortgage Calculator</span><span class="zf-drop-desc">Monthly P&amp;I &amp; amortization</span></a>
+            <a href="/calculators/retirement/"><span class="zf-drop-title">Retirement Calculator</span><span class="zf-drop-desc">Long-term nest egg planning</span></a>
+          </div>
+        </li>
+
+        <li class="zf-nav-item">
+          <a href="/guides/" class="zf-nav-link" data-nav-path="/guides/">
+            Guides
+            <svg class="zf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+          <div class="zf-dropdown" role="menu">
+            <a href="/guides/"><span class="zf-drop-title">All Wealth Guides</span><span class="zf-drop-desc">Step-by-step financial education</span></a>
+            <a href="/financial-news/"><span class="zf-drop-title">Financial News</span><span class="zf-drop-desc">Daily market updates &amp; briefings</span></a>
+          </div>
         </li>
       </ul>
     </nav>
 
-    <!-- Right: Search, CTA & Mobile Toggle -->
-    <div class="zf-actions">
-      <a href="/calculators/" class="zf-cta-btn">Free Calculators</a>
-      <button type="button" class="zf-icon-btn" id="zf-search-open" aria-label="Search site" title="Search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-        </svg>
-      </button>
-      <button type="button" class="zf-icon-btn zf-menu-toggle" id="zf-drawer-open" aria-label="Open menu" aria-expanded="false" aria-controls="zf-drawer">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
+    <!-- Right: Pill Search + Mobile Toggle -->
+    <div class="zf-header-right">
+      <form class="zf-search-pill" action="/search/" method="get" role="search">
+        <input type="search" name="q" placeholder="Search articles, tools..." aria-label="Search articles and tools">
+        <button type="submit" aria-label="Submit search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+      </form>
+      <button type="button" class="zf-menu-toggle" id="zf-drawer-open" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<!-- Mobile Slide-Out Navigation Drawer -->
+<!-- Mobile Slide-Out Drawer -->
 <div class="zf-drawer-overlay" id="zf-drawer-overlay"></div>
 <aside class="zf-drawer" id="zf-drawer" aria-label="Mobile Navigation" aria-hidden="true">
   <div class="zf-drawer-head">
-    <strong style="font-family:var(--font-heading,'Manrope',sans-serif);font-size:1.1rem;">Zevora<span style="color:#C6A66B;">Finance</span></strong>
-    <button type="button" class="zf-icon-btn" id="zf-drawer-close" aria-label="Close menu" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-    </button>
+    <strong style="font-family:var(--font-heading,'Manrope',sans-serif);font-size:1.1rem;">Zevora<span style="color:#12C478;">Finance</span></strong>
+    <button type="button" id="zf-drawer-close" aria-label="Close menu" style="background:rgba(255,255,255,0.12);color:#fff;border:none;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:1.1rem;">&#10005;</button>
   </div>
   <div class="zf-drawer-body">
     <a href="/" class="zf-drawer-link">Home</a>
-
-    <button type="button" class="zf-drawer-link" data-drawer-toggle="sub-investing">
-      Investing <span>&#9662;</span>
-    </button>
-    <div class="zf-drawer-sub" id="sub-investing">
+    <button type="button" class="zf-drawer-link" data-drawer-toggle="m-inv">Investing <span>&#9662;</span></button>
+    <div class="zf-drawer-sub" id="m-inv">
       <a href="/investing/">All Investing</a>
       <a href="/investing/stock-investing/">Stock Investing</a>
       <a href="/investing/real-estate-investing/">Real Estate Investing</a>
@@ -522,80 +591,60 @@
       <a href="/investing/dividend-passive-income/">Dividend &amp; Passive Income</a>
       <a href="/investing/portfolio-allocation/">Portfolio Allocation</a>
     </div>
-
-    <button type="button" class="zf-drawer-link" data-drawer-toggle="sub-markets">
-      Markets <span>&#9662;</span>
-    </button>
-    <div class="zf-drawer-sub" id="sub-markets">
+    <button type="button" class="zf-drawer-link" data-drawer-toggle="m-mkt">Markets <span>&#9662;</span></button>
+    <div class="zf-drawer-sub" id="m-mkt">
       <a href="/markets/">All Markets</a>
       <a href="/markets/stocks-indices/">Stocks &amp; Indices</a>
       <a href="/markets/gold-commodities/">Gold &amp; Commodities</a>
       <a href="/markets/crypto-market/">Crypto Market</a>
       <a href="/markets/forex-macro-trends/">Forex &amp; Macro Trends</a>
     </div>
-
-    <a href="/financial-news/" class="zf-drawer-link">Financial News</a>
-
-    <button type="button" class="zf-drawer-link" data-drawer-toggle="sub-comparisons">
-      Comparisons <span>&#9662;</span>
-    </button>
-    <div class="zf-drawer-sub" id="sub-comparisons">
+    <button type="button" class="zf-drawer-link" data-drawer-toggle="m-cmp">Comparisons <span>&#9662;</span></button>
+    <div class="zf-drawer-sub" id="m-cmp">
       <a href="/comparisons/">All Comparisons</a>
       <a href="/comparisons/stocks-vs-real-estate/">Stocks vs Real Estate</a>
       <a href="/comparisons/gold-vs-bitcoin/">Gold vs Bitcoin</a>
       <a href="/comparisons/credit-cards-vs-debit-cards/">Credit vs Debit Cards</a>
       <a href="/comparisons/investing-vs-trading/">Investing vs Trading</a>
     </div>
-
-    <a href="/calculators/" class="zf-drawer-link">Calculators</a>
+    <a href="/platforms/" class="zf-drawer-link">Platforms</a>
+    <a href="/calculators/" class="zf-drawer-link">Tools &amp; Calculators</a>
     <a href="/guides/" class="zf-drawer-link">Guides</a>
+    <a href="/financial-news/" class="zf-drawer-link">Financial News</a>
   </div>
 </aside>
 
 <script>
   (function () {
-    // Active Route Highlight
-    const path = window.location.pathname || '/';
+    var path = window.location.pathname || '/';
     document.querySelectorAll('.zf-nav-link[data-nav-path]').forEach(function (link) {
-      const target = link.getAttribute('data-nav-path');
-      const isHome = target === '/' && (path === '/' || path === '/index.html');
-      const isSection = target !== '/' && path.startsWith(target);
+      var target = link.getAttribute('data-nav-path');
+      var isHome = target === '/' && (path === '/' || path === '/index.html');
+      var isSection = target !== '/' && path.startsWith(target);
       if (isHome || isSection) {
         link.classList.add('active');
         link.setAttribute('aria-current', 'page');
       }
     });
 
-    // Mobile Drawer Controls
-    const drawer = document.getElementById('zf-drawer');
-    const overlay = document.getElementById('zf-drawer-overlay');
-    const openBtn = document.getElementById('zf-drawer-open');
-    const closeBtn = document.getElementById('zf-drawer-close');
-
+    var drawer = document.getElementById('zf-drawer');
+    var overlay = document.getElementById('zf-drawer-overlay');
+    var openBtn = document.getElementById('zf-drawer-open');
+    var closeBtn = document.getElementById('zf-drawer-close');
     function setDrawer(open) {
       if (!drawer || !overlay) return;
       drawer.classList.toggle('open', open);
       overlay.classList.toggle('open', open);
-      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-      if (openBtn) openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       document.body.style.overflow = open ? 'hidden' : '';
     }
-
     if (openBtn) openBtn.addEventListener('click', function () { setDrawer(true); });
     if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); });
     if (overlay) overlay.addEventListener('click', function () { setDrawer(false); });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) {
-        setDrawer(false);
-      }
-    });
-
-    // Mobile Expandable Submenus
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDrawer(false); });
     document.querySelectorAll('[data-drawer-toggle]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        const sub = document.getElementById(btn.getAttribute('data-drawer-toggle'));
-        if (sub) sub.classList.toggle('open');
+        var el = document.getElementById(btn.getAttribute('data-drawer-toggle'));
+        if (el) el.classList.toggle('open');
       });
     });
   })();
