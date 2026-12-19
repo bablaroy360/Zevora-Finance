@@ -1,175 +1,203 @@
 <!-- ==========================================================================
-     ZevoraFinance — Featured Investment Guide Section Component
-     File: components/sections/featured-guide.html
+     ZevoraFinance.com — Featured Investment Guide (Split Layout)
+     File: /components/sections/featured-guide.html
      ========================================================================== -->
 
-<section class="section-card featured-guide-section" aria-labelledby="featuredGuideHeading">
-  <div class="section-header">
-    <div>
-      <span class="badge">EDITOR'S PICK</span>
-      <h2 class="section-title" id="featuredGuideHeading" style="margin-top: 6px;">
-        Featured Investment Guide
-      </h2>
-      <p class="section-subtitle">In-depth walkthroughs designed to help you build steady long-term wealth</p>
-    </div>
-    <a href="pages/guides.html" class="section-link">All guides →</a>
-  </div>
-
-  <article class="featured-guide-box" id="featuredGuideCard" data-placement="featured">
-    <div class="featured-guide-media">
-      <div class="featured-guide-placeholder" aria-hidden="true">
-        <span>📊</span>
-        <small>Long-Term Asset Allocation</small>
-      </div>
-    </div>
-
-    <div class="featured-guide-body">
-      <div class="featured-guide-meta">
-        <span class="featured-tag">Investing Strategy</span>
-        <span>•</span>
-        <time datetime="2026-12-17">Dec 17, 2026</time>
-        <span>•</span>
-        <span>8 min read</span>
-      </div>
-
-      <h3 class="featured-guide-title">
-        <a href="article.html?id=how-to-build-a-balanced-investment-portfolio">
-          How to Build a Balanced Investment Portfolio for Long-Term Growth
-        </a>
-      </h3>
-
-      <p class="featured-guide-summary">
-        Learn how to combine index funds, dividend assets, real estate exposure, and cash reserves so your portfolio stays resilient across market cycles.
-      </p>
-
-      <ul class="featured-guide-points">
-        <li>Match asset weights with your time horizon and risk tolerance</li>
-        <li>Avoid emotional buying and selling during market volatility</li>
-        <li>Rebalance periodically to lock in disciplined growth</li>
-      </ul>
-
-      <div class="featured-guide-actions">
-        <a href="article.html?id=how-to-build-a-balanced-investment-portfolio" class="btn btn-primary">
-          Read Full Guide →
-        </a>
-        <a href="pages/calculators.html" class="btn btn-soft">
-          Try Wealth Calculators
-        </a>
-      </div>
-    </div>
-  </article>
-</section>
-
 <style>
-  .featured-guide-box {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 22px;
-    align-items: center;
-    background-color: var(--color-primary-tint);
-    border: 1px solid var(--color-primary-soft);
-    border-radius: var(--radius-lg);
-    padding: 18px;
+  .zf-feat-section {
+    padding: 20px 0 12px;
   }
-
-  .featured-guide-placeholder {
-    min-height: 220px;
-    border-radius: var(--radius-md);
-    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
-    color: #ffffff;
+  .zf-feat-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+  /* Left Big Featured Card */
+  .zf-feat-main {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #041B2D 0%, #072B44 55%, #0A5248 100%);
+    color: #FFFFFF;
+    padding: 28px 26px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 20px;
-    text-align: center;
+    justify-content: flex-end;
+    min-height: 270px;
+    box-shadow: 0 8px 24px rgba(4, 27, 45, 0.14);
   }
-
-  .featured-guide-placeholder span {
-    font-size: 40px;
+  .zf-feat-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.28;
+    pointer-events: none;
   }
-
-  .featured-guide-placeholder small {
-    font-size: 13px;
-    font-weight: 600;
-    color: #dcfce7;
+  .zf-feat-overlay {
+    position: relative;
+    z-index: 2;
+    max-width: 440px;
   }
-
-  .featured-guide-meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    font-size: var(--font-size-xs);
-    color: var(--color-text-subtle);
-    margin-bottom: 8px;
-  }
-
-  .featured-tag {
-    font-weight: 700;
-    color: var(--color-primary-dark);
-    background-color: var(--color-primary-soft);
-    padding: 2px 8px;
-    border-radius: var(--radius-pill);
-  }
-
-  .featured-guide-title {
-    font-size: var(--font-size-2xl);
-    line-height: 1.25;
+  .zf-feat-badge {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 9999px;
+    background-color: var(--color-emerald, #05A863);
+    color: #FFFFFF;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.7rem;
     font-weight: 800;
-    color: var(--color-text-main);
-    margin-bottom: 10px;
-  }
-
-  .featured-guide-title a:hover {
-    color: var(--color-primary);
-  }
-
-  .featured-guide-summary {
-    font-size: var(--font-size-sm);
-    color: var(--color-text-muted);
-    line-height: 1.6;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
     margin-bottom: 12px;
   }
+  .zf-feat-main h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.2;
+    margin: 0 0 10px;
+  }
+  .zf-feat-main p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #D6E6EF;
+    margin: 0 0 18px;
+  }
+  .zf-feat-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 9999px;
+    background-color: var(--color-emerald, #05A863);
+    color: #FFFFFF !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 150ms ease, transform 150ms ease;
+  }
+  .zf-feat-btn:hover {
+    background-color: var(--color-emerald-hover, #048F54);
+    transform: translateY(-1px);
+  }
 
-  .featured-guide-points {
+  /* Right 2 Stacked Cards */
+  .zf-feat-side {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    margin-bottom: 18px;
+    gap: 14px;
   }
-
-  .featured-guide-points li {
-    position: relative;
-    padding-left: 18px;
-    font-size: 13px;
-    color: var(--color-text-main);
+  .zf-feat-subcard {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 14px;
+    padding: 12px;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(4, 27, 45, 0.04);
+    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
   }
-
-  .featured-guide-points li::before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: var(--color-primary-light);
-    font-weight: 800;
+  .zf-feat-subcard:hover {
+    border-color: var(--color-emerald, #05A863);
+    box-shadow: 0 8px 20px rgba(4, 27, 45, 0.09);
+    transform: translateY(-2px);
   }
-
-  .featured-guide-actions {
+  .zf-feat-thumb {
+    width: 128px;
+    height: 100%;
+    min-height: 98px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #072B44 0%, #05A863 100%);
+    overflow: hidden;
     display: flex;
     align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .zf-feat-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .zf-feat-sub-body h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    line-height: 1.28;
+    margin: 0 0 4px;
+  }
+  .zf-feat-sub-body p {
+    font-size: 0.8rem;
+    color: var(--color-text-muted, #5B7083);
+    margin: 0 0 8px;
+    line-height: 1.35;
+  }
+  .zf-feat-link {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-emerald, #05A863);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
   }
 
-  @media (max-width: 760px) {
-    .featured-guide-box {
-      grid-template-columns: 1fr;
-    }
-
-    .featured-guide-title {
-      font-size: var(--font-size-xl);
-    }
+  @media (max-width: 900px) {
+    .zf-feat-grid { grid-template-columns: 1fr; }
+    .zf-feat-main { min-height: 230px; }
+  }
+  @media (max-width: 480px) {
+    .zf-feat-subcard { grid-template-columns: 100px minmax(0, 1fr); }
+    .zf-feat-thumb { width: 100px; min-height: 82px; }
   }
 </style>
+
+<section class="zf-feat-section" aria-label="Featured Investment Guide">
+  <div class="zf-feat-grid">
+    <!-- Left Main Featured Guide -->
+    <div class="zf-feat-main">
+      <img src="/images/featured-portfolio.jpg" alt="" class="zf-feat-bg" onerror="this.style.display='none'">
+      <div class="zf-feat-overlay">
+        <span class="zf-feat-badge">Featured Guide</span>
+        <h2>Where Should You Invest $10,000 in 2026?</h2>
+        <p>Compare stocks, real estate, index funds, and gold side by side with clear risk-reward trade-offs.</p>
+        <a href="/investing/portfolio-allocation/" class="zf-feat-btn">Read Full Guide &rarr;</a>
+      </div>
+    </div>
+
+    <!-- Right 2 Stacked Cards -->
+    <div class="zf-feat-side">
+      <a href="/comparisons/stocks-vs-real-estate/" class="zf-feat-subcard">
+        <div class="zf-feat-thumb">
+          <img src="/images/stocks-vs-real-estate.jpg" alt="Stocks vs Real Estate" onerror="this.style.display='none'">
+        </div>
+        <div class="zf-feat-sub-body">
+          <h3>Stocks vs Real Estate: Which Wins?</h3>
+          <p>Liquidity, leverage &amp; long-term return comparison.</p>
+          <span class="zf-feat-link">Read More &rarr;</span>
+        </div>
+      </a>
+
+      <a href="/comparisons/gold-vs-bitcoin/" class="zf-feat-subcard">
+        <div class="zf-feat-thumb" style="background:linear-gradient(135deg,#072B44 0%,#C6A66B 100%);">
+          <img src="/images/gold-vs-bitcoin.jpg" alt="Gold vs Bitcoin" onerror="this.style.display='none'">
+        </div>
+        <div class="zf-feat-sub-body">
+          <h3>Gold vs Bitcoin: Which Is Better?</h3>
+          <p>Scarcity, custody &amp; volatility breakdown.</p>
+          <span class="zf-feat-link">Read More &rarr;</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
