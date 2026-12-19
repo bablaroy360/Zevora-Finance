@@ -1,0 +1,92 @@
+<!-- ==========================================================================
+     ZevoraFinance — Retirement & 4% Rule Calculator Component
+     File: components/calculators/retirement-fire.html
+     ========================================================================== -->
+
+<section class="section-card calc-tool-card" id="retirement-fire" aria-labelledby="retHeading">
+  <div class="calc-head">
+    <span class="calc-badge">RETIREMENT &amp; FIRE</span>
+    <h2 class="section-title" id="retHeading">Retirement Nest Egg Calculator</h2>
+    <p class="section-subtitle">
+      Project your retirement portfolio and estimate safe annual income using the 4% withdrawal benchmark.
+    </p>
+  </div>
+
+  <div class="calc-form-grid">
+    <div class="calc-field">
+      <label for="retCurrent">Current Savings ($)</label>
+      <input type="number" id="retCurrent" value="20000" min="0" step="500" />
+    </div>
+
+    <div class="calc-field">
+      <label for="retMonthly">Monthly Savings ($)</label>
+      <input type="number" id="retMonthly" value="600" min="0" step="50" />
+    </div>
+
+    <div class="calc-field">
+      <label for="retRate">Expected Annual Return (%)</label>
+      <input type="number" id="retRate" value="7.5" min="0" max="30" step="0.1" />
+    </div>
+
+    <div class="calc-field">
+      <label for="retYears">Years to Retirement</label>
+      <input type="number" id="retYears" value="25" min="1" max="55" step="1" />
+    </div>
+  </div>
+
+  <div class="calc-result-box" aria-live="polite">
+    <div class="calc-metric">
+      <strong>Projected Corpus</strong>
+      <span id="retCorpus">$0</span>
+    </div>
+    <div class="calc-metric">
+      <strong>Est. Annual Income (4%)</strong>
+      <span id="retAnnualIncome">$0</span>
+    </div>
+    <div class="calc-metric">
+      <strong>Est. Monthly Income</strong>
+      <span id="retMonthlyIncome">$0</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const fmtUSD = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0
+    });
+
+    function calculateRetirement() {
+      const current = Math.max(0, Number(document.getElementById("retCurrent")?.value) || 0);
+      const monthly = Math.max(0, Number(document.getElementById("retMonthly")?.value) || 0);
+      const annualRate = Math.max(0, Number(document.getElementById("retRate")?.value) || 0);
+      const years = Math.max(1, Number(document.getElementById("retYears")?.value) || 1);
+
+      const r = annualRate / 100 / 12;
+      const n = years * 12;
+
+      const corpus =
+        current * Math.pow(1 + r, n) +
+        (r === 0 ? monthly * n : monthly * ((Math.pow(1 + r, n) - 1) / r));
+
+      const annualIncome = corpus * 0.04;
+      const monthlyIncome = annualIncome / 12;
+
+      const elCorpus = document.getElementById("retCorpus");
+      const elAnnual = document.getElementById("retAnnualIncome");
+      const elMonthly = document.getElementById("retMonthlyIncome");
+
+      if (elCorpus) elCorpus.textContent = fmtUSD.format(corpus);
+      if (elAnnual) elAnnual.textContent = fmtUSD.format(annualIncome);
+      if (elMonthly) elMonthly.textContent = fmtUSD.format(monthlyIncome);
+    }
+
+    ["retCurrent", "retMonthly", "retRate", "retYears"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", calculateRetirement);
+    });
+
+    calculateRetirement();
+  })();
+</script>
