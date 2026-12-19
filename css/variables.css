@@ -1,63 +1,90 @@
 /* ==========================================================================
-   ZevoraFinance — Global Design Tokens & Variables
-   File: css/variables.css
+   ZevoraFinance.com — Global Design System Variables
+   Brand Palette: Midnight Navy (#0C2238) · Emerald (#0EA783) · Gold (#C6A66B)
+   Distribution: 70% Light · 20% Navy · 8% Emerald · 2% Gold
    ========================================================================== */
 
 :root {
   /* Brand Colors */
-  --color-primary: #15803d;        /* Deep Forest / Emerald Green */
-  --color-primary-dark: #0f5132;   /* Dark Pine / Header & Accent */
-  --color-primary-light: #16a34a;  /* Vibrant Green / CTAs & Highlights */
-  --color-primary-soft: #dcfce7;   /* Soft Mint Badge / Highlight BG */
-  --color-primary-tint: #f0fdf4;   /* Light Mint Card / Hover BG */
+  --color-navy: #0C2238;          /* Primary Navy (Midnight Navy) */
+  --color-navy-dark: #081A2B;     /* Footer Dark Navy */
+  --color-navy-soft: #153650;     /* Secondary Navy (Deep Ocean) */
 
-  /* Neutral Colors */
-  --color-bg-page: #f4f7f6;        /* Soft Off-White Page Canvas */
-  --color-bg-surface: #ffffff;     /* Pure White Card Surface */
-  --color-bg-subtle: #f8fafc;      /* Subtle Panel / Input BG */
-  --color-bg-dark: #06281e;        /* Deep Dark Footer / Ticker BG */
+  --color-emerald: #0EA783;       /* Primary Accent */
+  --color-emerald-hover: #0B8B6D; /* Button / Link Hover */
+  --color-emerald-soft: #E2F5EE;  /* Success / Positive Background */
 
-  /* Text Colors */
-  --color-text-main: #0f172a;      /* Charcoal Primary Text */
-  --color-text-muted: #475569;     /* Secondary / Description Text */
-  --color-text-subtle: #64748b;    /* Meta / Caption Text */
-  --color-text-inverse: #ffffff;   /* White Text on Dark/Green */
+  --color-gold: #C6A66B;          /* Secondary Accent (sparingly) */
+  --color-gold-soft: #FBF8F1;     /* Subtle Premium Highlight */
 
-  /* Borders & Dividers */
-  --color-border: #e2e8f0;         /* Standard Card / Input Border */
-  --color-border-strong: #cbd5e1;  /* Hover / Divider Border */
+  /* Neutrals */
+  --color-bg: #F4F7FA;            /* Main Background (Cloud White) */
+  --color-surface: #FFFFFF;       /* Card Background */
+  --color-text: #25384A;          /* Main Text (Slate) */
+  --color-text-muted: #718096;    /* Secondary Text (Muted Gray) */
+  --color-border: #E5EAF0;        /* Borders & Dividers */
 
-  /* Status Colors */
-  --color-success: #16a34a;
-  --color-warning: #d97706;
-  --color-danger: #dc2626;
+  /* Semantic Status */
+  --color-success: #0EA783;
+  --color-success-bg: #E2F5EE;
+  --color-risk: #C2413B;
+  --color-risk-bg: #FDECEA;
 
   /* Typography */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-size-xs: 0.75rem;    /* 12px */
-  --font-size-sm: 0.875rem;   /* 14px */
-  --font-size-base: 1rem;     /* 16px */
-  --font-size-lg: 1.125rem;   /* 18px */
-  --font-size-xl: 1.25rem;    /* 20px */
-  --font-size-2xl: 1.5rem;    /* 24px */
-  --font-size-3xl: 2rem;      /* 32px */
-  --font-size-4xl: 2.5rem;    /* 40px */
+  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Spacing & Layout */
-  --container-max: 1280px;
-  --gutter: 20px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
-  --radius-pill: 999px;
+  /* Type Scale */
+  --text-xs: 0.75rem;     /* 12px - metadata */
+  --text-sm: 0.875rem;    /* 14px - labels / meta */
+  --text-base: 1rem;      /* 16px - body */
+  --text-lg: 1.0625rem;   /* 17px - readable editorial body */
+  --text-h3: clamp(1.25rem, 1.8vw, 1.5rem);     /* 20–24px */
+  --text-h2: clamp(1.625rem, 2.5vw, 2rem);      /* 26–32px */
+  --text-h1: clamp(2rem, 3.6vw, 2.75rem);       /* 32–44px */
 
-  /* Shadows */
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  /* Layout & Spacing */
+  --header-height: 76px;
+  --container-max: 1260px;
+  --article-max: 780px;
+  --calculator-max: 880px;
+  --sidebar-width: 296px;
+  --layout-gap: 30px;
+
+  /* Shape & Elevation (Restrained Premium Feel) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;            /* Consistent 14–18px card radius */
+  --radius-modal: 18px;           /* Shared Result Popup */
+  --radius-pill: 9999px;
+
+  --shadow-xs: 0 1px 2px rgba(12, 34, 56, 0.04);
+  --shadow-sm: 0 4px 12px rgba(12, 34, 56, 0.06);
+  --shadow-md: 0 10px 28px rgba(12, 34, 56, 0.08);
+  --shadow-modal: 0 24px 64px rgba(8, 26, 43, 0.28);
 
   /* Transitions */
-  --transition-fast: 0.18s ease;
-  --transition-base: 0.25s ease;
+  --transition-fast: 160ms ease;
+  --transition-base: 240ms ease;
+
+  /* Z-Index Layers */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-header: 500;
+  --z-dropdown: 600;
+  --z-overlay: 900;
+  --z-modal: 1000;
+
+  /* Backwards-compatible Aliases (for any existing v2 CSS rules) */
+  --primary: var(--color-navy);
+  --primary-dark: var(--color-navy-dark);
+  --primary-light: var(--color-navy-soft);
+  --accent: var(--color-emerald);
+  --accent-hover: var(--color-emerald-hover);
+  --bg: var(--color-bg);
+  --bg-card: var(--color-surface);
+  --text: var(--color-text);
+  --text-muted: var(--color-text-muted);
+  --border: var(--color-border);
 }
