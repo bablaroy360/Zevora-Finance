@@ -1,85 +1,10 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — Top Utility Bar + Sticky Header (Dashboard Edition)
-     Matched to ZevoraFinance Wealth Dashboard reference design
+     ZevoraFinance.com — Sticky White Header (Original Menus Restored)
+     No duplicate topbar · Exact Menus: Home, Investing, Markets,
+     Financial News, Comparisons, Calculators, Guides
      ========================================================================== -->
 
 <style>
-  /* Top Dark Utility Bar */
-  .zf-topbar {
-    background-color: var(--color-navy-dark, #041B2D);
-    color: #D8E6F0;
-    font-size: 0.78rem;
-    height: var(--topbar-height, 36px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .zf-topbar-inner {
-    max-width: var(--container-max, 1320px);
-    height: 100%;
-    margin: 0 auto;
-    padding: 0 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .zf-topbar-left {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 500;
-    color: #E2EEF5;
-    white-space: nowrap;
-  }
-
-  .zf-topbar-right {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    white-space: nowrap;
-  }
-
-  .zf-topbar-links {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .zf-topbar-links a {
-    color: #CBDCE8;
-    text-decoration: none;
-    transition: color 150ms ease;
-  }
-
-  .zf-topbar-links a:hover {
-    color: var(--color-emerald-bright, #12C478);
-  }
-
-  .zf-topbar-sep {
-    color: rgba(255, 255, 255, 0.25);
-  }
-
-  .zf-topbar-social {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding-left: 10px;
-    border-left: 1px solid rgba(255, 255, 255, 0.16);
-  }
-
-  .zf-topbar-social a {
-    color: #E2EEF5;
-    display: inline-flex;
-    align-items: center;
-    transition: color 150ms ease;
-  }
-
-  .zf-topbar-social a:hover {
-    color: var(--color-emerald-bright, #12C478);
-  }
-
-  /* Main White Sticky Header */
   .zf-header {
     position: sticky;
     top: 0;
@@ -99,7 +24,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
+    gap: 16px;
   }
 
   /* Brand */
@@ -119,7 +44,7 @@
 
   .zf-brand-name {
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 1.4rem;
+    font-size: 1.38rem;
     font-weight: 800;
     letter-spacing: -0.025em;
     color: var(--color-navy, #072B44);
@@ -130,13 +55,13 @@
   }
 
   .zf-brand-tagline {
-    font-size: 0.68rem;
+    font-size: 0.67rem;
     font-weight: 600;
     color: var(--color-text-muted, #5B7083);
     margin-top: 2px;
   }
 
-  /* Desktop Nav Links */
+  /* Desktop Nav Links (Single Line) */
   .zf-nav {
     display: flex;
     align-items: center;
@@ -164,10 +89,10 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 8px 13px;
+    padding: 8px 12px;
     border-radius: 10px;
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.9rem;
+    font-size: 0.89rem;
     font-weight: 700;
     color: var(--color-navy, #072B44);
     text-decoration: none;
@@ -180,11 +105,10 @@
     color: var(--color-emerald, #05A863);
   }
 
-  /* Active Route — Solid Emerald Pill (Exact Screenshot Style) */
   .zf-nav-link.active {
     background-color: var(--color-emerald, #05A863);
     color: #FFFFFF !important;
-    padding: 8px 18px;
+    padding: 8px 16px;
     box-shadow: 0 3px 10px rgba(5, 168, 99, 0.25);
   }
 
@@ -201,7 +125,7 @@
     opacity: 1;
   }
 
-  /* Dropdown Menu */
+  /* Dropdown Panel */
   .zf-dropdown {
     position: absolute;
     top: calc(100% + 10px);
@@ -257,7 +181,7 @@
     margin-top: 1px;
   }
 
-  /* Pill Search Box (Right) */
+  /* Pill Search Box */
   .zf-header-right {
     display: flex;
     align-items: center;
@@ -269,18 +193,18 @@
     position: relative;
     display: flex;
     align-items: center;
-    width: 230px;
+    width: 215px;
   }
 
   .zf-search-pill input {
     width: 100%;
-    height: 40px !important;
-    min-height: 40px !important;
-    padding: 0 40px 0 16px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 38px 0 15px !important;
     border-radius: 9999px !important;
     border: 1.5px solid var(--color-border, #DCE7EC) !important;
     background-color: #F7FAFC !important;
-    font-size: 0.86rem !important;
+    font-size: 0.84rem !important;
     color: var(--color-navy, #072B44) !important;
   }
 
@@ -293,8 +217,8 @@
   .zf-search-pill button {
     position: absolute;
     right: 6px;
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     border: none;
     background: transparent;
     color: var(--color-navy, #072B44);
@@ -305,25 +229,20 @@
     cursor: pointer;
   }
 
-  .zf-search-pill button:hover {
-    color: var(--color-emerald, #05A863);
-  }
-
-  /* Mobile Hamburger */
   .zf-menu-toggle {
     display: none;
     width: 40px;
     height: 40px;
     border-radius: 10px;
     border: 1px solid var(--color-border, #DCE7EC);
-    background-color: #FFFFFF;
+    background: #FFFFFF;
     color: var(--color-navy, #072B44);
     align-items: center;
     justify-content: center;
     cursor: pointer;
   }
 
-  /* Mobile Slide-Out Drawer */
+  /* Mobile Drawer */
   .zf-drawer-overlay {
     display: none;
     position: fixed;
@@ -331,7 +250,6 @@
     background: rgba(4, 27, 45, 0.55);
     z-index: 950;
   }
-
   .zf-drawer-overlay.open { display: block; }
 
   .zf-drawer {
@@ -348,7 +266,6 @@
     transition: right 220ms ease;
     overflow-y: auto;
   }
-
   .zf-drawer.open { right: 0; }
 
   .zf-drawer-head {
@@ -359,14 +276,12 @@
     background: var(--color-navy-dark, #041B2D);
     color: #FFFFFF;
   }
-
   .zf-drawer-body {
     padding: 14px 16px 28px;
     display: flex;
     flex-direction: column;
     gap: 4px;
   }
-
   .zf-drawer-link {
     display: flex;
     align-items: center;
@@ -384,9 +299,6 @@
     text-align: left;
     cursor: pointer;
   }
-
-  .zf-drawer-link:hover { background: var(--color-tint-soft, #F0F7F9); }
-
   .zf-drawer-sub {
     display: none;
     flex-direction: column;
@@ -394,9 +306,7 @@
     padding-left: 12px;
     border-left: 2px solid var(--color-emerald, #05A863);
   }
-
   .zf-drawer-sub.open { display: flex; }
-
   .zf-drawer-sub a {
     padding: 8px 10px;
     font-size: 0.88rem;
@@ -405,55 +315,17 @@
     border-radius: 8px;
   }
 
-  .zf-drawer-sub a:hover {
-    background: var(--color-emerald-soft, #E5F6EF);
-    color: var(--color-emerald-hover, #048F54);
+  @media (max-width: 1180px) {
+    .zf-search-pill { width: 165px; }
+    .zf-nav-link { padding: 8px 8px; font-size: 0.84rem; }
   }
-
-  /* Responsive */
-  @media (max-width: 1140px) {
-    .zf-search-pill { width: 175px; }
-    .zf-nav-link { padding: 8px 9px; font-size: 0.86rem; }
-  }
-
   @media (max-width: 980px) {
-    .zf-nav { display: none; }
-    .zf-search-pill { display: none; }
+    .zf-nav, .zf-search-pill { display: none; }
     .zf-menu-toggle { display: inline-flex; }
-    .zf-topbar-right { display: none; }
-    .zf-header-inner, .zf-topbar-inner { padding: 0 16px; }
+    .zf-header-inner { padding: 0 16px; }
   }
 </style>
 
-<!-- Top Dark Utility Bar -->
-<div class="zf-topbar">
-  <div class="zf-topbar-inner">
-    <div class="zf-topbar-left">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M4 17l5-5 4 4 7-8" stroke="#12C478" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M16 8h4v4" stroke="#12C478" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>Trusted Financial Guidance for a Wealthier Tomorrow</span>
-    </div>
-    <div class="zf-topbar-right">
-      <div class="zf-topbar-links">
-        <a href="/about/">About</a>
-        <span class="zf-topbar-sep">|</span>
-        <a href="/contact/">Contact</a>
-        <span class="zf-topbar-sep">|</span>
-        <a href="/editorial-policy/">Editorial Policy</a>
-      </div>
-      <div class="zf-topbar-social" aria-label="Social Media">
-        <a href="#" aria-label="YouTube"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a>
-        <a href="#" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4V9Z"/></svg></a>
-        <a href="#" aria-label="X"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2H21l-6.6 7.5L22.2 22h-6.1l-4.8-6.3L5.8 22H3l7.1-8.1L2 2h6.3l4.3 5.7L18.2 2Zm-1.1 18h1.7L7.2 3.9H5.4L17.1 20Z"/></svg></a>
-        <a href="#" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1C17.2 2.1 16 2 14.6 2 11.9 2 10 3.7 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg></a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Main Sticky White Header -->
 <header class="zf-header" role="banner">
   <div class="zf-header-inner">
     <!-- Left: Brand Logo -->
@@ -471,7 +343,7 @@
       </div>
     </a>
 
-    <!-- Center: Navigation Menu -->
+    <!-- Center: Original 7 Menus -->
     <nav aria-label="Main Navigation">
       <ul class="zf-nav">
         <li class="zf-nav-item">
@@ -506,6 +378,10 @@
         </li>
 
         <li class="zf-nav-item">
+          <a href="/financial-news/" class="zf-nav-link" data-nav-path="/financial-news/">Financial News</a>
+        </li>
+
+        <li class="zf-nav-item">
           <a href="/comparisons/" class="zf-nav-link" data-nav-path="/comparisons/">
             Comparisons
             <svg class="zf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
@@ -519,49 +395,19 @@
         </li>
 
         <li class="zf-nav-item">
-          <a href="/platforms/" class="zf-nav-link" data-nav-path="/platforms/">
-            Platforms
-            <svg class="zf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </a>
-          <div class="zf-dropdown" role="menu">
-            <a href="/platforms/"><span class="zf-drop-title">Top Investment Platforms</span><span class="zf-drop-desc">Expert affiliate reviews &amp; comparisons</span></a>
-            <a href="/platforms/#brokers"><span class="zf-drop-title">Stock Brokers</span><span class="zf-drop-desc">Low-fee brokerage accounts</span></a>
-            <a href="/platforms/#crypto"><span class="zf-drop-title">Crypto Exchanges</span><span class="zf-drop-desc">Secure digital asset platforms</span></a>
-            <a href="/platforms/#cards"><span class="zf-drop-title">Banking &amp; Credit Cards</span><span class="zf-drop-desc">High-yield savings &amp; rewards cards</span></a>
-          </div>
+          <a href="/calculators/" class="zf-nav-link" data-nav-path="/calculators/">Calculators</a>
         </li>
 
         <li class="zf-nav-item">
-          <a href="/calculators/" class="zf-nav-link" data-nav-path="/calculators/">
-            Tools
-            <svg class="zf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </a>
-          <div class="zf-dropdown" role="menu">
-            <a href="/calculators/"><span class="zf-drop-title">All 15 Calculators</span><span class="zf-drop-desc">Interactive financial toolkit</span></a>
-            <a href="/calculators/compound-interest/"><span class="zf-drop-title">Compound Interest</span><span class="zf-drop-desc">Growth projections with PDF report</span></a>
-            <a href="/calculators/investment-return/"><span class="zf-drop-title">Investment Return</span><span class="zf-drop-desc">Total &amp; annualized ROI</span></a>
-            <a href="/calculators/mortgage/"><span class="zf-drop-title">Mortgage Calculator</span><span class="zf-drop-desc">Monthly P&amp;I &amp; amortization</span></a>
-            <a href="/calculators/retirement/"><span class="zf-drop-title">Retirement Calculator</span><span class="zf-drop-desc">Long-term nest egg planning</span></a>
-          </div>
-        </li>
-
-        <li class="zf-nav-item">
-          <a href="/guides/" class="zf-nav-link" data-nav-path="/guides/">
-            Guides
-            <svg class="zf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </a>
-          <div class="zf-dropdown" role="menu">
-            <a href="/guides/"><span class="zf-drop-title">All Wealth Guides</span><span class="zf-drop-desc">Step-by-step financial education</span></a>
-            <a href="/financial-news/"><span class="zf-drop-title">Financial News</span><span class="zf-drop-desc">Daily market updates &amp; briefings</span></a>
-          </div>
+          <a href="/guides/" class="zf-nav-link" data-nav-path="/guides/">Guides</a>
         </li>
       </ul>
     </nav>
 
-    <!-- Right: Pill Search + Mobile Toggle -->
+    <!-- Right: Pill Search & Mobile Toggle -->
     <div class="zf-header-right">
       <form class="zf-search-pill" action="/search/" method="get" role="search">
-        <input type="search" name="q" placeholder="Search articles, tools..." aria-label="Search articles and tools">
+        <input type="search" name="q" placeholder="Search articles, calculators..." aria-label="Search">
         <button type="submit" aria-label="Submit search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
@@ -573,12 +419,12 @@
   </div>
 </header>
 
-<!-- Mobile Slide-Out Drawer -->
+<!-- Mobile Drawer -->
 <div class="zf-drawer-overlay" id="zf-drawer-overlay"></div>
 <aside class="zf-drawer" id="zf-drawer" aria-label="Mobile Navigation" aria-hidden="true">
   <div class="zf-drawer-head">
     <strong style="font-family:var(--font-heading,'Manrope',sans-serif);font-size:1.1rem;">Zevora<span style="color:#12C478;">Finance</span></strong>
-    <button type="button" id="zf-drawer-close" aria-label="Close menu" style="background:rgba(255,255,255,0.12);color:#fff;border:none;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:1.1rem;">&#10005;</button>
+    <button type="button" id="zf-drawer-close" aria-label="Close menu" style="background:rgba(255,255,255,0.12);color:#fff;border:none;border-radius:8px;width:34px;height:34px;cursor:pointer;">&#10005;</button>
   </div>
   <div class="zf-drawer-body">
     <a href="/" class="zf-drawer-link">Home</a>
@@ -599,6 +445,7 @@
       <a href="/markets/crypto-market/">Crypto Market</a>
       <a href="/markets/forex-macro-trends/">Forex &amp; Macro Trends</a>
     </div>
+    <a href="/financial-news/" class="zf-drawer-link">Financial News</a>
     <button type="button" class="zf-drawer-link" data-drawer-toggle="m-cmp">Comparisons <span>&#9662;</span></button>
     <div class="zf-drawer-sub" id="m-cmp">
       <a href="/comparisons/">All Comparisons</a>
@@ -607,10 +454,8 @@
       <a href="/comparisons/credit-cards-vs-debit-cards/">Credit vs Debit Cards</a>
       <a href="/comparisons/investing-vs-trading/">Investing vs Trading</a>
     </div>
-    <a href="/platforms/" class="zf-drawer-link">Platforms</a>
-    <a href="/calculators/" class="zf-drawer-link">Tools &amp; Calculators</a>
+    <a href="/calculators/" class="zf-drawer-link">Calculators</a>
     <a href="/guides/" class="zf-drawer-link">Guides</a>
-    <a href="/financial-news/" class="zf-drawer-link">Financial News</a>
   </div>
 </aside>
 
@@ -626,7 +471,6 @@
         link.setAttribute('aria-current', 'page');
       }
     });
-
     var drawer = document.getElementById('zf-drawer');
     var overlay = document.getElementById('zf-drawer-overlay');
     var openBtn = document.getElementById('zf-drawer-open');
