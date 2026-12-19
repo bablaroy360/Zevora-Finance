@@ -1,156 +1,176 @@
 <!-- ==========================================================================
-     ZevoraFinance — Sidebar Market Overview Card Component
-     File: components/sidebar/market-overview.html
+     ZevoraFinance.com — Sidebar Card: Market Overview
+     File: /components/sidebar/market-overview.html
+     Note: Uses illustrative example figures until connected to a live market API.
      ========================================================================== -->
 
-<section class="section-card sidebar-market-card" aria-labelledby="sidebarMarketHeading">
-  <div class="sidebar-card-head">
-    <h2 class="sidebar-card-title" id="sidebarMarketHeading">Market Overview</h2>
-    <a href="pages/markets.html" class="sidebar-card-link">Markets →</a>
-  </div>
-
-  <p class="sidebar-card-note">Key market snapshots &amp; asset class monitors</p>
-
-  <ul class="market-overview-list">
-    <li class="market-row">
-      <div class="market-row-info">
-        <strong>S&amp;P 500</strong>
-        <span>US Equity Index</span>
-      </div>
-      <div class="market-row-val">
-        <span class="market-price">5,985.40</span>
-        <span class="market-change is-up">+0.68%</span>
-      </div>
-    </li>
-
-    <li class="market-row">
-      <div class="market-row-info">
-        <strong>Gold (Spot)</strong>
-        <span>Per oz • Safe Haven</span>
-      </div>
-      <div class="market-row-val">
-        <span class="market-price">$2,648.20</span>
-        <span class="market-change is-up">+0.42%</span>
-      </div>
-    </li>
-
-    <li class="market-row">
-      <div class="market-row-info">
-        <strong>Bitcoin (BTC)</strong>
-        <span>Digital Asset</span>
-      </div>
-      <div class="market-row-val">
-        <span class="market-price">$96,420</span>
-        <span class="market-change is-down">-0.85%</span>
-      </div>
-    </li>
-
-    <li class="market-row">
-      <div class="market-row-info">
-        <strong>DXY Index</strong>
-        <span>US Dollar Strength</span>
-      </div>
-      <div class="market-row-val">
-        <span class="market-price">106.35</span>
-        <span class="market-change is-up">+0.19%</span>
-      </div>
-    </li>
-  </ul>
-
-  <div class="market-disclaimer">
-    Reference overview for educational tracking.
-  </div>
-</section>
-
 <style>
-  .sidebar-card-head {
+  .zf-sb-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(4, 27, 45, 0.05);
+  }
+  .zf-sb-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-
-  .sidebar-card-title {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--color-text-main);
-  }
-
-  .sidebar-card-link {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--color-primary);
-  }
-
-  .sidebar-card-link:hover {
-    text-decoration: underline;
-  }
-
-  .sidebar-card-note {
-    font-size: 12px;
-    color: var(--color-text-subtle);
     margin-bottom: 12px;
   }
-
-  .market-overview-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  .zf-sb-title {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0;
   }
-
-  .market-row {
-    display: flex;
+  .zf-sb-status {
+    display: inline-flex;
     align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-emerald, #05A863);
+  }
+  .zf-sb-status::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--color-emerald-bright, #12C478);
+  }
+  .zf-mkt-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background-color: var(--color-tint-soft, #F0F7F9);
+    padding: 3px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .zf-mkt-tab {
+    border: none;
+    background: transparent;
+    padding: 6px 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-text-muted, #5B7083);
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 140ms ease;
+  }
+  .zf-mkt-tab.active {
+    background-color: #FFFFFF;
+    color: var(--color-navy, #072B44);
+    box-shadow: 0 1px 4px rgba(4, 27, 45, 0.08);
+  }
+  .zf-mkt-price {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .zf-mkt-change {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-emerald, #05A863);
+    margin: 4px 0 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .zf-mkt-chart {
+    width: 100%;
+    height: 68px;
+    margin-bottom: 10px;
+  }
+  .zf-mkt-ranges {
+    display: flex;
     justify-content: space-between;
-    gap: 10px;
-    padding: 9px 11px;
-    border-radius: var(--radius-md);
-    background-color: var(--color-bg-subtle);
-    border: 1px solid var(--color-border);
+    gap: 4px;
   }
-
-  .market-row-info strong {
-    display: block;
-    font-size: 13px;
+  .zf-mkt-range {
+    flex: 1;
+    border: 1px solid var(--color-border, #DCE7EC);
+    background: #FFFFFF;
+    color: var(--color-text-muted, #5B7083);
+    font-size: 0.7rem;
     font-weight: 700;
-    color: var(--color-text-main);
-    line-height: 1.25;
+    padding: 4px 0;
+    border-radius: 6px;
+    cursor: pointer;
   }
-
-  .market-row-info span {
-    font-size: 11px;
-    color: var(--color-text-subtle);
+  .zf-mkt-range.active {
+    background: var(--color-navy, #072B44);
+    color: #FFFFFF;
+    border-color: var(--color-navy, #072B44);
   }
-
-  .market-row-val {
-    text-align: right;
-  }
-
-  .market-price {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--color-text-main);
-    line-height: 1.25;
-  }
-
-  .market-change {
-    font-size: 11px;
-    font-weight: 700;
-  }
-
-  .market-change.is-up {
-    color: var(--color-success);
-  }
-
-  .market-change.is-down {
-    color: var(--color-danger);
-  }
-
-  .market-disclaimer {
-    margin-top: 10px;
-    font-size: 11px;
-    color: var(--color-text-subtle);
+  .zf-mkt-note {
+    margin: 8px 0 0;
+    font-size: 0.68rem;
+    color: var(--color-text-muted, #5B7083);
+    text-align: center;
   }
 </style>
+
+<div class="zf-sb-card">
+  <div class="zf-sb-head">
+    <h3 class="zf-sb-title">Market Overview</h3>
+    <span class="zf-sb-status">Example</span>
+  </div>
+  <div class="zf-mkt-tabs" role="tablist">
+    <button type="button" class="zf-mkt-tab active" data-sym="sp500">S&amp;P 500</button>
+    <button type="button" class="zf-mkt-tab" data-sym="nasdaq">NASDAQ</button>
+    <button type="button" class="zf-mkt-tab" data-sym="dow">DOW JONES</button>
+  </div>
+  <div class="zf-mkt-price" id="zf-mkt-price">5,840.25</div>
+  <div class="zf-mkt-change" id="zf-mkt-change">&#9650; +32.14 (+0.55%)</div>
+  <svg class="zf-mkt-chart" viewBox="0 0 260 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Illustrative market trend chart">
+    <defs>
+      <linearGradient id="zfMktGrad" x1="0" y1="0" x2="0" y2="68" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#05A863" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#05A863" stop-opacity="0.01"/>
+      </linearGradient>
+    </defs>
+    <path id="zf-mkt-area" d="M0 54 L26 48 L52 51 L78 40 L104 42 L130 30 L156 34 L182 22 L208 26 L234 16 L260 12 L260 68 L0 68 Z" fill="url(#zfMktGrad)"/>
+    <path id="zf-mkt-line" d="M0 54 L26 48 L52 51 L78 40 L104 42 L130 30 L156 34 L182 22 L208 26 L234 16 L260 12" stroke="#05A863" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="zf-mkt-ranges">
+    <button type="button" class="zf-mkt-range active">1D</button>
+    <button type="button" class="zf-mkt-range">1W</button>
+    <button type="button" class="zf-mkt-range">1M</button>
+    <button type="button" class="zf-mkt-range">1Y</button>
+    <button type="button" class="zf-mkt-range">5Y</button>
+  </div>
+  <p class="zf-mkt-note">Illustrative figures only — connect live API for real-time quotes.</p>
+</div>
+
+<script>
+  (function () {
+    var samples = {
+      sp500:  { price: '5,840.25', chg: '▲ +32.14 (+0.55%)', line: 'M0 54 L26 48 L52 51 L78 40 L104 42 L130 30 L156 34 L182 22 L208 26 L234 16 L260 12' },
+      nasdaq: { price: '19,210.80', chg: '▲ +148.60 (+0.78%)', line: 'M0 58 L26 52 L52 44 L78 47 L104 35 L130 38 L156 26 L182 29 L208 18 L234 21 L260 10' },
+      dow:    { price: '43,620.40', chg: '▲ +112.90 (+0.26%)', line: 'M0 46 L26 44 L52 49 L78 42 L104 38 L130 41 L156 33 L182 35 L208 28 L234 24 L260 20' }
+    };
+    document.querySelectorAll('.zf-mkt-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.zf-mkt-tab').forEach(function (t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+        var d = samples[tab.getAttribute('data-sym')];
+        if (!d) return;
+        document.getElementById('zf-mkt-price').textContent = d.price;
+        document.getElementById('zf-mkt-change').textContent = d.chg;
+        document.getElementById('zf-mkt-line').setAttribute('d', d.line);
+        document.getElementById('zf-mkt-area').setAttribute('d', d.line + ' L260 68 L0 68 Z');
+      });
+    });
+    document.querySelectorAll('.zf-mkt-range').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.zf-mkt-range').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+      });
+    });
+  })();
+</script>
