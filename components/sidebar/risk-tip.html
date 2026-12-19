@@ -1,0 +1,118 @@
+<!-- ==========================================================================
+     ZevoraFinance — Sidebar Risk Tip & Disclaimer Component
+     File: components/sidebar/risk-tip.html
+     ========================================================================== -->
+
+<section class="section-card sidebar-risk-card" aria-labelledby="sidebarRiskHeading">
+  <div class="risk-card-head">
+    <span class="risk-icon" aria-hidden="true">🛡️</span>
+    <div>
+      <span class="risk-kicker">RISK NOTE</span>
+      <h2 class="sidebar-card-title" id="sidebarRiskHeading">Protect Your Downside</h2>
+    </div>
+  </div>
+
+  <p class="risk-tip-text">
+    Never invest money you cannot afford to keep aside for your target horizon. Diversification and position sizing typically help reduce sharp portfolio swings.
+  </p>
+
+  <ul class="risk-checklist">
+    <li>Keep an emergency fund before investing</li>
+    <li>Avoid chasing sudden hype or short-term tips</li>
+    <li>Review fees, taxes, and risk tolerance first</li>
+  </ul>
+
+  <div class="risk-card-footer">
+    <small>Educational content only — not personalized financial advice.</small>
+    <a href="pages/guides.html#risk-disclaimer" class="risk-link">Read Risk Disclaimer →</a>
+  </div>
+</section>
+
+<style>
+  .sidebar-risk-card {
+    background-color: #fffbeb;
+    border: 1px solid #fde68a;
+  }
+
+  .risk-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .risk-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background-color: #fef3c7;
+    border: 1px solid #fcd34d;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .risk-kicker {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: #92400e;
+  }
+
+  .risk-tip-text {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #451a03;
+    margin-bottom: 10px;
+  }
+
+  .risk-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .risk-checklist li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 12.5px;
+    color: #78350f;
+  }
+
+  .risk-checklist li::before {
+    content: "•";
+    position: absolute;
+    left: 4px;
+    top: 0;
+    font-weight: 800;
+    color: #b45309;
+  }
+
+  .risk-card-footer {
+    border-top: 1px solid #fde68a;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .risk-card-footer small {
+    font-size: 11px;
+    color: #92400e;
+    line-height: 1.4;
+  }
+
+  .risk-link {
+    font-size: 12px;
+    font-weight: 700;
+    color: #92400e;
+  }
+
+  .risk-link:hover {
+    text-decoration: underline;
+  }
+</style>
