@@ -1,87 +1,19 @@
-<header class="site-header">
-  <div class="container navbar-inner">
-    <a href="/" class="brand-logo" aria-label="ZevoraFinance Home">
-      <span class="brand-mark">ZF</span>
-      <span class="brand-text">
-        <strong>ZevoraFinance</strong>
-        <small>Build Wealth. Invest With Confidence.</small>
-      </span>
-    </a>
-
-    <nav class="main-nav" aria-label="Primary Navigation">
-      <ul class="nav-list">
-        <li><a href="/" class="nav-link">Home</a></li>
-
-        <li class="nav-item has-dropdown">
-          <a href="/investing/" class="nav-link">Investing</a>
-          <ul class="dropdown-menu">
-            <li><a href="/investing/">All Investing</a></li>
-            <li><a href="/investing/stock-investing/">Stock Investing</a></li>
-            <li><a href="/investing/real-estate-investing/">Real Estate Investing</a></li>
-            <li><a href="/investing/crypto-investing/">Crypto Investing</a></li>
-            <li><a href="/investing/dividend-passive-income/">Dividend &amp; Passive Income</a></li>
-            <li><a href="/investing/portfolio-allocation/">Portfolio Allocation</a></li>
-          </ul>
-        </li>
-
-        <li class="nav-item has-dropdown">
-          <a href="/markets/" class="nav-link">Markets</a>
-          <ul class="dropdown-menu">
-            <li><a href="/markets/">All Markets</a></li>
-            <li><a href="/markets/stocks-indices/">Stocks &amp; Indices</a></li>
-            <li><a href="/markets/gold-commodities/">Gold &amp; Commodities</a></li>
-            <li><a href="/markets/crypto-market/">Crypto Market</a></li>
-            <li><a href="/markets/forex-macro-trends/">Forex &amp; Macro Trends</a></li>
-          </ul>
-        </li>
-
-        <li><a href="/financial-news/" class="nav-link">Financial News</a></li>
-
-        <li class="nav-item has-dropdown">
-          <a href="/comparisons/" class="nav-link">Comparisons</a>
-          <ul class="dropdown-menu">
-            <li><a href="/comparisons/">All Comparisons</a></li>
-            <li><a href="/comparisons/stocks-vs-real-estate/">Stocks vs Real Estate</a></li>
-            <li><a href="/comparisons/gold-vs-bitcoin/">Gold vs Bitcoin</a></li>
-            <li><a href="/comparisons/credit-cards-vs-debit-cards/">Credit Cards vs Debit Cards</a></li>
-            <li><a href="/comparisons/investing-vs-trading/">Investing vs Trading</a></li>
-          </ul>
-        </li>
-
-        <li class="nav-item has-dropdown">
-          <a href="/platforms/" class="nav-link">Platforms</a>
-          <ul class="dropdown-menu">
-            <li><a href="/platforms/">All Platforms</a></li>
-            <li><a href="/platforms/stock-brokers/">Stock Brokers</a></li>
-            <li><a href="/platforms/crypto-exchanges/">Crypto Exchanges</a></li>
-            <li><a href="/platforms/banking-cards/">Banking &amp; Cards</a></li>
-          </ul>
-        </li>
-
-        <li><a href="/calculators/" class="nav-link">Calculators</a></li>
-        <li><a href="/guides/" class="nav-link">Guides</a></li>
-      </ul>
-    </nav>
-
-    <form class="nav-search" action="/guides/" method="get" role="search">
-      <input
-        type="search"
-        name="q"
-        placeholder="Search articles, tools..."
-        aria-label="Search articles and tools"
-      />
-      <button type="submit" aria-label="Search">Search</button>
-    </form>
-  </div>
-</header>
-
 <style>
+  .site-header {
+    position: relative;
+    z-index: 1000;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
   .navbar-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    min-height: 64px;
   }
+
   .nav-list {
     display: flex;
     align-items: center;
@@ -91,11 +23,43 @@
     padding: 0;
     flex-wrap: nowrap;
   }
-  .nav-item,
+
+  .nav-item {
+    position: relative;
+  }
+
   .nav-link,
   .dropdown-menu a {
     white-space: nowrap;
+    display: block;
   }
+
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    padding: 8px 0;
+    margin: 0;
+    list-style: none;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    z-index: 1100;
+  }
+
+  .nav-item.has-dropdown:hover > .dropdown-menu,
+  .nav-item.has-dropdown:focus-within > .dropdown-menu {
+    display: block;
+  }
+
+  .dropdown-menu a {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
   .nav-search {
     display: flex;
     align-items: center;
