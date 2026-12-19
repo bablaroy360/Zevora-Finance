@@ -1,0 +1,145 @@
+<section class="zf-hero-banner zf-hero-markets" aria-label="Markets Hero">
+  <div class="zf-hero-grid">
+    <div class="zf-hero-content">
+      <span class="zf-hero-tag">LIVE MARKET INTELLIGENCE</span>
+      <h1>Track Stocks, Gold, Crypto &amp; Macro Trends</h1>
+      <p>
+        Monitor global equity indices, safe-haven commodities, digital assets, and currency shifts
+        with clear daily context.
+      </p>
+      <div class="zf-hero-cta-row">
+        <a href="/markets/stocks-indices/" class="zf-cta-solid">Explore Indices</a>
+        <a href="/financial-news/" class="zf-cta-ghost">Latest News</a>
+      </div>
+    </div>
+
+    <div class="zf-hero-visual">
+      <img
+        src="/images/hero-markets.jpg"
+        alt="Global stock indices and market charts"
+        loading="lazy"
+        onerror="this.style.display='none'; this.parentElement.classList.add('is-fallback');"
+      />
+      <div class="zf-visual-caption">
+        <strong>Market Pulse</strong>
+        <span>Equities • Commodities • FX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .zf-hero-banner {
+    border-radius: 18px;
+    padding: 32px;
+    margin-bottom: 24px;
+    color: #ffffff;
+    overflow: hidden;
+  }
+
+  .zf-hero-markets {
+    background: linear-gradient(125deg, #0f172a 0%, #1d4ed8 60%, #0284c7 100%);
+    box-shadow: 0 18px 40px rgba(29, 78, 216, 0.2);
+  }
+
+  .zf-hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .zf-hero-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+
+  .zf-hero-content h1 {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 3.5vw, 40px);
+    line-height: 1.14;
+    color: #ffffff;
+  }
+
+  .zf-hero-content p {
+    margin: 0 0 22px;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .zf-hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .zf-cta-solid,
+  .zf-cta-ghost {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .zf-cta-solid {
+    background: #ffffff;
+    color: #0f172a;
+  }
+
+  .zf-cta-ghost {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .zf-hero-visual {
+    position: relative;
+    min-height: 220px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(15, 23, 42, 0.45));
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .zf-hero-visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .zf-visual-caption {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 14px 16px;
+    background: linear-gradient(180deg, transparent 0%, rgba(2, 6, 23, 0.85) 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  @media (max-width: 860px) {
+    .zf-hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .zf-hero-banner {
+      padding: 24px 20px;
+    }
+  }
+</style>
