@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Calculators — ZevoraFinance</title>
+  <meta
+    name="description"
+    content="Free interactive financial calculators for compound interest, ROI, mortgage loans, and retirement planning."
+  />
+  <link rel="canonical" href="https://zevorafinance.com/calculators/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Financial Calculators — ZevoraFinance" />
+  <meta
+    property="og:description"
+    content="Free interactive financial calculators for compound interest, ROI, mortgage loans, and retirement planning."
+  />
+  <meta property="og:url" content="https://zevorafinance.com/calculators/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+</head>
+<body>
+  <div id="slot-top-ticker"></div>
+  <div id="slot-navbar"></div>
+
+  <main class="page-main">
+    <div class="container">
+      <section class="section-card" style="margin-bottom: 24px;">
+        <span class="badge">Interactive Tools</span>
+        <h1>Financial Calculators</h1>
+        <p>
+          Plan investments, loan payments, returns, and long-term wealth with clean root-level tools.
+        </p>
+      </section>
+
+      <div class="content-sidebar-grid">
+        <div class="main-column">
+          <div id="slot-calc-compound"></div>
+          <div id="slot-calc-roi"></div>
+          <div id="slot-calc-mortgage"></div>
+          <div id="slot-calc-retirement"></div>
+        </div>
+
+        <aside class="sidebar-column" aria-label="Sidebar Widgets">
+          <div id="slot-sidebar-market-overview"></div>
+          <div id="slot-sidebar-newsletter"></div>
+          <div id="slot-sidebar-popular"></div>
+          <div id="slot-sidebar-risk-tip"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="slot-footer"></div>
+
+  <script src="/js/loader.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      ZevoraLoader.loadComponents([
+        { selector: "#slot-top-ticker", path: "/components/top-ticker.html" },
+        { selector: "#slot-navbar", path: "/components/navbar.html" },
+        { selector: "#slot-calc-compound", path: "/components/calculators/compound-interest.html" },
+        { selector: "#slot-calc-roi", path: "/components/calculators/roi-calculator.html" },
+        { selector: "#slot-calc-mortgage", path: "/components/calculators/mortgage-loan.html" },
+        { selector: "#slot-calc-retirement", path: "/components/calculators/retirement-fire.html" },
+        { selector: "#slot-sidebar-market-overview", path: "/components/sidebar/market-overview.html" },
+        { selector: "#slot-sidebar-newsletter", path: "/components/sidebar/newsletter-box.html" },
+        { selector: "#slot-sidebar-popular", path: "/components/sidebar/popular-articles.html" },
+        { selector: "#slot-sidebar-risk-tip", path: "/components/sidebar/risk-tip.html" },
+        { selector: "#slot-footer", path: "/components/footer.html" }
+      ]);
+    });
+  </script>
+</body>
+</html>
