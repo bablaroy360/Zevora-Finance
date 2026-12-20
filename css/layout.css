@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ZevoraFinance.com — Complete Page Layouts, Grids & Wider 360px Sidebar
+   ZevoraFinance.com — Complete Page Layouts, Grids, 360px Sidebar & Heroes
    Depends on: /css/variables.css, /css/base.css
    ========================================================================== */
 
@@ -15,6 +15,17 @@
   .container {
     padding: 0 16px;
   }
+}
+
+/* Unified Rounded Hero Framing (Matches Investing & Home inside .container) */
+.zf-hero,
+.zf-inv-hero,
+.zf-mkt-hero,
+.zf-news-hero,
+.zf-cmp-hero,
+.zf-calc-hero,
+.zf-guides-hero {
+  border-radius: 16px;
 }
 
 /* Vertical Sections */
@@ -143,7 +154,7 @@
   font-weight: 600;
 }
 
-/* Main 2-Column Dashboard Grid (index.html & category hubs — Wider 360px Sidebar) */
+/* Main 2-Column Dashboard Grid (index.html & category hubs — 360px Sidebar) */
 .page-main {
   padding: 20px 0 48px;
 }
