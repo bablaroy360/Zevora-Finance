@@ -1,0 +1,77 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Sidebar Card: Trending Topics (Mobile-Friendly Tags)
+     File: /components/sidebar/trending-topics.html
+     ========================================================================== -->
+
+<style>
+  .zf-topics-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(4, 27, 45, 0.05);
+  }
+  .zf-topics-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border, #DCE7EC);
+  }
+  .zf-topics-head h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+  }
+  .zf-topics-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .zf-topic-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 9999px;
+    background-color: var(--color-tint-soft, #F0F7F9);
+    border: 1px solid var(--color-border, #DCE7EC);
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--color-navy, #072B44);
+    text-decoration: none;
+    line-height: 1;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+  .zf-topic-pill:hover {
+    background-color: var(--color-emerald, #05A863);
+    border-color: var(--color-emerald, #05A863);
+    color: #FFFFFF;
+  }
+</style>
+
+<div class="zf-topics-card">
+  <div class="zf-topics-head">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#05A863" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m22 7-8.5 8.5-5-5L2 17"/>
+      <path d="M16 7h6v6"/>
+    </svg>
+    <h3>Trending Topics</h3>
+  </div>
+
+  <div class="zf-topics-wrap">
+    <a href="/markets/stocks-indices/" class="zf-topic-pill">S&amp;P 500</a>
+    <a href="/investing/stock-investing/" class="zf-topic-pill">ETFs &amp; Index Funds</a>
+    <a href="/calculators/" class="zf-topic-pill">Compound Interest</a>
+    <a href="/investing/dividend-passive-income/" class="zf-topic-pill">Dividend Investing</a>
+    <a href="/investing/real-estate-investing/" class="zf-topic-pill">Real Estate ROI</a>
+    <a href="/markets/gold-commodities/" class="zf-topic-pill">Gold &amp; Commodities</a>
+    <a href="/markets/forex-macro-trends/" class="zf-topic-pill">Interest Rates</a>
+    <a href="/investing/crypto-investing/" class="zf-topic-pill">Crypto Risk</a>
+    <a href="/comparisons/stocks-vs-real-estate/" class="zf-topic-pill">Stocks vs Real Estate</a>
+    <a href="/guides/" class="zf-topic-pill">Wealth Building</a>
+  </div>
+</div>
