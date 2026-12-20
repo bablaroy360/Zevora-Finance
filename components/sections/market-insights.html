@@ -1,0 +1,158 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Market & Investment Insights (4-Card Strip)
+     File: /components/sections/market-insights.html
+     ========================================================================== -->
+
+<style>
+  .zf-mi-section {
+    padding: 22px 0 12px;
+  }
+  .zf-mi-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .zf-mi-head-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+  .zf-mi-head h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+    white-space: nowrap;
+  }
+  .zf-mi-line {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--color-emerald, #05A863) 0%, #DCE7EC 100%);
+    opacity: 0.6;
+  }
+  .zf-mi-all {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-emerald, #05A863);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .zf-mi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .zf-mi-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-top: 3px solid var(--color-emerald, #05A863);
+    border-radius: 14px;
+    padding: 16px;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(4, 27, 45, 0.04);
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  }
+  .zf-mi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(4, 27, 45, 0.09);
+  }
+  .zf-mi-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: var(--color-emerald-soft, #E5F6EF);
+    color: var(--color-emerald, #05A863);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .zf-mi-card h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0 0 6px;
+    line-height: 1.28;
+  }
+  .zf-mi-card p {
+    font-size: 0.8rem;
+    color: var(--color-text-muted, #5B7083);
+    line-height: 1.45;
+    margin: 0 0 12px;
+    flex: 1;
+  }
+  .zf-mi-link {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-emerald, #05A863);
+  }
+
+  @media (max-width: 1120px) {
+    .zf-mi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .zf-mi-grid { grid-template-columns: 1fr; }
+    .zf-mi-line { display: none; }
+  }
+</style>
+
+<section class="zf-mi-section" aria-label="Market and Investment Insights">
+  <div class="zf-mi-head">
+    <div class="zf-mi-head-left">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#05A863" stroke-width="2.2" aria-hidden="true">
+        <path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/>
+      </svg>
+      <h2>Market &amp; Investment Insights</h2>
+      <span class="zf-mi-line" aria-hidden="true"></span>
+    </div>
+    <a href="/markets/" class="zf-mi-all">Explore Markets &rarr;</a>
+  </div>
+
+  <div class="zf-mi-grid">
+    <a href="/markets/stocks-indices/" class="zf-mi-card">
+      <span class="zf-mi-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+      </span>
+      <h3>Stock Market Education</h3>
+      <p>Understand how the S&amp;P 500, Nasdaq, and major indices shape equity returns.</p>
+      <span class="zf-mi-link">Learn More &rarr;</span>
+    </a>
+
+    <a href="/markets/forex-macro-trends/" class="zf-mi-card" style="border-top-color:#072B44;">
+      <span class="zf-mi-icon" style="background:#E6F2F8;color:#072B44;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </span>
+      <h3>Interest Rate Analysis</h3>
+      <p>See how central bank rate changes influence bonds, savings, and mortgages.</p>
+      <span class="zf-mi-link">Learn More &rarr;</span>
+    </a>
+
+    <a href="/markets/gold-commodities/" class="zf-mi-card" style="border-top-color:#F5B014;">
+      <span class="zf-mi-icon" style="background:#FEF6E0;color:#B7791F;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </span>
+      <h3>Inflation &amp; Purchasing Power</h3>
+      <p>Track how rising prices affect real returns, cash reserves, and commodities.</p>
+      <span class="zf-mi-link">Learn More &rarr;</span>
+    </a>
+
+    <a href="/investing/portfolio-allocation/" class="zf-mi-card" style="border-top-color:#D64545;">
+      <span class="zf-mi-icon" style="background:#FDECEC;color:#D64545;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/></svg>
+      </span>
+      <h3>Investment Risk Analysis</h3>
+      <p>Balance volatility, diversification, and time horizon to protect your capital.</p>
+      <span class="zf-mi-link">Learn More &rarr;</span>
+    </a>
+  </div>
+</section>
