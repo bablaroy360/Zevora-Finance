@@ -1,115 +1,158 @@
 <!-- ==========================================================================
-     ZevoraFinance — Sidebar Popular Articles Card Component
-     File: components/sidebar/popular-articles.html
+     ZevoraFinance.com — Sidebar Card: Popular Articles (1–5 Numbered List)
+     File: /components/sidebar/popular-articles.html
      ========================================================================== -->
 
-<section class="section-card sidebar-popular-card" aria-labelledby="sidebarPopularHeading">
-  <div class="sidebar-card-head">
-    <h2 class="sidebar-card-title" id="sidebarPopularHeading">Popular Articles</h2>
-    <a href="pages/guides.html" class="sidebar-card-link">All guides →</a>
-  </div>
-
-  <ol class="popular-articles-list" id="popularArticlesList" data-placement="popular">
-    <li class="popular-article-item">
-      <span class="popular-rank" aria-hidden="true">01</span>
-      <div class="popular-article-body">
-        <a href="article.html?id=how-to-build-a-balanced-investment-portfolio" class="popular-article-title">
-          How to Build a Balanced Investment Portfolio
-        </a>
-        <span class="popular-article-meta">Investing • 8 min read</span>
-      </div>
-    </li>
-
-    <li class="popular-article-item">
-      <span class="popular-rank" aria-hidden="true">02</span>
-      <div class="popular-article-body">
-        <a href="article.html?id=stocks-vs-real-estate-2026" class="popular-article-title">
-          Stocks vs Real Estate: Pros, Cons &amp; Returns
-        </a>
-        <span class="popular-article-meta">Comparisons • 7 min read</span>
-      </div>
-    </li>
-
-    <li class="popular-article-item">
-      <span class="popular-rank" aria-hidden="true">03</span>
-      <div class="popular-article-body">
-        <a href="article.html?id=gold-vs-bitcoin-guide" class="popular-article-title">
-          Gold vs Bitcoin as an Inflation Hedge
-        </a>
-        <span class="popular-article-meta">Comparisons • 6 min read</span>
-      </div>
-    </li>
-
-    <li class="popular-article-item">
-      <span class="popular-rank" aria-hidden="true">04</span>
-      <div class="popular-article-body">
-        <a href="article.html?id=compound-interest-explained" class="popular-article-title">
-          Compound Interest Explained With Examples
-        </a>
-        <span class="popular-article-meta">Guides • 5 min read</span>
-      </div>
-    </li>
-  </ol>
-</section>
-
 <style>
-  .popular-articles-list {
+  .zf-pop-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(4, 27, 45, 0.05);
+  }
+  .zf-pop-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border, #DCE7EC);
+  }
+  .zf-pop-head h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+  }
+  .zf-pop-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
+    gap: 12px;
+  }
+  .zf-pop-item {
+    display: grid;
+    grid-template-columns: 18px 58px minmax(0, 1fr);
     gap: 10px;
-    margin-top: 8px;
-  }
-
-  .popular-article-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 9px 10px;
-    border-radius: var(--radius-md);
-    background-color: var(--color-bg-subtle);
-    border: 1px solid var(--color-border);
-    transition: all var(--transition-fast);
-  }
-
-  .popular-article-item:hover {
-    background-color: var(--color-primary-tint);
-    border-color: var(--color-primary-light);
-  }
-
-  .popular-rank {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--color-primary-dark);
-    background-color: var(--color-primary-soft);
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
-    display: inline-flex;
     align-items: center;
-    justify-content: center;
+    text-decoration: none;
+  }
+  .zf-pop-num {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    text-align: center;
+  }
+  .zf-pop-thumb {
+    width: 58px;
+    height: 44px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #072B44 0%, #05A863 100%);
     flex-shrink: 0;
   }
-
-  .popular-article-body {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
+  .zf-pop-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-
-  .popular-article-title {
-    font-size: 13.5px;
+  .zf-pop-title {
+    display: block;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.84rem;
     font-weight: 700;
-    color: var(--color-text-main);
-    line-height: 1.35;
+    color: var(--color-navy, #072B44);
+    line-height: 1.28;
+    transition: color 140ms ease;
   }
-
-  .popular-article-title:hover {
-    color: var(--color-primary);
+  .zf-pop-item:hover .zf-pop-title {
+    color: var(--color-emerald, #05A863);
   }
-
-  .popular-article-meta {
-    font-size: 11.5px;
-    color: var(--color-text-subtle);
+  .zf-pop-meta {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--color-text-muted, #5B7083);
+    margin-top: 2px;
   }
 </style>
+
+<div class="zf-pop-card">
+  <div class="zf-pop-head">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" aria-hidden="true">
+      <path d="M12 2s5 4.2 5 9a5 5 0 0 1-10 0c0-1.6.7-3.1 1.6-4.2C8.8 8.3 9.7 9 9.7 9S10.2 5.2 12 2Z"/>
+    </svg>
+    <h3>Popular Articles</h3>
+  </div>
+
+  <ul class="zf-pop-list">
+    <li>
+      <a href="/comparisons/credit-cards-vs-debit-cards/" class="zf-pop-item">
+        <span class="zf-pop-num">1</span>
+        <span class="zf-pop-thumb">
+          <img src="/images/popular-cards.jpg" alt="Credit vs Debit Cards" onerror="this.style.display='none'">
+        </span>
+        <span>
+          <span class="zf-pop-title">Credit vs Debit Cards: Which Is Better?</span>
+          <span class="zf-pop-meta">12 min read</span>
+        </span>
+      </a>
+    </li>
+
+    <li>
+      <a href="/comparisons/stocks-vs-real-estate/" class="zf-pop-item">
+        <span class="zf-pop-num">2</span>
+        <span class="zf-pop-thumb" style="background:linear-gradient(135deg,#072B44,#0A6F58);">
+          <img src="/images/popular-stocks-re.jpg" alt="Real Estate vs Stocks" onerror="this.style.display='none'">
+        </span>
+        <span>
+          <span class="zf-pop-title">Real Estate vs Stocks: Which Wins?</span>
+          <span class="zf-pop-meta">10 min read</span>
+        </span>
+      </a>
+    </li>
+
+    <li>
+      <a href="/investing/portfolio-allocation/" class="zf-pop-item">
+        <span class="zf-pop-num">3</span>
+        <span class="zf-pop-thumb" style="background:linear-gradient(135deg,#0A3E59,#12C478);">
+          <img src="/images/popular-portfolio.jpg" alt="Diversified Portfolio" onerror="this.style.display='none'">
+        </span>
+        <span>
+          <span class="zf-pop-title">How to Build a Diversified Portfolio</span>
+          <span class="zf-pop-meta">14 min read</span>
+        </span>
+      </a>
+    </li>
+
+    <li>
+      <a href="/investing/crypto-investing/" class="zf-pop-item">
+        <span class="zf-pop-num">4</span>
+        <span class="zf-pop-thumb" style="background:linear-gradient(135deg,#072B44,#C6A66B);">
+          <img src="/images/popular-crypto.jpg" alt="Crypto Risks and Rewards" onerror="this.style.display='none'">
+        </span>
+        <span>
+          <span class="zf-pop-title">Crypto Investment: Risks &amp; Rewards</span>
+          <span class="zf-pop-meta">11 min read</span>
+        </span>
+      </a>
+    </li>
+
+    <li>
+      <a href="/guides/" class="zf-pop-item">
+        <span class="zf-pop-num">5</span>
+        <span class="zf-pop-thumb" style="background:linear-gradient(135deg,#041B2D,#05A863);">
+          <img src="/images/popular-habits.jpg" alt="Smart Money Habits" onerror="this.style.display='none'">
+        </span>
+        <span>
+          <span class="zf-pop-title">Smart Money Habits for Long-Term Wealth</span>
+          <span class="zf-pop-meta">9 min read</span>
+        </span>
+      </a>
+    </li>
+  </ul>
+</div>
