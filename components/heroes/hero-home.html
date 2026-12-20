@@ -1,285 +1,284 @@
 <!-- ==========================================================================
-     ZevoraFinance — Home Page Hero Component
-     File: components/heroes/hero-home.html
+     ZevoraFinance.com — Premium Full-Bleed Home Hero (Bright 2K Edition)
+     File: /components/heroes/hero-home.html
+     Image: /images/hero-home.jpg
      ========================================================================== -->
 
-<section class="hero-home" aria-label="Wealth & Investing Hero">
-  <div class="container hero-home-grid">
-    <div class="hero-home-content">
-      <span class="hero-kicker">INVESTMENT &amp; WEALTH GUIDE</span>
-
-      <h1 class="hero-title">
-        Build Wealth.<br />
-        Invest With <span>Confidence.</span>
-      </h1>
-
-      <p class="hero-subtitle">
-        Explore investment opportunities, compare financial products, use calculators, and get clear guidance for your financial future.
-      </p>
-
-      <form class="hero-search-box" id="heroSearchForm" role="search">
-        <label for="heroSearchInput" class="sr-only">Search investment guides, calculators</label>
-        <span class="hero-search-icon" aria-hidden="true">🔍</span>
-        <input
-          type="search"
-          id="heroSearchInput"
-          class="hero-search-input"
-          placeholder="Search investment guides, calculators, comparisons..."
-          autocomplete="off"
-        />
-        <button type="submit" class="btn btn-primary hero-search-btn">Search</button>
-      </form>
-
-      <div class="hero-trust-row" aria-label="Trust Highlights">
-        <div class="hero-trust-item">
-          <span class="hero-trust-icon" aria-hidden="true">👥</span>
-          <div>
-            <strong>500K+</strong>
-            <span>Monthly Readers</span>
-          </div>
-        </div>
-
-        <div class="hero-trust-item">
-          <span class="hero-trust-icon" aria-hidden="true">⭐</span>
-          <div>
-            <strong>4.8/5</strong>
-            <span>Trusted Rating</span>
-          </div>
-        </div>
-
-        <div class="hero-trust-item">
-          <span class="hero-trust-icon" aria-hidden="true">🛡️</span>
-          <div>
-            <strong>100%</strong>
-            <span>Independent Advice</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-home-visual" aria-hidden="true">
-      <div class="hero-visual-card">
-        <div class="hero-visual-badge">📈 Long-Term Growth</div>
-        <div class="hero-visual-metric">
-          <small>Sample Portfolio Compounding</small>
-          <strong>+142.8%</strong>
-        </div>
-        <div class="hero-visual-bars">
-          <span style="height: 36%;"></span>
-          <span style="height: 52%;"></span>
-          <span style="height: 64%;"></span>
-          <span style="height: 78%;"></span>
-          <span style="height: 95%;"></span>
-        </div>
-        <p class="hero-visual-note">Smart asset allocation &amp; disciplined compounding</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <style>
-  .hero-home {
-    background:
-      radial-gradient(circle at 85% 20%, rgba(22, 163, 74, 0.26), transparent 45%),
-      linear-gradient(125deg, #06281e 0%, #0f5132 58%, #14532d 100%);
-    color: #ffffff;
-    padding: 44px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .hero-home-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
-    gap: 28px;
+  .zf-hero {
+    position: relative;
+    width: 100%;
+    min-height: 440px;
+    background-color: #072B44;
+    background-image:
+      linear-gradient(
+        92deg,
+        rgba(5, 29, 49, 0.78) 0%,
+        rgba(7, 43, 68, 0.48) 38%,
+        rgba(7, 43, 68, 0.00) 62%
+      ),
+      url('/images/hero-home.jpg');
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    display: flex;
     align-items: center;
+    overflow: hidden;
+    border-bottom: 3px solid var(--color-emerald, #05A863);
   }
 
-  .hero-kicker {
-    display: inline-block;
-    padding: 5px 12px;
-    border-radius: var(--radius-pill);
-    background-color: rgba(22, 163, 74, 0.25);
-    border: 1px solid rgba(134, 239, 172, 0.45);
-    color: #bbf7d0;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    margin-bottom: 14px;
+  .zf-hero-inner {
+    width: 100%;
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 58px 24px 54px;
+    position: relative;
+    z-index: 2;
   }
 
-  .hero-title {
-    font-size: var(--font-size-4xl);
-    line-height: 1.12;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    margin-bottom: 14px;
-    color: #ffffff;
-  }
-
-  .hero-title span {
-    color: #4ade80;
-  }
-
-  .hero-subtitle {
-    font-size: 15.5px;
-    line-height: 1.6;
-    color: #e2e8f0;
+  .zf-hero-content {
     max-width: 600px;
-    margin-bottom: 22px;
   }
 
-  .hero-search-box {
+  .zf-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 14px;
+    border-radius: 9999px;
+    background: rgba(5, 168, 99, 0.25);
+    border: 1px solid rgba(24, 212, 130, 0.55);
+    color: #5CF2B0;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .zf-hero-title {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: clamp(2.25rem, 4.4vw, 3.55rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+    margin: 0 0 16px;
+    text-shadow: 0 2px 16px rgba(4, 21, 36, 0.38);
+  }
+
+  .zf-hero-title span {
+    color: #20E38E;
+  }
+
+  .zf-hero-desc {
+    font-size: clamp(0.96rem, 1.3vw, 1.08rem);
+    line-height: 1.58;
+    color: #EAF4FA;
+    margin: 0 0 26px;
+    max-width: 530px;
+    text-shadow: 0 1px 10px rgba(4, 21, 36, 0.32);
+  }
+
+  /* Pill Search Bar */
+  .zf-hero-search {
     display: flex;
     align-items: center;
-    background-color: #ffffff;
-    border-radius: var(--radius-md);
-    padding: 6px;
-    max-width: 560px;
-    box-shadow: var(--shadow-md);
-    margin-bottom: 24px;
+    gap: 8px;
+    background-color: #FFFFFF;
+    border-radius: 9999px;
+    padding: 6px 6px 6px 18px;
+    max-width: 515px;
+    box-shadow: 0 12px 32px rgba(4, 21, 36, 0.28);
+    margin-bottom: 26px;
   }
 
-  .hero-search-icon {
-    padding: 0 10px;
-    font-size: 16px;
-    color: var(--color-text-subtle);
+  .zf-hero-search-icon {
+    color: #5B7083;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
   }
 
-  .hero-search-input {
-    flex: 1;
+  .zf-hero-search input {
+    flex: 1 1 auto;
     min-width: 0;
+    height: 42px !important;
+    min-height: 42px !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 8px !important;
+    font-size: 0.94rem !important;
+    color: #072B44 !important;
+  }
+
+  .zf-hero-search input:focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  .zf-hero-search button {
+    height: 42px;
+    padding: 0 24px;
     border: none;
-    outline: none;
-    font-size: 14px;
-    color: var(--color-text-main);
-    padding: 8px 6px;
-    background: transparent;
+    border-radius: 9999px;
+    background-color: var(--color-emerald, #05A863);
+    color: #FFFFFF;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 150ms ease, transform 150ms ease;
   }
 
-  .hero-search-btn {
-    padding: 10px 20px;
-    border-radius: 8px;
+  .zf-hero-search button:hover {
+    background-color: var(--color-emerald-hover, #048F54);
+    transform: translateY(-1px);
   }
 
-  .hero-trust-row {
+  /* Trust / Feature Highlights Strip */
+  .zf-hero-trust {
     display: flex;
-    align-items: center;
-    gap: 24px;
     flex-wrap: wrap;
-    padding-top: 6px;
+    gap: 14px 26px;
   }
 
-  .hero-trust-item {
+  .zf-hero-trust-item {
     display: inline-flex;
     align-items: center;
     gap: 10px;
   }
 
-  .hero-trust-icon {
-    width: 38px;
-    height: 38px;
+  .zf-hero-trust-icon {
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
-    background-color: rgba(255, 255, 255, 0.1);
+    background: rgba(5, 29, 49, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 17px;
+    flex-shrink: 0;
   }
 
-  .hero-trust-item strong {
+  .zf-hero-trust-text strong {
     display: block;
-    font-size: 15px;
-    font-weight: 700;
-    color: #ffffff;
-    line-height: 1.2;
-  }
-
-  .hero-trust-item span {
-    font-size: 12px;
-    color: #cbd5e1;
-  }
-
-  .hero-visual-card {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(8px);
-    border-radius: var(--radius-xl);
-    padding: 22px;
-  }
-
-  .hero-visual-badge {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: var(--radius-pill);
-    background: rgba(74, 222, 128, 0.18);
-    color: #86efac;
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 14px;
-  }
-
-  .hero-visual-metric small {
-    display: block;
-    font-size: 12px;
-    color: #cbd5e1;
-  }
-
-  .hero-visual-metric strong {
-    font-size: 28px;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.92rem;
     font-weight: 800;
-    color: #4ade80;
+    color: #FFFFFF;
+    line-height: 1.15;
+    text-shadow: 0 1px 8px rgba(4, 21, 36, 0.35);
   }
 
-  .hero-visual-bars {
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-    height: 110px;
-    margin: 18px 0 14px;
-    padding: 12px;
-    border-radius: var(--radius-md);
-    background: rgba(6, 40, 30, 0.55);
+  .zf-hero-trust-text span {
+    display: block;
+    font-size: 0.74rem;
+    color: #D2E5F0;
+    line-height: 1.25;
   }
 
-  .hero-visual-bars span {
-    flex: 1;
-    border-radius: 6px 6px 2px 2px;
-    background: linear-gradient(180deg, #4ade80, #16a34a);
-  }
-
-  .hero-visual-note {
-    font-size: 12.5px;
-    color: #cbd5e1;
-  }
-
-  @media (max-width: 920px) {
-    .hero-home-grid {
-      grid-template-columns: 1fr;
+  /* Tablet & Mobile */
+  @media (max-width: 900px) {
+    .zf-hero {
+      min-height: 390px;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(5, 29, 49, 0.80) 0%,
+          rgba(7, 43, 68, 0.68) 65%,
+          rgba(5, 29, 49, 0.85) 100%
+        ),
+        url('/images/hero-home.jpg');
+      background-position: 78% center;
     }
-
-    .hero-title {
-      font-size: var(--font-size-3xl);
+    .zf-hero-inner {
+      padding: 44px 18px 40px;
     }
   }
 
   @media (max-width: 560px) {
-    .hero-home {
-      padding: 30px 0;
+    .zf-hero-search {
+      padding: 5px 5px 5px 14px;
     }
-
-    .hero-title {
-      font-size: 26px;
+    .zf-hero-search button {
+      padding: 0 18px;
+      font-size: 0.84rem;
     }
-
-    .hero-search-box {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 8px;
-      padding: 10px;
-    }
-
-    .hero-search-icon {
-      display: none;
+    .zf-hero-trust {
+      gap: 12px 18px;
     }
   }
 </style>
+
+<section class="zf-hero" aria-label="ZevoraFinance Hero">
+  <div class="zf-hero-inner">
+    <div class="zf-hero-content">
+      <span class="zf-hero-badge">Investment &amp; Wealth Guide</span>
+
+      <h1 class="zf-hero-title">
+        Build Wealth.<br>
+        Invest With <span>Confidence.</span>
+      </h1>
+
+      <p class="zf-hero-desc">
+        Explore investment opportunities, compare financial products, and use interactive calculators to plan your long-term financial future.
+      </p>
+
+      <form class="zf-hero-search" action="/search/" method="get" role="search">
+        <span class="zf-hero-search-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </span>
+        <input type="search" name="q" placeholder="Search investment guides, calculators, comparisons..." aria-label="Search ZevoraFinance">
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="zf-hero-trust">
+        <div class="zf-hero-trust-item">
+          <span class="zf-hero-trust-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#20E38E" stroke-width="2.2" aria-hidden="true">
+              <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/>
+            </svg>
+          </span>
+          <span class="zf-hero-trust-text">
+            <strong>15+ Calculators</strong>
+            <span>Free Interactive Tools</span>
+          </span>
+        </div>
+
+        <div class="zf-hero-trust-item">
+          <span class="zf-hero-trust-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5B014" stroke-width="2.2" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+            </svg>
+          </span>
+          <span class="zf-hero-trust-text">
+            <strong>Research-Backed</strong>
+            <span>Clear Wealth Guides</span>
+          </span>
+        </div>
+
+        <div class="zf-hero-trust-item">
+          <span class="zf-hero-trust-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" aria-hidden="true">
+              <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          <span class="zf-hero-trust-text">
+            <strong>Educational Focus</strong>
+            <span>Unbiased Comparisons</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
