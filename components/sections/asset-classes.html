@@ -1,0 +1,193 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Explore Investment Asset Classes (8-Card Grid)
+     File: /components/sections/asset-classes.html
+     ========================================================================== -->
+
+<style>
+  .zf-ac-section {
+    padding: 22px 0 12px;
+  }
+  .zf-ac-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .zf-ac-head-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+  .zf-ac-head h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+    white-space: nowrap;
+  }
+  .zf-ac-line {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--color-emerald, #05A863) 0%, #DCE7EC 100%);
+    opacity: 0.6;
+  }
+  .zf-ac-all {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-emerald, #05A863);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .zf-ac-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .zf-ac-card {
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 14px;
+    padding: 16px;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(4, 27, 45, 0.04);
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .zf-ac-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-emerald, #05A863);
+    box-shadow: 0 8px 20px rgba(4, 27, 45, 0.09);
+  }
+  .zf-ac-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--color-tint, #EAF4F6);
+    color: var(--color-navy, #072B44);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .zf-ac-card h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0 0 4px;
+  }
+  .zf-ac-card p {
+    font-size: 0.78rem;
+    color: var(--color-text-muted, #5B7083);
+    line-height: 1.4;
+    margin: 0 0 10px;
+    flex: 1;
+  }
+  .zf-ac-link {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-emerald, #05A863);
+  }
+
+  @media (max-width: 1120px) {
+    .zf-ac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .zf-ac-grid { grid-template-columns: 1fr; }
+    .zf-ac-line { display: none; }
+  }
+</style>
+
+<section class="zf-ac-section" aria-label="Explore Investment Asset Classes">
+  <div class="zf-ac-head">
+    <div class="zf-ac-head-left">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#05A863" stroke-width="2.2" aria-hidden="true">
+        <path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>
+      </svg>
+      <h2>Explore Asset Classes</h2>
+      <span class="zf-ac-line" aria-hidden="true"></span>
+    </div>
+    <a href="/investing/" class="zf-ac-all">All Investing &rarr;</a>
+  </div>
+
+  <div class="zf-ac-grid">
+    <a href="/investing/stock-investing/" class="zf-ac-card">
+      <span class="zf-ac-icon" style="background:#E5F6EF;color:#05A863;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+      </span>
+      <h3>Stocks</h3>
+      <p>Ownership shares in public companies for long-term capital growth.</p>
+      <span class="zf-ac-link">Explore &rarr;</span>
+    </a>
+
+    <a href="/investing/stock-investing/" class="zf-ac-card">
+      <span class="zf-ac-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+      </span>
+      <h3>ETFs &amp; Index Funds</h3>
+      <p>Low-cost baskets tracking broad markets like the S&amp;P 500.</p>
+      <span class="zf-ac-link">Explore &rarr;</span>
+    </a>
+
+    <a href="/investing/real-estate-investing/" class="zf-ac-card">
+      <span class="zf-ac-icon" style="background:#E6F2F8;color:#07689F;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      </span>
+      <h3>Real Estate</h3>
+      <p>Rental properties, REITs, mortgage math, and cash flow basics.</p>
+      <span class="zf-ac-link">Explore &rarr;</span>
+    </a>
+
+    <a href="/markets/forex-macro-trends/" class="zf-ac-card">
+      <span class="zf-ac-icon" style="background:#FEF6E0;color:#B7791F;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </span>
+      <h3>Bonds &amp; Fixed Income</h3>
+      <p>Treasury notes, CDs, and corporate bonds for steady yields.</p>
+      <span class="zf-ac-link">Explore &rarr;</span>
+    </a>
+
+    <a href="/investing/dividend-passive-income/" class="zf-ac-card">
+      <span class="zf-ac-icon" style="background:#E5F6EF;color:#05A863;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </span>
+      <h3>Dividend Investing</h3>
+      <p>Income-producing stocks, payout ratios, and DRIP compounding.</p>
+      <span class="zf-ac-link">Explore &rarr;</span>
+    </a>
+
+    <a href="/investing/crypto-investing/" class="zf-ac-card">
+      <span class="zf-ac-icon" style="background:#FEF6E0;color:#D97706;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9 8h4.5a2 2 0 0 1 0 4H9V8Zm0 4h5a2 2 0 0 1 0 4H9v-4Z"/></svg>
+      </span>
+      <h3>Cryptocurrency</h3>
+      <p>Bitcoin, digital assets, custody security, and volatility risks.</p>
+      <span class="zf-ac-link">Explore &rarr;</span>
+    </a>
+
+    <a href="/calculators/#retirement" class="zf-ac-card">
+      <span class="zf-ac-icon" style="background:#E6F2F8;color:#072B44;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </span>
+      <h3>Retirement Investing</h3>
+      <p>401(k), Roth IRA vs Traditional IRA, and long-term planning.</p>
+      <span class="zf-ac-link">Explore &rarr;</span>
+    </a>
+
+    <a href="/markets/gold-commodities/" class="zf-ac-card">
+      <span class="zf-ac-icon" style="background:#FDECEC;color:#C2413B;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>
+      </span>
+      <h3>Alternative Assets</h3>
+      <p>Gold, commodities, and diversifiers outside traditional equities.</p>
+      <span class="zf-ac-link">Explore &rarr;</span>
+    </a>
+  </div>
+</section>
