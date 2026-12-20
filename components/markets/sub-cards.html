@@ -1,0 +1,201 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Markets 4 Mini Category Cards (Below Hero / Ticker)
+     File: /components/markets/sub-cards.html
+     Note: Illustrative sample % changes until connected to a live market API.
+     ========================================================================== -->
+
+<style>
+  .zf-msc-wrap {
+    margin: 14px 0 18px;
+  }
+
+  .zf-msc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .zf-msc-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 14px;
+    padding: 15px 16px 14px;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(4, 27, 45, 0.04);
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .zf-msc-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-emerald, #05A863);
+    box-shadow: 0 8px 20px rgba(4, 27, 45, 0.09);
+  }
+
+  .zf-msc-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .zf-msc-title {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    line-height: 1.25;
+    margin: 0 0 3px;
+  }
+
+  .zf-msc-sub {
+    font-size: 0.76rem;
+    color: var(--color-text-muted, #5B7083);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .zf-msc-spark {
+    width: 56px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+
+  .zf-msc-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #EEF3F6;
+  }
+
+  .zf-msc-change {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zf-msc-pct-up {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--color-emerald, #05A863);
+  }
+
+  .zf-msc-pct-down {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #D64545;
+  }
+
+  .zf-msc-tf {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--color-text-muted, #5B7083);
+  }
+
+  .zf-msc-arrow {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: var(--color-tint-soft, #F0F7F9);
+    border: 1px solid var(--color-border, #DCE7EC);
+    color: var(--color-navy, #072B44);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  .zf-msc-card:hover .zf-msc-arrow {
+    background-color: var(--color-emerald, #05A863);
+    border-color: var(--color-emerald, #05A863);
+    color: #FFFFFF;
+  }
+
+  @media (max-width: 1080px) {
+    .zf-msc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 520px) {
+    .zf-msc-grid { grid-template-columns: 1fr; gap: 10px; }
+  }
+</style>
+
+<section class="zf-msc-wrap" aria-label="Market Sub-Categories">
+  <div class="zf-msc-grid">
+    <!-- 1. Stocks & Indices -->
+    <a href="/markets/stocks-indices/" class="zf-msc-card" title="Illustrative 24h example change">
+      <div class="zf-msc-top">
+        <div>
+          <h3 class="zf-msc-title">Stocks &amp; Indices</h3>
+          <p class="zf-msc-sub">S&amp;P 500 &amp; Global Equities</p>
+        </div>
+        <svg class="zf-msc-spark" viewBox="0 0 56 26" fill="none" aria-hidden="true">
+          <path d="M2 21 L12 17 L20 19 L30 12 L40 14 L54 4" stroke="#05A863" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="zf-msc-bottom">
+        <span class="zf-msc-change"><span class="zf-msc-pct-up">+0.74%</span><span class="zf-msc-tf">24h (Demo)</span></span>
+        <span class="zf-msc-arrow" aria-hidden="true">&rarr;</span>
+      </div>
+    </a>
+
+    <!-- 2. Gold & Commodities -->
+    <a href="/markets/gold-commodities/" class="zf-msc-card" title="Illustrative 24h example change">
+      <div class="zf-msc-top">
+        <div>
+          <h3 class="zf-msc-title">Gold &amp; Commodities</h3>
+          <p class="zf-msc-sub">Metals, Energy &amp; Agriculture</p>
+        </div>
+        <svg class="zf-msc-spark" viewBox="0 0 56 26" fill="none" aria-hidden="true">
+          <path d="M2 20 L13 18 L22 14 L34 15 L44 9 L54 5" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="zf-msc-bottom">
+        <span class="zf-msc-change"><span class="zf-msc-pct-up">+1.22%</span><span class="zf-msc-tf">24h (Demo)</span></span>
+        <span class="zf-msc-arrow" aria-hidden="true">&rarr;</span>
+      </div>
+    </a>
+
+    <!-- 3. Crypto Market -->
+    <a href="/markets/crypto-market/" class="zf-msc-card" title="Illustrative 24h example change">
+      <div class="zf-msc-top">
+        <div>
+          <h3 class="zf-msc-title">Crypto Market</h3>
+          <p class="zf-msc-sub">Bitcoin &amp; Digital Assets</p>
+        </div>
+        <svg class="zf-msc-spark" viewBox="0 0 56 26" fill="none" aria-hidden="true">
+          <path d="M2 22 L12 16 L22 18 L32 10 L43 11 L54 3" stroke="#0EA5E9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="zf-msc-bottom">
+        <span class="zf-msc-change"><span class="zf-msc-pct-up">+3.41%</span><span class="zf-msc-tf">24h (Demo)</span></span>
+        <span class="zf-msc-arrow" aria-hidden="true">&rarr;</span>
+      </div>
+    </a>
+
+    <!-- 4. Forex & Macro Trends -->
+    <a href="/markets/forex-macro-trends/" class="zf-msc-card" title="Illustrative 24h example change">
+      <div class="zf-msc-top">
+        <div>
+          <h3 class="zf-msc-title">Forex &amp; Macro Trends</h3>
+          <p class="zf-msc-sub">G10 Currencies &amp; Yields</p>
+        </div>
+        <svg class="zf-msc-spark" viewBox="0 0 56 26" fill="none" aria-hidden="true">
+          <path d="M2 8 L14 11 L24 9 L34 15 L44 13 L54 20" stroke="#D64545" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="zf-msc-bottom">
+        <span class="zf-msc-change"><span class="zf-msc-pct-down">-0.05%</span><span class="zf-msc-tf">24h (Demo)</span></span>
+        <span class="zf-msc-arrow" aria-hidden="true">&rarr;</span>
+      </div>
+    </a>
+  </div>
+</section>
