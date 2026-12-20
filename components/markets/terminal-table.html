@@ -1,0 +1,317 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Global Markets Terminal (Tabbed Table)
+     File: /components/markets/terminal-table.html
+     Note: Uses illustrative example figures until connected to a live API.
+     ========================================================================== -->
+
+<style>
+  .zf-term-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(4, 27, 45, 0.05);
+    margin-bottom: 20px;
+  }
+
+  .zf-term-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .zf-term-head h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+  }
+
+  .zf-term-demo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background-color: var(--color-emerald-soft, #E5F6EF);
+    color: var(--color-emerald-hover, #048F54);
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .zf-term-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid #EEF3F6;
+    margin-bottom: 12px;
+  }
+
+  .zf-term-tab {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-text-muted, #5B7083);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .zf-term-tab:hover {
+    background-color: var(--color-tint-soft, #F0F7F9);
+    color: var(--color-navy, #072B44);
+  }
+
+  .zf-term-tab.active {
+    background-color: var(--color-navy, #072B44);
+    color: #FFFFFF;
+  }
+
+  .zf-term-scroll {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .zf-term-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 580px;
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zf-term-table thead th {
+    background: transparent;
+    color: var(--color-text-muted, #5B7083);
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 8px 10px;
+    border-bottom: 1px solid #E5EEF3;
+    text-align: left;
+  }
+
+  .zf-term-table tbody td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #F0F5F8;
+    vertical-align: middle;
+    color: var(--color-navy, #072B44);
+  }
+
+  .zf-term-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .zf-term-table tbody tr:hover {
+    background-color: #F8FBFD;
+  }
+
+  .zf-term-sym {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    white-space: nowrap;
+  }
+
+  .zf-term-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--color-navy, #072B44);
+    color: #FFFFFF;
+    font-size: 0.65rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .zf-term-price {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .zf-term-pill {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .zf-term-up { background: #E5F6EF; color: #048F54; }
+  .zf-term-down { background: #FDECEC; color: #C53030; }
+
+  .zf-range-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 110px;
+  }
+
+  .zf-range-bar {
+    position: relative;
+    height: 5px;
+    border-radius: 9999px;
+    background: #E5EEF3;
+  }
+
+  .zf-range-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 20%;
+    right: 18%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #072B44, #05A863);
+  }
+
+  .zf-range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    color: var(--color-text-muted, #5B7083);
+  }
+
+  .zf-term-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--color-border, #DCE7EC);
+    background: #FFFFFF;
+    color: var(--color-navy, #072B44);
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 140ms ease;
+  }
+
+  .zf-term-btn:hover {
+    background: var(--color-emerald, #05A863);
+    border-color: var(--color-emerald, #05A863);
+    color: #FFFFFF;
+  }
+
+  .zf-term-note {
+    margin: 10px 0 0;
+    font-size: 0.72rem;
+    color: var(--color-text-muted, #5B7083);
+  }
+</style>
+
+<section class="zf-term-card" aria-label="Global Markets Terminal">
+  <div class="zf-term-head">
+    <h2>Live Global Markets Terminal</h2>
+    <span class="zf-term-demo">Example Data</span>
+  </div>
+
+  <div class="zf-term-tabs" role="tablist">
+    <button type="button" class="zf-term-tab active" data-term="indices">Major Indices</button>
+    <button type="button" class="zf-term-tab" data-term="commodities">Commodities</button>
+    <button type="button" class="zf-term-tab" data-term="crypto">Cryptocurrencies</button>
+    <button type="button" class="zf-term-tab" data-term="forex">Forex</button>
+    <button type="button" class="zf-term-tab" data-term="bonds">Global Bonds</button>
+  </div>
+
+  <div class="zf-term-scroll">
+    <table class="zf-term-table">
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Price</th>
+          <th>24h %</th>
+          <th>Daily Range</th>
+          <th>24h Trend</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody id="zf-term-body"></tbody>
+    </table>
+  </div>
+
+  <p class="zf-term-note">Illustrative sample prices for layout preview only. Connect a verified market data provider for live quotes and timestamps.</p>
+</section>
+
+<script>
+  (function () {
+    var data = {
+      indices: [
+        { code: 'SP', color: '#D64545', name: 'S&P 500', price: '5,840.25', pct: '+0.55%', up: true, lo: '5,810', hi: '5,855', link: '/markets/stocks-indices/' },
+        { code: 'NQ', color: '#0EA5E9', name: 'NASDAQ', price: '19,210.80', pct: '+0.78%', up: true, lo: '19,050', hi: '19,260', link: '/markets/stocks-indices/' },
+        { code: 'DW', color: '#072B44', name: 'DOW JONES', price: '43,620.40', pct: '+0.26%', up: true, lo: '43,480', hi: '43,710', link: '/markets/stocks-indices/' },
+        { code: 'RT', color: '#05A863', name: 'Russell 2000', price: '2,285.10', pct: '-0.18%', up: false, lo: '2,272', hi: '2,302', link: '/markets/stocks-indices/' }
+      ],
+      commodities: [
+        { code: 'AU', color: '#D97706', name: 'Gold (XAU)', price: '$2,642.10', pct: '+0.42%', up: true, lo: '$2,621', hi: '$2,650', link: '/markets/gold-commodities/' },
+        { code: 'AG', color: '#64748B', name: 'Silver (XAG)', price: '$30.85', pct: '+1.08%', up: true, lo: '$30.20', hi: '$31.02', link: '/markets/gold-commodities/' },
+        { code: 'WT', color: '#072B44', name: 'WTI Crude', price: '$71.40', pct: '-0.64%', up: false, lo: '$70.85', hi: '$72.30', link: '/markets/gold-commodities/' }
+      ],
+      crypto: [
+        { code: 'BT', color: '#F59E0B', name: 'Bitcoin (BTC)', price: '$94,250', pct: '+2.14%', up: true, lo: '$91,900', hi: '$94,800', link: '/markets/crypto-market/' },
+        { code: 'ET', color: '#6366F1', name: 'Ethereum (ETH)', price: '$3,340', pct: '+1.65%', up: true, lo: '$3,260', hi: '$3,390', link: '/markets/crypto-market/' },
+        { code: 'SO', color: '#05A863', name: 'Solana (SOL)', price: '$188.20', pct: '-0.92%', up: false, lo: '$184.50', hi: '$194.10', link: '/markets/crypto-market/' }
+      ],
+      forex: [
+        { code: 'EU', color: '#0284C7', name: 'EUR/USD', price: '1.0540', pct: '+0.18%', up: true, lo: '1.0510', hi: '1.0565', link: '/markets/forex-macro-trends/' },
+        { code: 'GB', color: '#072B44', name: 'GBP/USD', price: '1.2685', pct: '-0.12%', up: false, lo: '1.2650', hi: '1.2720', link: '/markets/forex-macro-trends/' },
+        { code: 'JP', color: '#D64545', name: 'USD/JPY', price: '153.40', pct: '+0.29%', up: true, lo: '152.80', hi: '153.95', link: '/markets/forex-macro-trends/' }
+      ],
+      bonds: [
+        { code: '10', color: '#072B44', name: 'US 10Y Yield', price: '4.18%', pct: '-0.04%', up: false, lo: '4.14%', hi: '4.22%', link: '/markets/forex-macro-trends/' },
+        { code: '02', color: '#0A6F58', name: 'US 2Y Yield', price: '4.11%', pct: '+0.02%', up: true, lo: '4.08%', hi: '4.15%', link: '/markets/forex-macro-trends/' },
+        { code: '30', color: '#475569', name: 'US 30Y Yield', price: '4.39%', pct: '-0.03%', up: false, lo: '4.35%', hi: '4.43%', link: '/markets/forex-macro-trends/' }
+      ]
+    };
+
+    function render(key) {
+      var body = document.getElementById('zf-term-body');
+      if (!body || !data[key]) return;
+      body.innerHTML = data[key].map(function (r) {
+        var cls = r.up ? 'zf-term-up' : 'zf-term-down';
+        var stroke = r.up ? '#05A863' : '#D64545';
+        var path = r.up
+          ? 'M2 18 L14 14 L26 16 L38 9 L50 11 L62 4'
+          : 'M2 5 L14 9 L26 7 L38 14 L50 12 L62 19';
+        return '<tr>' +
+          '<td><span class="zf-term-sym"><span class="zf-term-dot" style="background:' + r.color + ';">' + r.code + '</span>' + r.name + '</span></td>' +
+          '<td class="zf-term-price">' + r.price + '</td>' +
+          '<td><span class="zf-term-pill ' + cls + '">' + r.pct + '</span></td>' +
+          '<td><div class="zf-range-wrap"><div class="zf-range-bar"><div class="zf-range-fill"></div></div><div class="zf-range-labels"><span>' + r.lo + '</span><span>' + r.hi + '</span></div></div></td>' +
+          '<td><svg width="64" height="22" viewBox="0 0 64 22" fill="none"><path d="' + path + '" stroke="' + stroke + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></td>' +
+          '<td><a href="' + r.link + '" class="zf-term-btn">View &rarr;</a></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    document.querySelectorAll('.zf-term-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.zf-term-tab').forEach(function (t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+        render(tab.getAttribute('data-term'));
+      });
+    });
+
+    render('indices');
+  })();
+</script>
