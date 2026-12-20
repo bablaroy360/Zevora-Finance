@@ -1,0 +1,165 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Scrolling Market Price Ticker (Right-to-Left Marquee)
+     File: /components/market-ticker.html
+     Note: Sample illustrative values until connected to a live market data API.
+     ========================================================================== -->
+
+<style>
+  .zf-mtk-wrap {
+    width: 100%;
+    background: linear-gradient(90deg, #041B2D 0%, #072B44 50%, #041B2D 100%);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 12px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 14px rgba(4, 21, 36, 0.14);
+    margin: 14px 0 6px;
+  }
+
+  .zf-mtk-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    padding: 0 14px;
+    background: linear-gradient(90deg, #05A863 0%, #048F54 100%);
+    color: #FFFFFF;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+    z-index: 3;
+    box-shadow: 6px 0 16px rgba(4, 21, 36, 0.35);
+  }
+
+  .zf-mtk-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    animation: zfPulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes zfPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  .zf-mtk-viewport {
+    flex: 1 1 auto;
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 96%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 96%, transparent 100%);
+  }
+
+  .zf-mtk-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: zfTickerScroll 36s linear infinite;
+    will-change: transform;
+  }
+
+  .zf-mtk-wrap:hover .zf-mtk-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes zfTickerScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .zf-mtk-group {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .zf-mtk-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 20px;
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: 0.82rem;
+    white-space: nowrap;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zf-mtk-sym {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 0.02em;
+  }
+
+  .zf-mtk-price {
+    color: #D2E5F0;
+    font-weight: 600;
+  }
+
+  .zf-mtk-up {
+    color: #22E58F;
+    font-weight: 700;
+    font-size: 0.78rem;
+  }
+
+  .zf-mtk-down {
+    color: #F87171;
+    font-weight: 700;
+    font-size: 0.78rem;
+  }
+
+  @media (max-width: 640px) {
+    .zf-mtk-wrap { height: 40px; border-radius: 10px; }
+    .zf-mtk-label { padding: 0 10px; font-size: 0.66rem; }
+    .zf-mtk-item { padding: 0 14px; font-size: 0.78rem; }
+    .zf-mtk-track { animation-duration: 28s; }
+  }
+</style>
+
+<div class="zf-mtk-wrap" role="region" aria-label="Market Price Ticker (Illustrative Sample Data)" title="Illustrative sample prices — hover to pause">
+  <div class="zf-mtk-label">
+    <span class="zf-mtk-dot" aria-hidden="true"></span>
+    <span>Markets</span>
+    <span style="opacity:0.8;font-size:0.62rem;">(Demo)</span>
+  </div>
+
+  <div class="zf-mtk-viewport">
+    <div class="zf-mtk-track">
+      <!-- Set 1 -->
+      <div class="zf-mtk-group">
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">S&amp;P 500</span><span class="zf-mtk-price">5,840.25</span><span class="zf-mtk-up">&#9650; +0.55%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">NASDAQ</span><span class="zf-mtk-price">19,210.80</span><span class="zf-mtk-up">&#9650; +0.78%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">DOW</span><span class="zf-mtk-price">43,620.40</span><span class="zf-mtk-up">&#9650; +0.26%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">AAPL</span><span class="zf-mtk-price">$228.50</span><span class="zf-mtk-up">&#9650; +1.12%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">MSFT</span><span class="zf-mtk-price">$418.90</span><span class="zf-mtk-down">&#9660; -0.34%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">NVDA</span><span class="zf-mtk-price">$135.40</span><span class="zf-mtk-up">&#9650; +2.05%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">GOLD</span><span class="zf-mtk-price">$2,642.10</span><span class="zf-mtk-up">&#9650; +0.42%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">BTC/USD</span><span class="zf-mtk-price">$94,250</span><span class="zf-mtk-down">&#9660; -0.68%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">EUR/USD</span><span class="zf-mtk-price">1.0540</span><span class="zf-mtk-up">&#9650; +0.18%</span></span>
+      </div>
+
+      <!-- Set 2 (Duplicate for seamless infinite loop) -->
+      <div class="zf-mtk-group" aria-hidden="true">
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">S&amp;P 500</span><span class="zf-mtk-price">5,840.25</span><span class="zf-mtk-up">&#9650; +0.55%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">NASDAQ</span><span class="zf-mtk-price">19,210.80</span><span class="zf-mtk-up">&#9650; +0.78%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">DOW</span><span class="zf-mtk-price">43,620.40</span><span class="zf-mtk-up">&#9650; +0.26%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">AAPL</span><span class="zf-mtk-price">$228.50</span><span class="zf-mtk-up">&#9650; +1.12%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">MSFT</span><span class="zf-mtk-price">$418.90</span><span class="zf-mtk-down">&#9660; -0.34%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">NVDA</span><span class="zf-mtk-price">$135.40</span><span class="zf-mtk-up">&#9650; +2.05%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">GOLD</span><span class="zf-mtk-price">$2,642.10</span><span class="zf-mtk-up">&#9650; +0.42%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">BTC/USD</span><span class="zf-mtk-price">$94,250</span><span class="zf-mtk-down">&#9660; -0.68%</span></span>
+        <span class="zf-mtk-item"><span class="zf-mtk-sym">EUR/USD</span><span class="zf-mtk-price">1.0540</span><span class="zf-mtk-up">&#9650; +0.18%</span></span>
+      </div>
+    </div>
+  </div>
+</div>
