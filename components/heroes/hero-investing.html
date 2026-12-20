@@ -1,130 +1,208 @@
-<section class="zf-bp-hero" style="--hero-img: url('/images/hero-investing.jpg');" aria-label="Investing Hero">
-  <div class="zf-bp-blur-left" aria-hidden="true"></div>
-  <div class="zf-bp-content">
-    <span class="zf-bp-badge">INVESTING &amp; WEALTH GUIDE</span>
-    <h1>Build Long-Term <span class="zf-bp-accent">Wealth.</span></h1>
-    <p>
-      Explore stock investing, real estate, dividends, and disciplined portfolio allocation built
-      for steady compounding.
-    </p>
-    <div class="zf-bp-actions">
-      <a href="/investing/stock-investing/" class="zf-bp-btn-solid">Stock Investing</a>
-      <a href="/calculators/" class="zf-bp-btn-ghost">Calculators</a>
-    </div>
-  </div>
-</section>
+<!-- ==========================================================================
+     ZevoraFinance.com — Investing Hub Hero (Unique 2K Emerald Glass Edition)
+     File: /components/heroes/hero-investing.html
+     Image: /images/hero-investing.jpg
+     ========================================================================== -->
 
 <style>
-  .zf-bp-hero {
+  .zf-inv-hero {
     position: relative;
-    min-height: 330px;
-    border-radius: 18px;
-    overflow: hidden;
-    margin-bottom: 24px;
-    display: flex;
-    align-items: center;
-    background-color: #0b192c;
-    background-image: var(--hero-img);
+    width: 100%;
+    min-height: 390px;
+    background-color: #0B2A38;
+    background-image:
+      linear-gradient(
+        92deg,
+        rgba(8, 30, 42, 0.80) 0%,
+        rgba(11, 42, 56, 0.45) 42%,
+        rgba(11, 42, 56, 0.00) 68%
+      ),
+      url('/images/hero-investing.jpg');
     background-size: cover;
     background-position: right center;
     background-repeat: no-repeat;
-    color: #ffffff;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 3px solid var(--color-emerald, #05A863);
   }
 
-  /* বাম পাশে হালকা ডার্ক + হালকা ব্লার, ডান পাশে একদম ফুল ক্লিন */
-  .zf-bp-blur-left {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      90deg,
-      rgba(7, 17, 32, 0.72) 0%,
-      rgba(7, 17, 32, 0.45) 42%,
-      rgba(7, 17, 32, 0.08) 65%,
-      rgba(7, 17, 32, 0) 100%
-    );
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 66%);
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 66%);
-    pointer-events: none;
-  }
-
-  .zf-bp-content {
+  .zf-inv-hero-inner {
+    width: 100%;
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 48px 24px;
     position: relative;
     z-index: 2;
-    max-width: 560px;
-    padding: 36px 38px;
   }
 
-  .zf-bp-badge {
-    display: inline-block;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: #10b981;
-    color: #042f2e;
-    font-size: 11px;
+  .zf-inv-hero-content {
+    max-width: 680px;
+  }
+
+  .zf-inv-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 14px;
+    border-radius: 9999px;
+    background: rgba(5, 168, 99, 0.24);
+    border: 1px solid rgba(34, 229, 143, 0.50);
+    color: #69F7B8;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.07em;
+    text-transform: uppercase;
     margin-bottom: 14px;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
   }
 
-  .zf-bp-content h1 {
-    margin: 0 0 12px;
-    font-size: clamp(28px, 3.6vw, 44px);
-    line-height: 1.12;
+  .zf-inv-title {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: clamp(2rem, 3.8vw, 3.05rem);
     font-weight: 800;
-    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    margin: 0 0 14px;
+    text-shadow: 0 2px 16px rgba(4, 21, 36, 0.35);
   }
 
-  .zf-bp-accent {
-    color: #34d399;
+  .zf-inv-title span {
+    color: #22E58F;
   }
 
-  .zf-bp-content p {
-    margin: 0 0 22px;
-    font-size: 15.5px;
+  .zf-inv-desc {
+    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.92);
+    color: #E8F3F8;
+    margin: 0 0 22px;
+    max-width: 600px;
+    text-shadow: 0 1px 10px rgba(4, 21, 36, 0.30);
   }
 
-  .zf-bp-actions {
+  .zf-inv-ctas {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+    margin-bottom: 20px;
   }
 
-  .zf-bp-btn-solid,
-  .zf-bp-btn-ghost {
+  .zf-inv-btn-primary {
     display: inline-flex;
     align-items: center;
-    padding: 10px 18px;
+    gap: 7px;
+    height: 44px;
+    padding: 0 22px;
     border-radius: 10px;
-    font-size: 14px;
+    background-color: var(--color-emerald, #05A863);
+    color: #FFFFFF !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.9rem;
     font-weight: 700;
     text-decoration: none;
+    box-shadow: 0 6px 18px rgba(5, 168, 99, 0.30);
+    transition: background-color 150ms ease, transform 150ms ease;
   }
 
-  .zf-bp-btn-solid {
-    background: #10b981;
-    color: #042f2e;
+  .zf-inv-btn-primary:hover {
+    background-color: var(--color-emerald-hover, #048F54);
+    transform: translateY(-1px);
   }
 
-  .zf-bp-btn-ghost {
+  .zf-inv-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    background: rgba(8, 30, 42, 0.45);
+    border: 1.5px solid rgba(255, 255, 255, 0.38);
+    color: #FFFFFF !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .zf-inv-btn-outline:hover {
     background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-color: #FFFFFF;
   }
 
-  @media (max-width: 760px) {
-    .zf-bp-hero {
-      min-height: 290px;
+  .zf-inv-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .zf-inv-pill {
+    padding: 5px 12px;
+    border-radius: 9999px;
+    background: rgba(8, 30, 42, 0.50);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #E2F1F8 !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .zf-inv-pill:hover {
+    border-color: #22E58F;
+    background: rgba(5, 168, 99, 0.28);
+  }
+
+  @media (max-width: 900px) {
+    .zf-inv-hero {
+      min-height: 360px;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(8, 30, 42, 0.84) 0%,
+          rgba(11, 42, 56, 0.74) 65%,
+          rgba(8, 30, 42, 0.90) 100%
+        ),
+        url('/images/hero-investing.jpg');
+      background-position: 78% center;
     }
-    .zf-bp-blur-left {
-      mask-image: linear-gradient(90deg, #000 0%, #000 72%, transparent 100%);
-      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 72%, transparent 100%);
-    }
-    .zf-bp-content {
-      padding: 26px 22px;
-    }
+    .zf-inv-hero-inner { padding: 38px 18px; }
   }
 </style>
+
+<section class="zf-inv-hero" aria-label="Investing Hub Hero">
+  <div class="zf-inv-hero-inner">
+    <div class="zf-inv-hero-content">
+      <span class="zf-inv-badge">Investing Hub &amp; Research</span>
+
+      <h1 class="zf-inv-title">
+        Smart Investing Strategies for <span>Long-Term Wealth</span>
+      </h1>
+
+      <p class="zf-inv-desc">
+        Explore practical guides on <strong>stocks, ETFs, real estate, dividends, crypto, and portfolio allocation</strong>—built to help you balance risk, fees, and compounding returns.
+      </p>
+
+      <div class="zf-inv-ctas">
+        <a href="/investing/stock-investing/" class="zf-inv-btn-primary">Start With Stocks &rarr;</a>
+        <a href="/calculators/" class="zf-inv-btn-outline">Investment Calculators</a>
+      </div>
+
+      <div class="zf-inv-pills" aria-label="Investing Sub-Categories">
+        <a href="/investing/stock-investing/" class="zf-inv-pill">Stock Investing</a>
+        <a href="/investing/real-estate-investing/" class="zf-inv-pill">Real Estate</a>
+        <a href="/investing/dividend-passive-income/" class="zf-inv-pill">Dividends</a>
+        <a href="/investing/crypto-investing/" class="zf-inv-pill">Crypto</a>
+        <a href="/investing/portfolio-allocation/" class="zf-inv-pill">Portfolio Allocation</a>
+      </div>
+    </div>
+  </div>
+</section>
