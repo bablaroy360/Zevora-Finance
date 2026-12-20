@@ -1,0 +1,170 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Wealth Building Guides (6-Card Grid)
+     File: /components/sections/wealth-guides.html
+     ========================================================================== -->
+
+<style>
+  .zf-wg-section {
+    padding: 22px 0 12px;
+  }
+  .zf-wg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .zf-wg-head-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+  .zf-wg-head h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+    white-space: nowrap;
+  }
+  .zf-wg-line {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--color-emerald, #05A863) 0%, #DCE7EC 100%);
+    opacity: 0.6;
+  }
+  .zf-wg-all {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-emerald, #05A863);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .zf-wg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .zf-wg-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 14px;
+    padding: 16px;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(4, 27, 45, 0.04);
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .zf-wg-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-emerald, #05A863);
+    box-shadow: 0 8px 20px rgba(4, 27, 45, 0.09);
+  }
+  .zf-wg-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #072B44 0%, #0A5248 100%);
+    color: #FFFFFF;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.85rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .zf-wg-body h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0 0 4px;
+    line-height: 1.28;
+  }
+  .zf-wg-card:hover .zf-wg-body h3 {
+    color: var(--color-emerald, #05A863);
+  }
+  .zf-wg-body p {
+    font-size: 0.79rem;
+    color: var(--color-text-muted, #5B7083);
+    margin: 0;
+    line-height: 1.42;
+  }
+
+  @media (max-width: 960px) {
+    .zf-wg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .zf-wg-grid { grid-template-columns: 1fr; }
+    .zf-wg-line { display: none; }
+  }
+</style>
+
+<section class="zf-wg-section" aria-label="Wealth Building Guides">
+  <div class="zf-wg-head">
+    <div class="zf-wg-head-left">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#072B44" stroke-width="2.2" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+      </svg>
+      <h2>Wealth Building Guides</h2>
+      <span class="zf-wg-line" aria-hidden="true"></span>
+    </div>
+    <a href="/guides/" class="zf-wg-all">All Guides &rarr;</a>
+  </div>
+
+  <div class="zf-wg-grid">
+    <a href="/guides/" class="zf-wg-card">
+      <span class="zf-wg-num">01</span>
+      <div class="zf-wg-body">
+        <h3>How to Start Investing</h3>
+        <p>Step-by-step basics for setting goals, accounts, and first contributions.</p>
+      </div>
+    </a>
+
+    <a href="/investing/portfolio-allocation/" class="zf-wg-card">
+      <span class="zf-wg-num">02</span>
+      <div class="zf-wg-body">
+        <h3>Building a Diversified Portfolio</h3>
+        <p>Balance stocks, bonds, real estate, and cash reserves effectively.</p>
+      </div>
+    </a>
+
+    <a href="/calculators/#compound-interest" class="zf-wg-card">
+      <span class="zf-wg-num">03</span>
+      <div class="zf-wg-body">
+        <h3>Understanding Compound Growth</h3>
+        <p>See how time, reinvested returns, and consistent deposits multiply wealth.</p>
+      </div>
+    </a>
+
+    <a href="/guides/" class="zf-wg-card">
+      <span class="zf-wg-num">04</span>
+      <div class="zf-wg-body">
+        <h3>Managing Investment Risk</h3>
+        <p>Practical rules to limit drawdowns and avoid emotional decisions.</p>
+      </div>
+    </a>
+
+    <a href="/calculators/#retirement" class="zf-wg-card">
+      <span class="zf-wg-num">05</span>
+      <div class="zf-wg-body">
+        <h3>Planning for Retirement</h3>
+        <p>Estimate future spending, savings targets, and safe withdrawal rates.</p>
+      </div>
+    </a>
+
+    <a href="/investing/dividend-passive-income/" class="zf-wg-card">
+      <span class="zf-wg-num">06</span>
+      <div class="zf-wg-body">
+        <h3>Building Long-Term Wealth</h3>
+        <p>Sustainable passive income, low fees, and disciplined rebalancing.</p>
+      </div>
+    </a>
+  </div>
+</section>
