@@ -1,0 +1,206 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Calculators Hub Hero (Unique 2K Studio Edition)
+     File: /components/heroes/hero-calculators.html
+     Image: /images/hero-calculators.jpg
+     ========================================================================== -->
+
+<style>
+  .zf-calc-hero {
+    position: relative;
+    width: 100%;
+    min-height: 390px;
+    border-radius: 16px;
+    background-color: #12262E;
+    background-image:
+      linear-gradient(
+        92deg,
+        rgba(12, 28, 36, 0.80) 0%,
+        rgba(18, 38, 46, 0.45) 42%,
+        rgba(18, 38, 46, 0.00) 70%
+      ),
+      url('/images/hero-calculators.jpg');
+    background-size: cover;
+    background-position: right bottom;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 3px solid var(--color-emerald, #05A863);
+  }
+
+  .zf-calc-hero-inner {
+    width: 100%;
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 48px 28px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .zf-calc-hero-content {
+    max-width: 670px;
+  }
+
+  .zf-calc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 14px;
+    border-radius: 9999px;
+    background: rgba(5, 168, 99, 0.22);
+    border: 1px solid rgba(34, 229, 143, 0.50);
+    color: #69F7B8;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+
+  .zf-calc-title {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: clamp(2rem, 3.8vw, 3.05rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    margin: 0 0 14px;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.34);
+  }
+
+  .zf-calc-title span {
+    color: #22E58F;
+  }
+
+  .zf-calc-desc {
+    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+    line-height: 1.6;
+    color: #E6F0F4;
+    margin: 0 0 22px;
+    max-width: 600px;
+  }
+
+  .zf-calc-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .zf-calc-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 10px;
+    background-color: var(--color-emerald, #05A863);
+    color: #FFFFFF !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(5, 168, 99, 0.30);
+    transition: background-color 150ms ease, transform 150ms ease;
+  }
+
+  .zf-calc-btn-primary:hover {
+    background-color: var(--color-emerald-hover, #048F54);
+    transform: translateY(-1px);
+  }
+
+  .zf-calc-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    background: rgba(12, 28, 36, 0.48);
+    border: 1.5px solid rgba(255, 255, 255, 0.36);
+    color: #FFFFFF !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .zf-calc-btn-outline:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #FFFFFF;
+  }
+
+  .zf-calc-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .zf-calc-pill {
+    padding: 5px 12px;
+    border-radius: 9999px;
+    background: rgba(12, 28, 36, 0.52);
+    border: 1px solid rgba(34, 229, 143, 0.28);
+    color: #E2F1F5 !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .zf-calc-pill:hover {
+    border-color: #22E58F;
+    background: rgba(5, 168, 99, 0.26);
+  }
+
+  @media (max-width: 900px) {
+    .zf-calc-hero {
+      min-height: 360px;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(12, 28, 36, 0.86) 0%,
+          rgba(18, 38, 46, 0.74) 65%,
+          rgba(12, 28, 36, 0.92) 100%
+        ),
+        url('/images/hero-calculators.jpg');
+      background-position: 78% bottom;
+    }
+    .zf-calc-hero-inner { padding: 38px 18px; }
+  }
+</style>
+
+<section class="zf-calc-hero" aria-label="Calculators Hub Hero">
+  <div class="zf-calc-hero-inner">
+    <div class="zf-calc-hero-content">
+      <span class="zf-calc-badge">Interactive Financial Toolkit</span>
+
+      <h1 class="zf-calc-title">
+        Smart Financial Calculators for <span>Clear Decisions</span>
+      </h1>
+
+      <p class="zf-calc-desc">
+        Estimate <strong>compound interest, investment returns, dividends, mortgage payments, real estate ROI, and retirement goals</strong>—with detailed breakdowns built for long-term planning.
+      </p>
+
+      <div class="zf-calc-ctas">
+        <a href="#compound-interest" class="zf-calc-btn-primary">Compound Interest &rarr;</a>
+        <a href="#investment-return" class="zf-calc-btn-outline">Investment Return</a>
+      </div>
+
+      <div class="zf-calc-pills" aria-label="Calculator Shortcuts">
+        <a href="#compound-interest" class="zf-calc-pill">Compound Interest</a>
+        <a href="#investment-return" class="zf-calc-pill">ROI Calculator</a>
+        <a href="#mortgage" class="zf-calc-pill">Mortgage</a>
+        <a href="#retirement" class="zf-calc-pill">Retirement</a>
+        <a href="#fixed-deposit" class="zf-calc-pill">Fixed Deposit / CD</a>
+      </div>
+    </div>
+  </div>
+</section>
