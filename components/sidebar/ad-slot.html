@@ -1,0 +1,55 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Sidebar Card: Advertisement Slot (AdSense-Ready)
+     File: /components/sidebar/ad-slot.html
+     Reserves 300x250 space to prevent layout shifts (CLS) on desktop & mobile.
+     ========================================================================== -->
+
+<style>
+  .zf-ad-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 3px 12px rgba(4, 27, 45, 0.04);
+    text-align: center;
+  }
+  .zf-ad-label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94A3B8;
+    margin-bottom: 8px;
+  }
+  .zf-ad-box {
+    width: 100%;
+    min-height: 250px;
+    border-radius: 12px;
+    border: 1.5px dashed #CBDCE5;
+    background-color: #F7FAFC;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    color: var(--color-text-muted, #5B7083);
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  .zf-ad-box strong {
+    color: var(--color-navy, #072B44);
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+  }
+</style>
+
+<div class="zf-ad-card" aria-label="Advertisement">
+  <span class="zf-ad-label">Advertisement</span>
+  <div class="zf-ad-box">
+    <!-- Paste your Google AdSense <ins> code or affiliate banner image inside this div -->
+    <strong>Ad Space (300 &times; 250)</strong>
+    <span>Responsive display ad or partner banner slot</span>
+  </div>
+</div>
