@@ -1,0 +1,167 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Sidebar Card: Top Investment Platforms (Affiliate-Ready)
+     File: /components/sidebar/top-platforms.html
+     Note: Replace placeholder ratings/links with verified review data & affiliate disclosures.
+     ========================================================================== -->
+
+<style>
+  .zf-plat-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(4, 27, 45, 0.05);
+  }
+  .zf-plat-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border, #DCE7EC);
+  }
+  .zf-plat-head h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+  }
+  .zf-plat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .zf-plat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 11px;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 12px;
+    background-color: #F8FBFD;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+  .zf-plat-row:hover {
+    border-color: var(--color-emerald, #05A863);
+    background-color: #FFFFFF;
+  }
+  .zf-plat-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .zf-plat-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background-color: var(--color-navy, #072B44);
+    color: #FFFFFF;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.85rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .zf-plat-info {
+    min-width: 0;
+  }
+  .zf-plat-name {
+    display: block;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .zf-plat-tag {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--color-text-muted, #5B7083);
+  }
+  .zf-plat-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background-color: var(--color-emerald, #05A863);
+    color: #FFFFFF !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 140ms ease;
+  }
+  .zf-plat-btn:hover {
+    background-color: var(--color-emerald-hover, #048F54);
+  }
+  .zf-plat-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-size: 0.72rem;
+    color: var(--color-text-muted, #5B7083);
+  }
+  .zf-plat-foot a {
+    color: var(--color-emerald, #05A863);
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>
+
+<div class="zf-plat-card">
+  <div class="zf-plat-head">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5B014" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+    </svg>
+    <h3>Top Investment Platforms</h3>
+  </div>
+
+  <div class="zf-plat-list">
+    <div class="zf-plat-row">
+      <div class="zf-plat-left">
+        <span class="zf-plat-logo" style="background:#00A0DF;">CS</span>
+        <span class="zf-plat-info">
+          <span class="zf-plat-name">Charles Schwab</span>
+          <span class="zf-plat-tag">Full-Service Broker</span>
+        </span>
+      </div>
+      <a href="/comparisons/" class="zf-plat-btn">Compare &rarr;</a>
+    </div>
+
+    <div class="zf-plat-row">
+      <div class="zf-plat-left">
+        <span class="zf-plat-logo" style="background:#05A863;">F</span>
+        <span class="zf-plat-info">
+          <span class="zf-plat-name">Fidelity</span>
+          <span class="zf-plat-tag">ETFs &amp; Retirement</span>
+        </span>
+      </div>
+      <a href="/comparisons/" class="zf-plat-btn">Compare &rarr;</a>
+    </div>
+
+    <div class="zf-plat-row">
+      <div class="zf-plat-left">
+        <span class="zf-plat-logo" style="background:#072B44;">V</span>
+        <span class="zf-plat-info">
+          <span class="zf-plat-name">Vanguard</span>
+          <span class="zf-plat-tag">Low-Cost Index Funds</span>
+        </span>
+      </div>
+      <a href="/comparisons/" class="zf-plat-btn">Compare &rarr;</a>
+    </div>
+  </div>
+
+  <div class="zf-plat-foot">
+    <span>Educational comparison</span>
+    <a href="/comparisons/">View All &rarr;</a>
+  </div>
+</div>
