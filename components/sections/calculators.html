@@ -1,115 +1,176 @@
 <!-- ==========================================================================
-     ZevoraFinance — Popular Financial Calculators Section Component
-     File: components/sections/calculators.html
+     ZevoraFinance.com — Popular Financial Calculators Band (5 White Cards)
+     File: /components/sections/calculators.html
      ========================================================================== -->
 
-<section class="section-card calculators-section" aria-labelledby="calculatorsHeading">
-  <div class="section-header">
-    <div>
-      <h2 class="section-title" id="calculatorsHeading">Popular Financial Calculators</h2>
-      <p class="section-subtitle">Estimate compounding, investment returns, mortgage payments, and retirement goals</p>
-    </div>
-    <a href="pages/calculators.html" class="section-link">All calculators →</a>
-  </div>
-
-  <div class="grid-3 calc-cards-grid">
-    <a href="pages/calculators.html#compound-interest" class="calc-card">
-      <div class="calc-card-top">
-        <span class="calc-icon" aria-hidden="true">📈</span>
-        <span class="calc-pill">Most Used</span>
-      </div>
-      <h3 class="calc-title">Compound Interest</h3>
-      <p class="calc-desc">See how regular contributions and compounding grow your money over time.</p>
-      <span class="calc-cta">Calculate now →</span>
-    </a>
-
-    <a href="pages/calculators.html#roi-calculator" class="calc-card">
-      <div class="calc-card-top">
-        <span class="calc-icon" aria-hidden="true">💹</span>
-        <span class="calc-pill">Returns</span>
-      </div>
-      <h3 class="calc-title">ROI Calculator</h3>
-      <p class="calc-desc">Measure percentage return and annualized performance on any investment.</p>
-      <span class="calc-cta">Calculate now →</span>
-    </a>
-
-    <a href="pages/calculators.html#mortgage-loan" class="calc-card">
-      <div class="calc-card-top">
-        <span class="calc-icon" aria-hidden="true">🏠</span>
-        <span class="calc-pill">Monthly Plan</span>
-      </div>
-      <h3 class="calc-title">Mortgage &amp; Loan</h3>
-      <p class="calc-desc">Break down monthly installments, total interest cost, and payoff schedules.</p>
-      <span class="calc-cta">Calculate now →</span>
-    </a>
-  </div>
-</section>
-
 <style>
-  .calc-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 18px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-border);
-    background-color: var(--color-bg-surface);
-    transition: all var(--transition-fast);
+  .zf-calc-band {
+    margin: 20px 0 12px;
+    padding: 22px 20px;
+    background: linear-gradient(180deg, #EAF4F6 0%, #EFF7F8 100%);
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 18px;
   }
-
-  .calc-card:hover {
-    border-color: var(--color-primary-light);
-    background-color: var(--color-primary-tint);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .calc-card-top {
+  .zf-calc-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
   }
-
-  .calc-icon {
-    width: 38px;
-    height: 38px;
+  .zf-calc-head-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .zf-calc-badge-icon {
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
-    background-color: var(--color-primary-soft);
-    color: var(--color-primary-dark);
+    background-color: var(--color-navy, #072B44);
+    color: #12C478;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    flex-shrink: 0;
   }
-
-  .calc-pill {
-    font-size: 11px;
+  .zf-calc-head h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+    line-height: 1.2;
+  }
+  .zf-calc-head p {
+    font-size: 0.8rem;
+    color: var(--color-text-muted, #5B7083);
+    margin: 2px 0 0;
+  }
+  .zf-calc-all {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.84rem;
     font-weight: 700;
-    color: var(--color-primary-dark);
-    background-color: var(--color-primary-tint);
-    border: 1px solid var(--color-primary-soft);
-    padding: 2px 8px;
-    border-radius: var(--radius-pill);
+    color: var(--color-emerald, #05A863);
+    text-decoration: none;
+    white-space: nowrap;
   }
+  .zf-calc-all:hover { text-decoration: underline; }
 
-  .calc-title {
-    font-size: 16px;
+  .zf-calc-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .zf-calc-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 18px 10px 14px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 14px;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(4, 27, 45, 0.04);
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .zf-calc-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-emerald, #05A863);
+    box-shadow: 0 8px 20px rgba(4, 27, 45, 0.09);
+  }
+  .zf-calc-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: var(--color-emerald-soft, #E5F6EF);
+    color: var(--color-emerald, #05A863);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .zf-calc-name {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    line-height: 1.28;
+    margin: 0 0 10px;
+    flex: 1;
+  }
+  .zf-calc-cta {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.78rem;
     font-weight: 700;
-    color: var(--color-text-main);
+    color: var(--color-emerald, #05A863);
+    white-space: nowrap;
   }
 
-  .calc-desc {
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--color-text-muted);
+  @media (max-width: 1180px) {
+    .zf-calc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-
-  .calc-cta {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--color-primary);
-    margin-top: 4px;
+  @media (max-width: 600px) {
+    .zf-calc-band { padding: 16px 14px; }
+    .zf-calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   }
 </style>
+
+<section class="zf-calc-band" aria-label="Financial Calculators">
+  <div class="zf-calc-head">
+    <div class="zf-calc-head-left">
+      <span class="zf-calc-badge-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
+      </span>
+      <div>
+        <h2>Financial Calculators</h2>
+        <p>Plan better. Invest smarter.</p>
+      </div>
+    </div>
+    <a href="/calculators/" class="zf-calc-all">View All Calculators &rarr;</a>
+  </div>
+
+  <div class="zf-calc-grid">
+    <a href="/calculators/#compound-interest" class="zf-calc-card">
+      <span class="zf-calc-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7"/><path d="M7 10c0 2.8 2.2 5 5 5s5-2.2 5-5"/><path d="M12 15c0-5 4-9 9-9 0 5-4 9-9 9Z"/><path d="M12 15c0-5-4-9-9-9 0 5 4 9 9 9Z"/></svg>
+      </span>
+      <span class="zf-calc-name">Compound Interest Calculator</span>
+      <span class="zf-calc-cta">Calculate Now &rarr;</span>
+    </a>
+
+    <a href="/calculators/#investment-return" class="zf-calc-card">
+      <span class="zf-calc-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+      </span>
+      <span class="zf-calc-name">Investment Return Calculator</span>
+      <span class="zf-calc-cta">Calculate Now &rarr;</span>
+    </a>
+
+    <a href="/calculators/#mortgage" class="zf-calc-card">
+      <span class="zf-calc-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="zf-calc-name">Mortgage Calculator</span>
+      <span class="zf-calc-cta">Calculate Now &rarr;</span>
+    </a>
+
+    <a href="/calculators/#retirement" class="zf-calc-card">
+      <span class="zf-calc-icon" style="background:#E6F2F8;color:#07689F;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </span>
+      <span class="zf-calc-name">Retirement Calculator</span>
+      <span class="zf-calc-cta">Calculate Now &rarr;</span>
+    </a>
+
+    <a href="/calculators/#portfolio-allocation" class="zf-calc-card">
+      <span class="zf-calc-icon" style="background:#E6F2F8;color:#072B44;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+      </span>
+      <span class="zf-calc-name">Portfolio Allocation Calculator</span>
+      <span class="zf-calc-cta">Calculate Now &rarr;</span>
+    </a>
+  </div>
+</section>
