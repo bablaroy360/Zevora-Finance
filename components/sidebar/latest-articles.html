@@ -1,0 +1,134 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Sidebar Card: Latest Articles
+     File: /components/sidebar/latest-articles.html
+     ========================================================================== -->
+
+<style>
+  .zf-lat-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(4, 27, 45, 0.05);
+  }
+  .zf-lat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border, #DCE7EC);
+  }
+  .zf-lat-head h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .zf-lat-head a {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--color-emerald, #05A863);
+    text-decoration: none;
+  }
+  .zf-lat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .zf-lat-list li {
+    border-bottom: 1px solid #EEF3F6;
+    padding: 10px 0;
+    margin: 0;
+  }
+  .zf-lat-list li:first-child {
+    padding-top: 2px;
+  }
+  .zf-lat-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+  }
+  .zf-lat-list a {
+    display: block;
+    text-decoration: none;
+  }
+  .zf-lat-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-emerald-hover, #048F54);
+    background-color: var(--color-emerald-soft, #E5F6EF);
+    padding: 2px 7px;
+    border-radius: 9999px;
+    margin-bottom: 4px;
+  }
+  .zf-lat-title {
+    display: block;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-navy, #072B44);
+    line-height: 1.32;
+    transition: color 140ms ease;
+  }
+  .zf-lat-list a:hover .zf-lat-title {
+    color: var(--color-emerald, #05A863);
+  }
+  .zf-lat-date {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--color-text-muted, #5B7083);
+    margin-top: 3px;
+  }
+</style>
+
+<div class="zf-lat-card">
+  <div class="zf-lat-head">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#05A863" stroke-width="2.2" aria-hidden="true">
+        <path d="M4 4h14v16H4z"/><path d="M18 8h2v12h-2"/><path d="M8 8h6M8 12h6M8 16h4"/>
+      </svg>
+      Latest Articles
+    </h3>
+    <a href="/financial-news/">All &rarr;</a>
+  </div>
+
+  <ul class="zf-lat-list">
+    <li>
+      <a href="/investing/stock-investing/">
+        <span class="zf-lat-badge">Investing</span>
+        <span class="zf-lat-title">7 Smart Investment Strategies for Long-Term Growth</span>
+        <span class="zf-lat-date">Dec 19, 2026 &middot; 8 min read</span>
+      </a>
+    </li>
+    <li>
+      <a href="/investing/real-estate-investing/">
+        <span class="zf-lat-badge">Real Estate</span>
+        <span class="zf-lat-title">Real Estate Investing Basics: Yield vs Cash Flow</span>
+        <span class="zf-lat-date">Dec 18, 2026 &middot; 10 min read</span>
+      </a>
+    </li>
+    <li>
+      <a href="/markets/gold-commodities/">
+        <span class="zf-lat-badge">Markets</span>
+        <span class="zf-lat-title">Gold &amp; Commodities: How Inflation Hedges Work</span>
+        <span class="zf-lat-date">Dec 17, 2026 &middot; 7 min read</span>
+      </a>
+    </li>
+    <li>
+      <a href="/comparisons/investing-vs-trading/">
+        <span class="zf-lat-badge">Comparison</span>
+        <span class="zf-lat-title">Investing vs Trading: Which Fits Your Goals?</span>
+        <span class="zf-lat-date">Dec 16, 2026 &middot; 9 min read</span>
+      </a>
+    </li>
+  </ul>
+</div>
