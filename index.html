@@ -6,14 +6,14 @@
   <title>ZevoraFinance — Build Wealth. Invest With Confidence.</title>
   <meta
     name="description"
-    content="Explore investment opportunities, financial calculators, market insights, platform comparisons, and wealth-building guides on ZevoraFinance."
+    content="Explore investment opportunities, financial calculators, market insights, asset comparisons, and wealth-building guides on ZevoraFinance."
   />
 
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Manrope (Headings) & Inter (Body / Financial Numbers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -23,43 +23,55 @@
   <link rel="stylesheet" href="css/layout.css" />
 </head>
 <body>
-  <!-- 1. Top Ticker / Announcement Bar Slot -->
+  <!-- 1. Top Ticker / Announcement Bar -->
   <div id="slot-top-ticker"></div>
 
-  <!-- 2. Main Navigation & Search Header Slot -->
+  <!-- 2. Main Sticky Navigation Header -->
   <div id="slot-navbar"></div>
 
-  <!-- 3. Home Hero Section Slot -->
+  <!-- 3. Home Hero Section -->
   <div id="slot-hero-home"></div>
 
-  <!-- 4. Main 2-Column Body: Content Sections + Sidebar Cards -->
+  <!-- 4. Main 2-Column Dashboard Body: Left Sections + Right Modular Sidebar -->
   <main class="page-main">
     <div class="container">
       <div class="content-sidebar-grid">
-        <!-- Left Main Content Column -->
+        <!-- Left Main Content Column (12 Sections) -->
         <div class="main-column">
           <div id="slot-section-categories"></div>
           <div id="slot-section-featured-guide"></div>
           <div id="slot-section-calculators"></div>
+          <div id="slot-section-investment-platforms"></div>
           <div id="slot-section-comparisons"></div>
+          <div id="slot-section-market-insights"></div>
+          <div id="slot-section-wealth-guides"></div>
+          <div id="slot-section-education-feature"></div>
+          <div id="slot-section-asset-classes"></div>
           <div id="slot-section-latest-articles"></div>
+          <div id="slot-section-newsletter-cta"></div>
           <div id="slot-section-faq"></div>
         </div>
 
-        <!-- Right Sidebar Column (Each card in its own file) -->
+        <!-- Right Sidebar Column (12 Separate Modular Cards) -->
         <aside class="sidebar-column" aria-label="Sidebar Widgets">
           <div id="slot-sidebar-market-overview"></div>
           <div id="slot-sidebar-newsletter"></div>
           <div id="slot-sidebar-popular-articles"></div>
+          <div id="slot-sidebar-popular-calculators"></div>
+          <div id="slot-sidebar-top-platforms"></div>
           <div id="slot-sidebar-quick-links"></div>
+          <div id="slot-sidebar-trending-topics"></div>
+          <div id="slot-sidebar-latest-articles"></div>
+          <div id="slot-sidebar-ad-slot"></div>
           <div id="slot-sidebar-promo-banner"></div>
           <div id="slot-sidebar-risk-tip"></div>
+          <div id="slot-sidebar-affiliate-disclosure"></div>
         </aside>
       </div>
     </div>
   </main>
 
-  <!-- 5. Footer Section Slot -->
+  <!-- 5. Global Footer -->
   <div id="slot-footer"></div>
 
   <!-- Component Loader & App Scripts -->
@@ -69,21 +81,40 @@
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       ZevoraLoader.loadComponents([
+        /* Header & Hero */
         { selector: "#slot-top-ticker", path: "components/top-ticker.html" },
         { selector: "#slot-navbar", path: "components/navbar.html" },
         { selector: "#slot-hero-home", path: "components/heroes/hero-home.html" },
+
+        /* Main Left Column Sections */
         { selector: "#slot-section-categories", path: "components/sections/categories.html" },
         { selector: "#slot-section-featured-guide", path: "components/sections/featured-guide.html" },
         { selector: "#slot-section-calculators", path: "components/sections/calculators.html" },
+        { selector: "#slot-section-investment-platforms", path: "components/sections/investment-platforms.html" },
         { selector: "#slot-section-comparisons", path: "components/sections/comparisons.html" },
+        { selector: "#slot-section-market-insights", path: "components/sections/market-insights.html" },
+        { selector: "#slot-section-wealth-guides", path: "components/sections/wealth-guides.html" },
+        { selector: "#slot-section-education-feature", path: "components/sections/education-feature.html" },
+        { selector: "#slot-section-asset-classes", path: "components/sections/asset-classes.html" },
         { selector: "#slot-section-latest-articles", path: "components/sections/latest-articles.html" },
+        { selector: "#slot-section-newsletter-cta", path: "components/sections/newsletter-cta.html" },
         { selector: "#slot-section-faq", path: "components/sections/faq.html" },
+
+        /* Right Sidebar Cards (Each standalone) */
         { selector: "#slot-sidebar-market-overview", path: "components/sidebar/market-overview.html" },
         { selector: "#slot-sidebar-newsletter", path: "components/sidebar/newsletter-box.html" },
         { selector: "#slot-sidebar-popular-articles", path: "components/sidebar/popular-articles.html" },
+        { selector: "#slot-sidebar-popular-calculators", path: "components/sidebar/popular-calculators.html" },
+        { selector: "#slot-sidebar-top-platforms", path: "components/sidebar/top-platforms.html" },
         { selector: "#slot-sidebar-quick-links", path: "components/sidebar/quick-links.html" },
+        { selector: "#slot-sidebar-trending-topics", path: "components/sidebar/trending-topics.html" },
+        { selector: "#slot-sidebar-latest-articles", path: "components/sidebar/latest-articles.html" },
+        { selector: "#slot-sidebar-ad-slot", path: "components/sidebar/ad-slot.html" },
         { selector: "#slot-sidebar-promo-banner", path: "components/sidebar/promo-banner.html" },
         { selector: "#slot-sidebar-risk-tip", path: "components/sidebar/risk-tip.html" },
+        { selector: "#slot-sidebar-affiliate-disclosure", path: "components/sidebar/affiliate-disclosure.html" },
+
+        /* Footer */
         { selector: "#slot-footer", path: "components/footer.html" }
       ]);
     });
