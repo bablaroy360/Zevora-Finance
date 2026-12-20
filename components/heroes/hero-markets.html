@@ -1,15 +1,205 @@
-<section class="zf-bp-hero" style="--hero-img: url('/images/hero-markets.jpg');" aria-label="Markets Hero">
-  <div class="zf-bp-blur-left" aria-hidden="true"></div>
-  <div class="zf-bp-content">
-    <span class="zf-bp-badge">GLOBAL MARKETS HUB</span>
-    <h1>Track Every <span class="zf-bp-accent">Market Move.</span></h1>
-    <p>
-      Follow stocks, indices, gold, commodities, crypto liquidity, and macro currency trends in
-      one clean view.
-    </p>
-    <div class="zf-bp-actions">
-      <a href="/markets/stocks-indices/" class="zf-bp-btn-solid">Stocks &amp; Indices</a>
-      <a href="/markets/gold-commodities/" class="zf-bp-btn-ghost">Gold &amp; Commodities</a>
+<!-- ==========================================================================
+     ZevoraFinance.com — Markets Hub Hero (Unique 2K Global Globe Edition)
+     File: /components/heroes/hero-markets.html
+     Image: /images/hero-markets.jpg
+     ========================================================================== -->
+
+<style>
+  .zf-mkt-hero {
+    position: relative;
+    width: 100%;
+    min-height: 390px;
+    border-radius: 16px;
+    background-color: #06182B;
+    background-image:
+      linear-gradient(
+        92deg,
+        rgba(4, 18, 34, 0.78) 0%,
+        rgba(6, 24, 43, 0.44) 42%,
+        rgba(6, 24, 43, 0.00) 68%
+      ),
+      url('/images/hero-markets.jpg');
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 3px solid #38BDF8;
+  }
+
+  .zf-mkt-hero-inner {
+    width: 100%;
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 48px 28px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .zf-mkt-hero-content {
+    max-width: 670px;
+  }
+
+  .zf-mkt-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 14px;
+    border-radius: 9999px;
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.50);
+    color: #7DD3FC;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+
+  .zf-mkt-title {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: clamp(2rem, 3.8vw, 3.05rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    margin: 0 0 14px;
+    text-shadow: 0 2px 16px rgba(4, 18, 34, 0.40);
+  }
+
+  .zf-mkt-title span {
+    color: #38BDF8;
+  }
+
+  .zf-mkt-desc {
+    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+    line-height: 1.6;
+    color: #E2EEF7;
+    margin: 0 0 22px;
+    max-width: 600px;
+  }
+
+  .zf-mkt-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .zf-mkt-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 10px;
+    background-color: var(--color-emerald, #05A863);
+    color: #FFFFFF !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(5, 168, 99, 0.30);
+    transition: background-color 150ms ease, transform 150ms ease;
+  }
+
+  .zf-mkt-btn-primary:hover {
+    background-color: var(--color-emerald-hover, #048F54);
+    transform: translateY(-1px);
+  }
+
+  .zf-mkt-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    background: rgba(6, 24, 43, 0.50);
+    border: 1.5px solid rgba(255, 255, 255, 0.36);
+    color: #FFFFFF !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .zf-mkt-btn-outline:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #FFFFFF;
+  }
+
+  .zf-mkt-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .zf-mkt-pill {
+    padding: 5px 12px;
+    border-radius: 9999px;
+    background: rgba(6, 24, 43, 0.52);
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    color: #E2F1F8 !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .zf-mkt-pill:hover {
+    border-color: #38BDF8;
+    background: rgba(56, 189, 248, 0.22);
+  }
+
+  @media (max-width: 900px) {
+    .zf-mkt-hero {
+      min-height: 360px;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(4, 18, 34, 0.86) 0%,
+          rgba(6, 24, 43, 0.74) 65%,
+          rgba(4, 18, 34, 0.92) 100%
+        ),
+        url('/images/hero-markets.jpg');
+      background-position: 74% center;
+    }
+    .zf-mkt-hero-inner { padding: 38px 18px; }
+  }
+</style>
+
+<section class="zf-mkt-hero" aria-label="Markets Hub Hero">
+  <div class="zf-mkt-hero-inner">
+    <div class="zf-mkt-hero-content">
+      <span class="zf-mkt-badge">Global Markets &amp; Macro Trends</span>
+
+      <h1 class="zf-mkt-title">
+        Understand Global Markets &amp; <span>Economic Trends</span>
+      </h1>
+
+      <p class="zf-mkt-desc">
+        Track education and analysis across the <strong>S&amp;P 500, Nasdaq, Dow Jones, gold, crypto markets, interest rates, and inflation</strong>—all in one clear research hub.
+      </p>
+
+      <div class="zf-mkt-ctas">
+        <a href="/markets/stocks-indices/" class="zf-mkt-btn-primary">Explore Stock Indices &rarr;</a>
+        <a href="/financial-news/" class="zf-mkt-btn-outline">Daily Market News</a>
+      </div>
+
+      <div class="zf-mkt-pills" aria-label="Markets Sub-Categories">
+        <a href="/markets/stocks-indices/" class="zf-mkt-pill">Stocks &amp; Indices</a>
+        <a href="/markets/gold-commodities/" class="zf-mkt-pill">Gold &amp; Commodities</a>
+        <a href="/markets/crypto-market/" class="zf-mkt-pill">Crypto Market</a>
+        <a href="/markets/forex-macro-trends/" class="zf-mkt-pill">Forex &amp; Macro Trends</a>
+      </div>
     </div>
   </div>
 </section>
