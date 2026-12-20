@@ -1,0 +1,137 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Market Sentiment & Pulse (Semi-Circle Gauge Card)
+     File: /components/markets/sentiment-gauge.html
+     Note: Illustrative example values until connected to a live data feed.
+     ========================================================================== -->
+
+<style>
+  .zf-sent-card {
+    background: linear-gradient(155deg, #061C2E 0%, #0A2E47 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 20px 18px 18px;
+    box-shadow: 0 8px 24px rgba(4, 21, 36, 0.18);
+    text-align: center;
+  }
+
+  .zf-sent-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .zf-sent-head h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 0;
+  }
+
+  .zf-sent-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #7DD3FC;
+    background: rgba(56, 189, 248, 0.15);
+    padding: 2px 7px;
+    border-radius: 9999px;
+  }
+
+  .zf-sent-gauge {
+    width: 100%;
+    max-width: 240px;
+    margin: 4px auto 6px;
+    display: block;
+  }
+
+  .zf-sent-score {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #22E58F;
+    margin: -6px 0 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zf-sent-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zf-sent-metric span {
+    display: block;
+    font-size: 0.66rem;
+    color: #9FB9CB;
+    margin-bottom: 2px;
+  }
+
+  .zf-sent-metric strong {
+    display: block;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+
+  .zf-sent-note {
+    margin: 10px 0 0;
+    font-size: 0.66rem;
+    color: #8BA8BC;
+  }
+</style>
+
+<div class="zf-sent-card" aria-label="Market Sentiment and Pulse (Example Data)">
+  <div class="zf-sent-head">
+    <h3>Market Sentiment &amp; Pulse</h3>
+    <span class="zf-sent-tag">Example</span>
+  </div>
+
+  <!-- Semi-Circle Gauge (72 / 100 -> needle rotated +40deg from straight up) -->
+  <svg class="zf-sent-gauge" viewBox="0 0 220 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sentiment gauge showing illustrative score 72">
+    <defs>
+      <linearGradient id="zfSentArc" x1="20" y1="110" x2="200" y2="110" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#EF4444"/>
+        <stop offset="38%" stop-color="#F59E0B"/>
+        <stop offset="72%" stop-color="#84CC16"/>
+        <stop offset="100%" stop-color="#10B981"/>
+      </linearGradient>
+    </defs>
+    <!-- Track -->
+    <path d="M24 110 A86 86 0 0 1 196 110" stroke="rgba(255,255,255,0.12)" stroke-width="16" stroke-linecap="round"/>
+    <!-- Colored Arc -->
+    <path d="M24 110 A86 86 0 0 1 196 110" stroke="url(#zfSentArc)" stroke-width="16" stroke-linecap="round"/>
+    <!-- Needle pointing to ~72% -->
+    <g transform="rotate(39.6 110 110)">
+      <line x1="110" y1="110" x2="110" y2="42" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <circle cx="110" cy="110" r="8" fill="#FFFFFF"/>
+    <circle cx="110" cy="110" r="4" fill="#061C2E"/>
+  </svg>
+
+  <div class="zf-sent-score">72 &middot; Greed</div>
+
+  <div class="zf-sent-metrics">
+    <div class="zf-sent-metric">
+      <span>Volume</span>
+      <strong>79.2B</strong>
+    </div>
+    <div class="zf-sent-metric">
+      <span>Put/Call</span>
+      <strong>0.75</strong>
+    </div>
+    <div class="zf-sent-metric">
+      <span>VIX</span>
+      <strong>14.28</strong>
+    </div>
+  </div>
+
+  <p class="zf-sent-note">Illustrative preview only — connect a live sentiment API for real-time readings.</p>
+</div>
