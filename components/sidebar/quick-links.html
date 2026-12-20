@@ -1,103 +1,145 @@
 <!-- ==========================================================================
-     ZevoraFinance — Sidebar Quick Links Card Component
-     File: components/sidebar/quick-links.html
+     ZevoraFinance.com — Sidebar Card: Quick Links
+     File: /components/sidebar/quick-links.html
      ========================================================================== -->
 
-<section class="section-card sidebar-quick-links-card" aria-labelledby="sidebarQuickLinksHeading">
-  <div class="sidebar-card-head">
-    <h2 class="sidebar-card-title" id="sidebarQuickLinksHeading">Quick Tools &amp; Links</h2>
-  </div>
-
-  <nav aria-label="Quick Links">
-    <ul class="quick-links-list">
-      <li>
-        <a href="pages/calculators.html#compound-interest" class="quick-link-item">
-          <span class="quick-link-icon" aria-hidden="true">🧮</span>
-          <span class="quick-link-text">Compound Interest Calculator</span>
-          <span class="quick-link-arrow" aria-hidden="true">→</span>
-        </a>
-      </li>
-
-      <li>
-        <a href="pages/calculators.html#roi-calculator" class="quick-link-item">
-          <span class="quick-link-icon" aria-hidden="true">💹</span>
-          <span class="quick-link-text">ROI Calculator</span>
-          <span class="quick-link-arrow" aria-hidden="true">→</span>
-        </a>
-      </li>
-
-      <li>
-        <a href="pages/comparisons.html#stocks-vs-real-estate" class="quick-link-item">
-          <span class="quick-link-icon" aria-hidden="true">⚖️</span>
-          <span class="quick-link-text">Stocks vs Real Estate</span>
-          <span class="quick-link-arrow" aria-hidden="true">→</span>
-        </a>
-      </li>
-
-      <li>
-        <a href="pages/platforms.html#stock-brokers" class="quick-link-item">
-          <span class="quick-link-icon" aria-hidden="true">🏦</span>
-          <span class="quick-link-text">Compare Stock Brokers</span>
-          <span class="quick-link-arrow" aria-hidden="true">→</span>
-        </a>
-      </li>
-
-      <li>
-        <a href="pages/financial-news.html" class="quick-link-item">
-          <span class="quick-link-icon" aria-hidden="true">📰</span>
-          <span class="quick-link-text">Daily Financial News</span>
-          <span class="quick-link-arrow" aria-hidden="true">→</span>
-        </a>
-      </li>
-    </ul>
-  </nav>
-</section>
-
 <style>
-  .quick-links-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 8px;
+  .zf-ql-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(4, 27, 45, 0.05);
   }
-
-  .quick-link-item {
+  .zf-ql-head {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 9px 11px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-border);
-    background-color: var(--color-bg-subtle);
-    color: var(--color-text-main);
-    font-size: 13px;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border, #DCE7EC);
+  }
+  .zf-ql-head h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+  }
+  .zf-ql-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .zf-ql-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 0.88rem;
     font-weight: 600;
-    transition: all var(--transition-fast);
+    color: var(--color-navy, #072B44);
+    text-decoration: none;
+    transition: background-color 140ms ease, color 140ms ease, padding-left 140ms ease;
   }
-
-  .quick-link-item:hover {
-    background-color: var(--color-primary-tint);
-    border-color: var(--color-primary-light);
-    color: var(--color-primary-dark);
+  .zf-ql-list a:hover {
+    background-color: var(--color-tint-soft, #F0F7F9);
+    color: var(--color-emerald, #05A863);
+    padding-left: 13px;
   }
-
-  .quick-link-icon {
-    font-size: 15px;
+  .zf-ql-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .zf-ql-icon {
+    width: 17px;
+    height: 17px;
+    color: var(--color-emerald, #05A863);
     flex-shrink: 0;
   }
-
-  .quick-link-text {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .quick-link-arrow {
-    color: var(--color-primary);
-    font-weight: 700;
-    transition: transform var(--transition-fast);
-  }
-
-  .quick-link-item:hover .quick-link-arrow {
-    transform: translateX(3px);
+  .zf-ql-arrow {
+    font-size: 0.82rem;
+    color: #94A3B8;
   }
 </style>
+
+<div class="zf-ql-card">
+  <div class="zf-ql-head">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#05A863" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/>
+      <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>
+    </svg>
+    <h3>Quick Links</h3>
+  </div>
+
+  <ul class="zf-ql-list">
+    <li>
+      <a href="/guides/">
+        <span class="zf-ql-left">
+          <svg class="zf-ql-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+          Investment Guides
+        </span>
+        <span class="zf-ql-arrow">&rsaquo;</span>
+      </a>
+    </li>
+    <li>
+      <a href="/markets/">
+        <span class="zf-ql-left">
+          <svg class="zf-ql-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>
+          Market Insights
+        </span>
+        <span class="zf-ql-arrow">&rsaquo;</span>
+      </a>
+    </li>
+    <li>
+      <a href="/calculators/">
+        <span class="zf-ql-left">
+          <svg class="zf-ql-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
+          Financial Calculators
+        </span>
+        <span class="zf-ql-arrow">&rsaquo;</span>
+      </a>
+    </li>
+    <li>
+      <a href="/comparisons/">
+        <span class="zf-ql-left">
+          <svg class="zf-ql-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+          Comparisons
+        </span>
+        <span class="zf-ql-arrow">&rsaquo;</span>
+      </a>
+    </li>
+    <li>
+      <a href="/financial-news/">
+        <span class="zf-ql-left">
+          <svg class="zf-ql-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h14v16H4z"/><path d="M18 8h2v12h-2"/><path d="M8 8h6M8 12h6"/></svg>
+          Financial News
+        </span>
+        <span class="zf-ql-arrow">&rsaquo;</span>
+      </a>
+    </li>
+    <li>
+      <a href="/about/">
+        <span class="zf-ql-left">
+          <svg class="zf-ql-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          About Zevora
+        </span>
+        <span class="zf-ql-arrow">&rsaquo;</span>
+      </a>
+    </li>
+    <li>
+      <a href="/contact/">
+        <span class="zf-ql-left">
+          <svg class="zf-ql-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          Contact Us
+        </span>
+        <span class="zf-ql-arrow">&rsaquo;</span>
+      </a>
+    </li>
+  </ul>
+</div>
