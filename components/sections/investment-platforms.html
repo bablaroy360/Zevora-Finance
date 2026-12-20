@@ -1,0 +1,250 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Top Investment Platforms (Affiliate-Ready Section)
+     File: /components/sections/investment-platforms.html
+     Note: Verify current fees, features & disclosures before adding affiliate URLs.
+     ========================================================================== -->
+
+<style>
+  .zf-ip-section {
+    padding: 22px 0 12px;
+  }
+  .zf-ip-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .zf-ip-head-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+  .zf-ip-head h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+    white-space: nowrap;
+  }
+  .zf-ip-line {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--color-gold, #F5B014) 0%, #DCE7EC 100%);
+    opacity: 0.7;
+  }
+  .zf-ip-all {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-emerald, #05A863);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .zf-ip-all:hover { text-decoration: underline; }
+
+  .zf-ip-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .zf-ip-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 15px;
+    padding: 18px 16px;
+    box-shadow: 0 3px 10px rgba(4, 27, 45, 0.04);
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .zf-ip-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-emerald, #05A863);
+    box-shadow: 0 8px 22px rgba(4, 27, 45, 0.09);
+  }
+  .zf-ip-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .zf-ip-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--color-navy, #072B44);
+    color: #FFFFFF;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.92rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .zf-ip-name {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    line-height: 1.2;
+  }
+  .zf-ip-cat {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-emerald-hover, #048F54);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .zf-ip-desc {
+    font-size: 0.82rem;
+    color: var(--color-text-muted, #5B7083);
+    line-height: 1.45;
+    margin: 0 0 12px;
+    flex: 1;
+  }
+  .zf-ip-features {
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.78rem;
+    color: var(--color-text, #1E3345);
+  }
+  .zf-ip-features li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+  }
+  .zf-ip-features li::before {
+    content: '✓';
+    color: var(--color-emerald, #05A863);
+    font-weight: 800;
+  }
+  .zf-ip-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    border-radius: 9px;
+    background-color: var(--color-emerald, #05A863);
+    color: #FFFFFF !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 140ms ease;
+  }
+  .zf-ip-btn:hover {
+    background-color: var(--color-emerald-hover, #048F54);
+  }
+  .zf-ip-note {
+    margin: 10px 0 0;
+    font-size: 0.72rem;
+    color: var(--color-text-muted, #5B7083);
+    text-align: right;
+  }
+  .zf-ip-note a {
+    color: var(--color-emerald, #05A863);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  @media (max-width: 1120px) {
+    .zf-ip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .zf-ip-grid { grid-template-columns: 1fr; }
+    .zf-ip-line { display: none; }
+    .zf-ip-note { text-align: left; }
+  }
+</style>
+
+<section class="zf-ip-section" aria-label="Top Investment Platforms">
+  <div class="zf-ip-head">
+    <div class="zf-ip-head-left">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5B014" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+      </svg>
+      <h2>Top Investment Platforms</h2>
+      <span class="zf-ip-line" aria-hidden="true"></span>
+    </div>
+    <a href="/comparisons/" class="zf-ip-all">Compare All &rarr;</a>
+  </div>
+
+  <div class="zf-ip-grid">
+    <article class="zf-ip-card">
+      <div class="zf-ip-top">
+        <span class="zf-ip-logo" style="background:#00A0DF;">CS</span>
+        <div>
+          <div class="zf-ip-name">Charles Schwab</div>
+          <div class="zf-ip-cat">Stock Broker</div>
+        </div>
+      </div>
+      <p class="zf-ip-desc">Established full-service brokerage suitable for long-term investors and research-driven accounts.</p>
+      <ul class="zf-ip-features">
+        <li>Stocks, ETFs &amp; retirement accounts</li>
+        <li>In-depth research &amp; tools</li>
+      </ul>
+      <a href="/comparisons/" class="zf-ip-btn">Read Review &rarr;</a>
+    </article>
+
+    <article class="zf-ip-card">
+      <div class="zf-ip-top">
+        <span class="zf-ip-logo" style="background:#05A863;">F</span>
+        <div>
+          <div class="zf-ip-name">Fidelity</div>
+          <div class="zf-ip-cat">ETFs &amp; Retirement</div>
+        </div>
+      </div>
+      <p class="zf-ip-desc">Widely used investment platform covering index funds, IRAs, and everyday brokerage needs.</p>
+      <ul class="zf-ip-features">
+        <li>Broad index fund lineup</li>
+        <li>Strong beginner education</li>
+      </ul>
+      <a href="/comparisons/" class="zf-ip-btn">Read Review &rarr;</a>
+    </article>
+
+    <article class="zf-ip-card">
+      <div class="zf-ip-top">
+        <span class="zf-ip-logo" style="background:#072B44;">V</span>
+        <div>
+          <div class="zf-ip-name">Vanguard</div>
+          <div class="zf-ip-cat">Index Investing</div>
+        </div>
+      </div>
+      <p class="zf-ip-desc">Known for low-cost index funds and ETFs focused on long-term buy-and-hold wealth building.</p>
+      <ul class="zf-ip-features">
+        <li>Passive index &amp; ETF focus</li>
+        <li>Retirement planning tools</li>
+      </ul>
+      <a href="/comparisons/" class="zf-ip-btn">Read Review &rarr;</a>
+    </article>
+
+    <article class="zf-ip-card">
+      <div class="zf-ip-top">
+        <span class="zf-ip-logo" style="background:#1E293B;">RH</span>
+        <div>
+          <div class="zf-ip-name">Robinhood</div>
+          <div class="zf-ip-cat">Investing App</div>
+        </div>
+      </div>
+      <p class="zf-ip-desc">Mobile-first brokerage app designed for simple account setup and accessible investing.</p>
+      <ul class="zf-ip-features">
+        <li>Clean mobile interface</li>
+        <li>Stocks, ETFs &amp; crypto access</li>
+      </ul>
+      <a href="/comparisons/" class="zf-ip-btn">Read Review &rarr;</a>
+    </article>
+  </div>
+
+  <p class="zf-ip-note">Educational overview — verify current fees and terms directly on each provider's site. <a href="/affiliate-disclosure/">Affiliate Disclosure</a></p>
+</section>
