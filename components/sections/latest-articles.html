@@ -1,160 +1,187 @@
 <!-- ==========================================================================
-     ZevoraFinance — Latest Articles Section Component
-     File: components/sections/latest-articles.html
+     ZevoraFinance.com — Latest Investment Articles (3-Card Grid)
+     File: /components/sections/latest-articles.html
      ========================================================================== -->
 
-<section class="section-card latest-articles-section" aria-labelledby="latestArticlesHeading">
-  <div class="section-header">
-    <div>
-      <h2 class="section-title" id="latestArticlesHeading">Latest Articles &amp; Insights</h2>
-      <p class="section-subtitle">Fresh guides, market breakdowns, and comparison notes updated regularly</p>
-    </div>
-    <a href="pages/financial-news.html" class="section-link">View all →</a>
-  </div>
-
-  <div class="latest-articles-list" id="latestArticlesList" data-placement="latest">
-    <article class="latest-article-item">
-      <div class="latest-article-thumb" aria-hidden="true">📈</div>
-      <div class="latest-article-content">
-        <div class="latest-article-meta">
-          <span class="latest-cat">Investing</span>
-          <span>•</span>
-          <time datetime="2026-12-17">Dec 17, 2026</time>
-          <span>•</span>
-          <span>6 min read</span>
-        </div>
-        <h3 class="latest-article-title">
-          <a href="article.html?id=how-to-build-a-balanced-investment-portfolio">
-            How to Build a Balanced Investment Portfolio for Long-Term Growth
-          </a>
-        </h3>
-        <p class="latest-article-excerpt">
-          Practical steps to diversify across asset classes and manage portfolio risk without overcomplicating your plan.
-        </p>
-      </div>
-    </article>
-
-    <article class="latest-article-item">
-      <div class="latest-article-thumb" aria-hidden="true">⚖️</div>
-      <div class="latest-article-content">
-        <div class="latest-article-meta">
-          <span class="latest-cat">Comparisons</span>
-          <span>•</span>
-          <time datetime="2026-12-16">Dec 16, 2026</time>
-          <span>•</span>
-          <span>7 min read</span>
-        </div>
-        <h3 class="latest-article-title">
-          <a href="article.html?id=stocks-vs-real-estate-2026">
-            Stocks vs Real Estate: Which Fits Your Financial Goals Better?
-          </a>
-        </h3>
-        <p class="latest-article-excerpt">
-          A side-by-side look at returns, liquidity, upkeep costs, and suitability for beginners and experienced investors.
-        </p>
-      </div>
-    </article>
-
-    <article class="latest-article-item">
-      <div class="latest-article-thumb" aria-hidden="true">🧮</div>
-      <div class="latest-article-content">
-        <div class="latest-article-meta">
-          <span class="latest-cat">Guides</span>
-          <span>•</span>
-          <time datetime="2026-12-15">Dec 15, 2026</time>
-          <span>•</span>
-          <span>5 min read</span>
-        </div>
-        <h3 class="latest-article-title">
-          <a href="article.html?id=compound-interest-explained">
-            Compound Interest Explained: How Small Monthly Habits Multiply
-          </a>
-        </h3>
-        <p class="latest-article-excerpt">
-          See how time in the market and consistent monthly deposits turn modest savings into meaningful wealth.
-        </p>
-      </div>
-    </article>
-  </div>
-</section>
-
 <style>
-  .latest-articles-list {
+  .zf-news-section {
+    padding: 22px 0 12px;
+  }
+  .zf-news-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .zf-news-head-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+  .zf-news-head h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+    white-space: nowrap;
+  }
+  .zf-news-line {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--color-emerald, #05A863) 0%, #DCE7EC 100%);
+    opacity: 0.6;
+  }
+  .zf-news-all {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-emerald, #05A863);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .zf-news-all:hover { text-decoration: underline; }
+
+  .zf-news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .zf-news-card {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(4, 27, 45, 0.04);
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
   }
-
-  .latest-article-item {
-    display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 16px;
-    align-items: start;
-    padding: 14px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-border);
-    background-color: var(--color-bg-subtle);
-    transition: all var(--transition-fast);
+  .zf-news-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-emerald, #05A863);
+    box-shadow: 0 8px 22px rgba(4, 27, 45, 0.09);
   }
-
-  .latest-article-item:hover {
-    background-color: var(--color-primary-tint);
-    border-color: var(--color-primary-light);
+  .zf-news-media {
+    position: relative;
+    height: 140px;
+    background: linear-gradient(135deg, #072B44 0%, #05A863 100%);
+    overflow: hidden;
   }
-
-  .latest-article-thumb {
-    width: 76px;
-    height: 76px;
-    border-radius: var(--radius-md);
-    background: linear-gradient(135deg, var(--color-primary-soft), var(--color-primary-tint));
-    border: 1px solid var(--color-primary-soft);
+  .zf-news-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .zf-news-cat {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background-color: var(--color-emerald, #05A863);
+    color: #FFFFFF;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .zf-news-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 14px 15px 14px;
+  }
+  .zf-news-body h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    line-height: 1.32;
+    margin: 0 0 12px;
+    flex: 1;
+  }
+  .zf-news-card:hover .zf-news-body h3 {
+    color: var(--color-emerald, #05A863);
+  }
+  .zf-news-meta {
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 28px;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.74rem;
+    color: var(--color-text-muted, #5B7083);
+    padding-top: 10px;
+    border-top: 1px solid #EEF3F6;
   }
 
-  .latest-article-meta {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex-wrap: wrap;
-    font-size: var(--font-size-xs);
-    color: var(--color-text-subtle);
-    margin-bottom: 5px;
+  @media (max-width: 820px) {
+    .zf-news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .zf-news-line { display: none; }
   }
-
-  .latest-cat {
-    font-weight: 700;
-    color: var(--color-primary-dark);
-  }
-
-  .latest-article-title {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--color-text-main);
-    line-height: 1.35;
-    margin-bottom: 5px;
-  }
-
-  .latest-article-title a:hover {
-    color: var(--color-primary);
-  }
-
-  .latest-article-excerpt {
-    font-size: 13px;
-    color: var(--color-text-muted);
-    line-height: 1.55;
-  }
-
-  @media (max-width: 560px) {
-    .latest-article-item {
-      grid-template-columns: 1fr;
-    }
-
-    .latest-article-thumb {
-      width: 100%;
-      height: 110px;
-    }
+  @media (max-width: 540px) {
+    .zf-news-grid { grid-template-columns: 1fr; }
   }
 </style>
+
+<section class="zf-news-section" aria-label="Latest Investment Articles">
+  <div class="zf-news-head">
+    <div class="zf-news-head-left">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#072B44" stroke-width="2.2" aria-hidden="true">
+        <path d="M4 4h14v16H4z"/><path d="M18 8h2v12h-2"/><path d="M8 8h6M8 12h6M8 16h4"/>
+      </svg>
+      <h2>Latest Investment Articles</h2>
+      <span class="zf-news-line" aria-hidden="true"></span>
+    </div>
+    <a href="/financial-news/" class="zf-news-all">View All Articles &rarr;</a>
+  </div>
+
+  <div class="zf-news-grid">
+    <a href="/investing/stock-investing/" class="zf-news-card">
+      <div class="zf-news-media">
+        <img src="/images/article-investing.jpg" alt="7 Smart Investment Strategies" onerror="this.style.display='none'">
+        <span class="zf-news-cat">Investing</span>
+      </div>
+      <div class="zf-news-body">
+        <h3>7 Smart Investment Strategies for Long-Term Growth</h3>
+        <div class="zf-news-meta">
+          <span>Dec 14, 2026</span>
+          <span>8 min read</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="/investing/real-estate-investing/" class="zf-news-card">
+      <div class="zf-news-media" style="background:linear-gradient(135deg,#041B2D 0%,#0C6B8A 100%);">
+        <img src="/images/article-real-estate.jpg" alt="Real Estate Investment Tips" onerror="this.style.display='none'">
+        <span class="zf-news-cat" style="background:#0C6B8A;">Real Estate</span>
+      </div>
+      <div class="zf-news-body">
+        <h3>Real Estate Investment Tips for 2026</h3>
+        <div class="zf-news-meta">
+          <span>Dec 13, 2026</span>
+          <span>10 min read</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="/investing/crypto-investing/" class="zf-news-card">
+      <div class="zf-news-media" style="background:linear-gradient(135deg,#072B44 0%,#C6A66B 100%);">
+        <img src="/images/article-crypto.jpg" alt="Crypto Investment Trends" onerror="this.style.display='none'">
+        <span class="zf-news-cat" style="background:#B7791F;">Crypto</span>
+      </div>
+      <div class="zf-news-body">
+        <h3>Crypto Investment: Key Trends to Watch</h3>
+        <div class="zf-news-meta">
+          <span>Dec 12, 2026</span>
+          <span>9 min read</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
