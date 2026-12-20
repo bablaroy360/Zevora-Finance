@@ -18,21 +18,21 @@
   />
 
   <!-- Core Stylesheets -->
-  <link rel="stylesheet" href="css/variables.css" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
 </head>
 <body>
-  <!-- 1. Top Ticker / Announcement Bar -->
+  <!-- 1. Slim Dark Top Utility Bar -->
   <div id="slot-top-ticker"></div>
 
-  <!-- 2. Main Sticky Navigation Header -->
+  <!-- 2. Main Sticky White Navigation Header -->
   <div id="slot-navbar"></div>
 
-  <!-- 3. Home Hero Section -->
-<!-- 3. Home Hero Section -->
+  <!-- 3. Home Hero + Scrolling Market Ticker (Aligned with Page Side Gaps) -->
   <div class="container" style="margin-top: 14px;">
     <div id="slot-hero-home"></div>
+    <div id="slot-market-ticker"></div>
   </div>
 
   <!-- 4. Main 2-Column Dashboard Body: Left Sections + Right Modular Sidebar -->
@@ -78,47 +78,48 @@
   <div id="slot-footer"></div>
 
   <!-- Component Loader & App Scripts -->
-  <script src="js/loader.js"></script>
-  <script src="js/articles-renderer.js"></script>
-  <script src="js/app.js"></script>
+  <script src="/js/loader.js"></script>
+  <script src="/js/articles-renderer.js"></script>
+  <script src="/js/app.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       ZevoraLoader.loadComponents([
-        /* Header & Hero */
-        { selector: "#slot-top-ticker", path: "components/top-ticker.html" },
-        { selector: "#slot-navbar", path: "components/navbar.html" },
-        { selector: "#slot-hero-home", path: "components/heroes/hero-home.html" },
+        /* Header, Hero & Market Ticker */
+        { selector: "#slot-top-ticker", path: "/components/top-ticker.html" },
+        { selector: "#slot-navbar", path: "/components/navbar.html" },
+        { selector: "#slot-hero-home", path: "/components/heroes/hero-home.html" },
+        { selector: "#slot-market-ticker", path: "/components/market-ticker.html" },
 
         /* Main Left Column Sections */
-        { selector: "#slot-section-categories", path: "components/sections/categories.html" },
-        { selector: "#slot-section-featured-guide", path: "components/sections/featured-guide.html" },
-        { selector: "#slot-section-calculators", path: "components/sections/calculators.html" },
-        { selector: "#slot-section-investment-platforms", path: "components/sections/investment-platforms.html" },
-        { selector: "#slot-section-comparisons", path: "components/sections/comparisons.html" },
-        { selector: "#slot-section-market-insights", path: "components/sections/market-insights.html" },
-        { selector: "#slot-section-wealth-guides", path: "components/sections/wealth-guides.html" },
-        { selector: "#slot-section-education-feature", path: "components/sections/education-feature.html" },
-        { selector: "#slot-section-asset-classes", path: "components/sections/asset-classes.html" },
-        { selector: "#slot-section-latest-articles", path: "components/sections/latest-articles.html" },
-        { selector: "#slot-section-newsletter-cta", path: "components/sections/newsletter-cta.html" },
-        { selector: "#slot-section-faq", path: "components/sections/faq.html" },
+        { selector: "#slot-section-categories", path: "/components/sections/categories.html" },
+        { selector: "#slot-section-featured-guide", path: "/components/sections/featured-guide.html" },
+        { selector: "#slot-section-calculators", path: "/components/sections/calculators.html" },
+        { selector: "#slot-section-investment-platforms", path: "/components/sections/investment-platforms.html" },
+        { selector: "#slot-section-comparisons", path: "/components/sections/comparisons.html" },
+        { selector: "#slot-section-market-insights", path: "/components/sections/market-insights.html" },
+        { selector: "#slot-section-wealth-guides", path: "/components/sections/wealth-guides.html" },
+        { selector: "#slot-section-education-feature", path: "/components/sections/education-feature.html" },
+        { selector: "#slot-section-asset-classes", path: "/components/sections/asset-classes.html" },
+        { selector: "#slot-section-latest-articles", path: "/components/sections/latest-articles.html" },
+        { selector: "#slot-section-newsletter-cta", path: "/components/sections/newsletter-cta.html" },
+        { selector: "#slot-section-faq", path: "/components/sections/faq.html" },
 
         /* Right Sidebar Cards (Each standalone) */
-        { selector: "#slot-sidebar-market-overview", path: "components/sidebar/market-overview.html" },
-        { selector: "#slot-sidebar-newsletter", path: "components/sidebar/newsletter-box.html" },
-        { selector: "#slot-sidebar-popular-articles", path: "components/sidebar/popular-articles.html" },
-        { selector: "#slot-sidebar-popular-calculators", path: "components/sidebar/popular-calculators.html" },
-        { selector: "#slot-sidebar-top-platforms", path: "components/sidebar/top-platforms.html" },
-        { selector: "#slot-sidebar-quick-links", path: "components/sidebar/quick-links.html" },
-        { selector: "#slot-sidebar-trending-topics", path: "components/sidebar/trending-topics.html" },
-        { selector: "#slot-sidebar-latest-articles", path: "components/sidebar/latest-articles.html" },
-        { selector: "#slot-sidebar-ad-slot", path: "components/sidebar/ad-slot.html" },
-        { selector: "#slot-sidebar-promo-banner", path: "components/sidebar/promo-banner.html" },
-        { selector: "#slot-sidebar-risk-tip", path: "components/sidebar/risk-tip.html" },
-        { selector: "#slot-sidebar-affiliate-disclosure", path: "components/sidebar/affiliate-disclosure.html" },
+        { selector: "#slot-sidebar-market-overview", path: "/components/sidebar/market-overview.html" },
+        { selector: "#slot-sidebar-newsletter", path: "/components/sidebar/newsletter-box.html" },
+        { selector: "#slot-sidebar-popular-articles", path: "/components/sidebar/popular-articles.html" },
+        { selector: "#slot-sidebar-popular-calculators", path: "/components/sidebar/popular-calculators.html" },
+        { selector: "#slot-sidebar-top-platforms", path: "/components/sidebar/top-platforms.html" },
+        { selector: "#slot-sidebar-quick-links", path: "/components/sidebar/quick-links.html" },
+        { selector: "#slot-sidebar-trending-topics", path: "/components/sidebar/trending-topics.html" },
+        { selector: "#slot-sidebar-latest-articles", path: "/components/sidebar/latest-articles.html" },
+        { selector: "#slot-sidebar-ad-slot", path: "/components/sidebar/ad-slot.html" },
+        { selector: "#slot-sidebar-promo-banner", path: "/components/sidebar/promo-banner.html" },
+        { selector: "#slot-sidebar-risk-tip", path: "/components/sidebar/risk-tip.html" },
+        { selector: "#slot-sidebar-affiliate-disclosure", path: "/components/sidebar/affiliate-disclosure.html" },
 
         /* Footer */
-        { selector: "#slot-footer", path: "components/footer.html" }
+        { selector: "#slot-footer", path: "/components/footer.html" }
       ]);
     });
   </script>
