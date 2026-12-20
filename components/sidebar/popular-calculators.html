@@ -1,0 +1,147 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Sidebar Card: Popular Calculators Quick List
+     File: /components/sidebar/popular-calculators.html
+     ========================================================================== -->
+
+<style>
+  .zf-sc-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(4, 27, 45, 0.05);
+  }
+  .zf-sc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border, #DCE7EC);
+  }
+  .zf-sc-head h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .zf-sc-head a {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--color-emerald, #05A863);
+    text-decoration: none;
+  }
+  .zf-sc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .zf-sc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background-color: #F6FAFC;
+    border: 1px solid var(--color-border, #DCE7EC);
+    text-decoration: none;
+    transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+  }
+  .zf-sc-item:hover {
+    background-color: #FFFFFF;
+    border-color: var(--color-emerald, #05A863);
+    transform: translateX(2px);
+  }
+  .zf-sc-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: var(--color-emerald-soft, #E5F6EF);
+    color: var(--color-emerald, #05A863);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .zf-sc-name {
+    display: block;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-navy, #072B44);
+    line-height: 1.25;
+  }
+  .zf-sc-sub {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--color-text-muted, #5B7083);
+  }
+</style>
+
+<div class="zf-sc-card">
+  <div class="zf-sc-head">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#05A863" stroke-width="2.2" aria-hidden="true">
+        <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/>
+      </svg>
+      Popular Calculators
+    </h3>
+    <a href="/calculators/">All &rarr;</a>
+  </div>
+
+  <div class="zf-sc-list">
+    <a href="/calculators/#compound-interest" class="zf-sc-item">
+      <span class="zf-sc-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+      </span>
+      <span>
+        <span class="zf-sc-name">Compound Interest</span>
+        <span class="zf-sc-sub">Long-term growth projection</span>
+      </span>
+    </a>
+
+    <a href="/calculators/#investment-return" class="zf-sc-item">
+      <span class="zf-sc-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </span>
+      <span>
+        <span class="zf-sc-name">Investment Return (ROI)</span>
+        <span class="zf-sc-sub">Total &amp; annualized return</span>
+      </span>
+    </a>
+
+    <a href="/calculators/#mortgage" class="zf-sc-item">
+      <span class="zf-sc-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      </span>
+      <span>
+        <span class="zf-sc-name">Mortgage Calculator</span>
+        <span class="zf-sc-sub">Monthly payment &amp; interest</span>
+      </span>
+    </a>
+
+    <a href="/calculators/#retirement" class="zf-sc-item">
+      <span class="zf-sc-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </span>
+      <span>
+        <span class="zf-sc-name">Retirement Calculator</span>
+        <span class="zf-sc-sub">Target nest egg &amp; income</span>
+      </span>
+    </a>
+
+    <a href="/calculators/#fixed-deposit" class="zf-sc-item">
+      <span class="zf-sc-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </span>
+      <span>
+        <span class="zf-sc-name">Fixed Deposit / CD</span>
+        <span class="zf-sc-sub">Monthly payout &amp; maturity</span>
+      </span>
+    </a>
+  </div>
+</div>
