@@ -1,12 +1,12 @@
 /* ==========================================================================
-   ZevoraFinance.com — Page Layouts, Grids, Sidebars & Responsive Shell
+   ZevoraFinance.com — Complete Page Layouts, Grids & Wider 360px Sidebar
    Depends on: /css/variables.css, /css/base.css
    ========================================================================== */
 
 /* Global Container */
 .container {
   width: 100%;
-  max-width: var(--container-max);
+  max-width: 1340px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -95,9 +95,7 @@
 }
 
 @media (max-width: 1024px) {
-  .grid-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .grid-4,
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -145,19 +143,47 @@
   font-weight: 600;
 }
 
-/* Main + Sidebar Two-Column Layout (Hub, Category, Guide & Article Pages) */
+/* Main 2-Column Dashboard Grid (index.html & category hubs — Wider 360px Sidebar) */
+.page-main {
+  padding: 20px 0 48px;
+}
+
+.content-sidebar-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.main-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: calc(var(--header-height, 76px) + 18px);
+}
+
+/* Alternate Two-Column Layouts (Hub, Article & Calculator Pages) */
 .page-layout,
 .article-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
-  gap: var(--layout-gap);
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
   align-items: start;
   padding: 36px 0 56px;
 }
 
-/* Article Main Body (Blueprint: 760–800px) */
+/* Article Main Body */
 .article-main {
-  max-width: var(--article-max);
+  max-width: var(--article-max, 800px);
   width: 100%;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -208,13 +234,12 @@
   object-fit: cover;
 }
 
-/* Calculator Two-Column Layout (Blueprint: 850–900px + 280–300px sidebar) */
+/* Calculator Two-Column Layout */
 .calculator-layout {
   display: grid;
-  grid-template-columns: minmax(0, var(--calculator-max)) var(--sidebar-width);
-  gap: 28px;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
   align-items: start;
-  justify-content: space-between;
   padding: 32px 0 56px;
 }
 
@@ -247,46 +272,13 @@
   flex-wrap: wrap;
 }
 
-@media (max-width: 1024px) {
-  .page-layout,
-  .article-layout,
-  .calculator-layout {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 24px 0 40px;
-  }
-  .article-main {
-    max-width: 100%;
-    padding: 24px 20px;
-  }
-  .calculator-card {
-    padding: 22px 18px;
-  }
-}
-
-@media (max-width: 640px) {
-  .calculator-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .calculator-actions .btn {
-    flex: 1 1 auto;
-  }
-}
-
-/* Sticky Desktop Sidebar */
+/* Sticky Sidebar Helper */
 .sidebar {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   position: sticky;
-  top: calc(var(--header-height) + 20px);
-}
-
-@media (max-width: 1024px) {
-  .sidebar {
-    position: static;
-  }
+  top: calc(var(--header-height, 76px) + 18px);
 }
 
 .sidebar-card {
@@ -305,6 +297,39 @@
   margin: 0 0 12px 0;
   padding-bottom: 8px;
   border-bottom: 2px solid var(--color-border);
+}
+
+/* Responsive Stacking for Tablet & Mobile */
+@media (max-width: 1024px) {
+  .content-sidebar-grid,
+  .page-layout,
+  .article-layout,
+  .calculator-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 0 40px;
+  }
+  .sidebar-column,
+  .sidebar {
+    position: static;
+  }
+  .article-main {
+    max-width: 100%;
+    padding: 24px 20px;
+  }
+  .calculator-card {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .calculator-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .calculator-actions .btn {
+    flex: 1 1 auto;
+  }
 }
 
 /* Reserved Advertisement Container (Prevents CLS / Layout Shift) */
@@ -339,137 +364,7 @@
   margin-bottom: 4px;
 }
 
-/* Newsletter Band */
-.newsletter-band {
-  background-color: var(--color-navy);
-  color: #FFFFFF;
-  border-radius: var(--radius-card);
-  padding: 36px 40px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 24px;
-  align-items: center;
-  border-bottom: 4px solid var(--color-emerald);
-}
-
-.newsletter-band h2,
-.newsletter-band h3 {
-  color: #FFFFFF;
-  margin-bottom: 8px;
-}
-
-.newsletter-band p {
-  color: #CBD5E1;
-  margin: 0;
-}
-
-.newsletter-form {
-  display: flex;
-  gap: 10px;
-  width: 100%;
-}
-
-.newsletter-form input[type="email"] {
-  flex: 1 1 auto;
-  border-color: rgba(255, 255, 255, 0.2);
-  background-color: rgba(255, 255, 255, 0.96);
-}
-
-@media (max-width: 768px) {
-  .newsletter-band {
-    grid-template-columns: 1fr;
-    padding: 28px 22px;
-  }
-  .newsletter-form {
-    flex-direction: column;
-  }
-}
-
-/* Article & Hub Cards */
-.article-card {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
-}
-
-.article-card:hover {
-  border-color: rgba(14, 167, 131, 0.4);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
-
-.article-card-img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  background-color: var(--color-navy-soft);
-}
-
-.article-card-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 18px 20px;
-}
-
-.article-card-title {
-  font-family: var(--font-heading);
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: var(--color-navy);
-  line-height: 1.35;
-  margin: 8px 0;
-}
-
-.article-card-title a {
-  color: inherit;
-}
-
-.article-card-title a:hover {
-  color: var(--color-emerald);
-}
-
-.article-card-summary {
-  font-size: 0.925rem;
-  color: var(--color-text-muted);
-  margin-bottom: 14px;
-  flex: 1;
-}
-
-.article-card-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  padding-top: 12px;
-  border-top: 1px solid var(--color-border);
-}
-
-/* Featured Research Split Grid (Homepage Section 3) */
-.featured-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 24px;
-}
-
-.featured-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-@media (max-width: 900px) {
-  .featured-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Legal Disclaimer Footer Strip */
+/* Legal Disclaimer Box */
 .disclaimer-box {
   background-color: #F8FAFC;
   border: 1px solid var(--color-border);
@@ -483,45 +378,4 @@
 
 .disclaimer-box strong {
   color: var(--color-navy);
-}
-/* ==========================================================================
-   Main 2-Column Dashboard Grid (Left Content + Right Modular Sidebar)
-   Matches index.html & category hub pages (.content-sidebar-grid)
-   ========================================================================== */
-
-.page-main {
-  padding: 20px 0 48px;
-}
-
-.content-sidebar-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--sidebar-width, 300px);
-  gap: var(--layout-gap, 24px);
-  align-items: start;
-}
-
-.main-column {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.sidebar-column {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  position: sticky;
-  top: calc(var(--header-height, 76px) + 18px);
-}
-
-@media (max-width: 1024px) {
-  .content-sidebar-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .sidebar-column {
-    position: static;
-  }
 }
