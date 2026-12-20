@@ -1,118 +1,93 @@
 <!-- ==========================================================================
-     ZevoraFinance — Sidebar Risk Tip & Disclaimer Component
-     File: components/sidebar/risk-tip.html
+     ZevoraFinance.com — Sidebar Card: Risk Management Tip
+     File: /components/sidebar/risk-tip.html
      ========================================================================== -->
 
-<section class="section-card sidebar-risk-card" aria-labelledby="sidebarRiskHeading">
-  <div class="risk-card-head">
-    <span class="risk-icon" aria-hidden="true">🛡️</span>
-    <div>
-      <span class="risk-kicker">RISK NOTE</span>
-      <h2 class="sidebar-card-title" id="sidebarRiskHeading">Protect Your Downside</h2>
-    </div>
-  </div>
-
-  <p class="risk-tip-text">
-    Never invest money you cannot afford to keep aside for your target horizon. Diversification and position sizing typically help reduce sharp portfolio swings.
-  </p>
-
-  <ul class="risk-checklist">
-    <li>Keep an emergency fund before investing</li>
-    <li>Avoid chasing sudden hype or short-term tips</li>
-    <li>Review fees, taxes, and risk tolerance first</li>
-  </ul>
-
-  <div class="risk-card-footer">
-    <small>Educational content only — not personalized financial advice.</small>
-    <a href="pages/guides.html#risk-disclaimer" class="risk-link">Read Risk Disclaimer →</a>
-  </div>
-</section>
-
 <style>
-  .sidebar-risk-card {
-    background-color: #fffbeb;
-    border: 1px solid #fde68a;
+  .zf-sb-risk {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    padding: 20px 18px;
+    background: linear-gradient(155deg, #072B44 0%, #093E58 100%);
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(4, 27, 45, 0.14);
   }
-
-  .risk-card-head {
+  .zf-sb-risk-target {
+    position: absolute;
+    right: -14px;
+    bottom: -14px;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+  .zf-sb-risk-head {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     gap: 10px;
     margin-bottom: 10px;
   }
-
-  .risk-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
-    background-color: #fef3c7;
-    border: 1px solid #fcd34d;
+  .zf-sb-risk-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.35);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 17px;
     flex-shrink: 0;
   }
-
-  .risk-kicker {
-    display: block;
-    font-size: 10.5px;
+  .zf-sb-risk h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.98rem;
     font-weight: 800;
-    letter-spacing: 0.05em;
-    color: #92400e;
+    color: #FFFFFF;
+    margin: 0;
   }
-
-  .risk-tip-text {
-    font-size: 13px;
-    line-height: 1.55;
-    color: #451a03;
-    margin-bottom: 10px;
-  }
-
-  .risk-checklist {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    margin-bottom: 12px;
-  }
-
-  .risk-checklist li {
+  .zf-sb-risk p {
     position: relative;
-    padding-left: 16px;
-    font-size: 12.5px;
-    color: #78350f;
+    z-index: 2;
+    font-size: 0.84rem;
+    line-height: 1.52;
+    color: #CFE1EC;
+    margin: 0 0 12px;
   }
-
-  .risk-checklist li::before {
-    content: "•";
-    position: absolute;
-    left: 4px;
-    top: 0;
-    font-weight: 800;
-    color: #b45309;
-  }
-
-  .risk-card-footer {
-    border-top: 1px solid #fde68a;
-    padding-top: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .risk-card-footer small {
-    font-size: 11px;
-    color: #92400e;
-    line-height: 1.4;
-  }
-
-  .risk-link {
-    font-size: 12px;
+  .zf-sb-risk a {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.84rem;
     font-weight: 700;
-    color: #92400e;
+    color: #12C478;
+    text-decoration: none;
   }
-
-  .risk-link:hover {
+  .zf-sb-risk a:hover {
     text-decoration: underline;
   }
 </style>
+
+<div class="zf-sb-risk">
+  <svg class="zf-sb-risk-target" width="90" height="90" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+    <circle cx="45" cy="45" r="36" stroke="#F97316" stroke-width="6"/>
+    <circle cx="45" cy="45" r="22" stroke="#FFFFFF" stroke-width="6"/>
+    <circle cx="45" cy="45" r="9" fill="#12C478"/>
+  </svg>
+
+  <div class="zf-sb-risk-head">
+    <span class="zf-sb-risk-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z" stroke="#38BDF8" stroke-width="2.1"/>
+        <path d="m9 12 2 2 4-4" stroke="#12C478" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <h3>Risk Management Tip</h3>
+  </div>
+
+  <p>Diversify your investments across asset classes to reduce risk and build a more resilient long-term portfolio.</p>
+  <a href="/investing/portfolio-allocation/">Learn More &rarr;</a>
+</div>
