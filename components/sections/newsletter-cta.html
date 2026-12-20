@@ -1,0 +1,96 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Newsletter CTA Band
+     File: /components/sections/newsletter-cta.html
+     ========================================================================== -->
+
+<style>
+  .zf-nl-band {
+    margin: 22px 0 14px;
+    padding: 28px 28px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #072B44 0%, #0A465C 60%, #05855A 100%);
+    color: #FFFFFF;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(4, 27, 45, 0.14);
+  }
+  .zf-nl-band h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 0 0 6px;
+  }
+  .zf-nl-band p {
+    font-size: 0.9rem;
+    color: #D7ECF2;
+    margin: 0;
+    line-height: 1.5;
+  }
+  .zf-nl-form {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+  }
+  .zf-nl-form input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 0 16px !important;
+    border-radius: 10px !important;
+    border: none !important;
+    background: #FFFFFF !important;
+    color: #072B44 !important;
+    font-size: 0.9rem !important;
+  }
+  .zf-nl-form button {
+    height: 46px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--color-gold, #F5B014);
+    color: #072B44;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: filter 140ms ease, transform 140ms ease;
+  }
+  .zf-nl-form button:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+  .zf-nl-note {
+    font-size: 0.72rem;
+    color: #BFD7E0;
+    margin: 8px 0 0;
+  }
+
+  @media (max-width: 820px) {
+    .zf-nl-band {
+      grid-template-columns: 1fr;
+      padding: 22px 18px;
+    }
+    .zf-nl-form {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<section class="zf-nl-band" aria-label="Newsletter Signup">
+  <div>
+    <h2>Get Smarter About Money.</h2>
+    <p>Receive practical financial insights, investment education, and free calculator updates straight to your inbox.</p>
+  </div>
+  <div>
+    <form class="zf-nl-form" onsubmit="event.preventDefault(); var b = this.querySelector('button'); b.textContent='Subscribed!'; b.disabled=true;">
+      <input type="email" required placeholder="Enter your email address" aria-label="Email address">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="zf-nl-note">No spam. Unsubscribe anytime.</p>
+  </div>
+</section>
