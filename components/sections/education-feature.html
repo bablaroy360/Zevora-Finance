@@ -1,0 +1,149 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Financial Education Feature Banner
+     File: /components/sections/education-feature.html
+     ========================================================================== -->
+
+<style>
+  .zf-edu-banner {
+    margin: 22px 0 12px;
+    padding: 32px 30px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #041B2D 0%, #072B44 58%, #0A5448 100%);
+    color: #FFFFFF;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 24px;
+    align-items: center;
+    box-shadow: 0 10px 28px rgba(4, 27, 45, 0.16);
+    position: relative;
+    overflow: hidden;
+  }
+  .zf-edu-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: rgba(18, 196, 120, 0.16);
+    border: 1px solid rgba(18, 196, 120, 0.4);
+    color: #12C478;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .zf-edu-banner h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: #FFFFFF;
+    margin: 0 0 10px;
+  }
+  .zf-edu-banner h2 span {
+    color: #12C478;
+  }
+  .zf-edu-banner p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #D2E4EE;
+    margin: 0 0 20px;
+    max-width: 500px;
+  }
+  .zf-edu-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .zf-edu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 20px;
+    border-radius: 10px;
+    background-color: var(--color-emerald, #05A863);
+    color: #FFFFFF !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 150ms ease, transform 150ms ease;
+  }
+  .zf-edu-btn:hover {
+    background-color: var(--color-emerald-hover, #048F54);
+    transform: translateY(-1px);
+  }
+  .zf-edu-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 20px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    color: #FFFFFF !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+  }
+  .zf-edu-btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  .zf-edu-visual {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .zf-edu-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.84rem;
+    color: #E2EEF5;
+    font-weight: 600;
+  }
+  .zf-edu-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--color-emerald, #05A863);
+    color: #FFFFFF;
+    font-size: 0.74rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 820px) {
+    .zf-edu-banner {
+      grid-template-columns: 1fr;
+      padding: 24px 20px;
+    }
+  }
+</style>
+
+<section class="zf-edu-banner" aria-label="Financial Education Feature">
+  <div>
+    <span class="zf-edu-badge">Financial Education</span>
+    <h2>Understand Money. Build Wealth. <span>Make Better Decisions.</span></h2>
+    <p>Clear, jargon-free research and interactive calculators built to help you compare options, understand risk, and plan for long-term financial independence.</p>
+    <div class="zf-edu-actions">
+      <a href="/guides/" class="zf-edu-btn">Explore Financial Guides &rarr;</a>
+      <a href="/calculators/" class="zf-edu-btn-outline">Try Calculators</a>
+    </div>
+  </div>
+
+  <div class="zf-edu-visual" aria-label="Zevora Learning Journey">
+    <div class="zf-edu-step"><span class="zf-edu-dot">1</span> Discover asset classes &amp; strategies</div>
+    <div class="zf-edu-step"><span class="zf-edu-dot">2</span> Compare risks, fees &amp; returns</div>
+    <div class="zf-edu-step"><span class="zf-edu-dot">3</span> Run numbers with free calculators</div>
+    <div class="zf-edu-step"><span class="zf-edu-dot" style="background:#F5B014;color:#072B44;">4</span> Make informed decisions</div>
+  </div>
+</section>
