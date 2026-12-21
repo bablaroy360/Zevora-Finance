@@ -1,147 +1,143 @@
-<section class="zf-cov-strip" aria-label="Editorial Coverage Pillars">
-  <div class="zf-cov-head">
+<section class="zf-cov-grid-wrap" aria-label="Editorial Coverage Pillars">
+  <div class="zf-cov-grid-head">
     <h2>How We Frame Wealth, Markets &amp; Planning</h2>
-    <p>Practical research built around risk, fees, and long-term compounding.</p>
+    <p>Structured research pillars built around risk, fees, and long-term compounding.</p>
   </div>
 
-  <div class="zf-cov-rows">
-    <div class="zf-cov-row">
-      <span class="zf-cov-label">Investing &amp; Income</span>
-      <div class="zf-cov-items">
-        <span><i aria-hidden="true">✓</i> Core stock &amp; ETF allocation</span>
-        <span><i aria-hidden="true">✓</i> Dividend durability</span>
-        <span><i aria-hidden="true">✓</i> DRIP compounding</span>
-        <span><i aria-hidden="true">✓</i> REIT cash flow</span>
-        <span><i aria-hidden="true">✓</i> Portfolio rebalancing</span>
-      </div>
+  <div class="zf-cov-3cols">
+    <!-- Box 1 -->
+    <div class="zf-cov-card">
+      <h3>Investing &amp; Income</h3>
+      <ul class="zf-cov-list">
+        <li><span class="zf-tick" aria-hidden="true">✓</span>Core stock &amp; ETF allocation</li>
+        <li><span class="zf-tick" aria-hidden="true">✓</span>Dividend durability checks</li>
+        <li><span class="zf-tick" aria-hidden="true">✓</span>DRIP compounding cycles</li>
+        <li><span class="zf-tick" aria-hidden="true">✓</span>REIT cash flow vs. leverage</li>
+        <li><span class="zf-tick" aria-hidden="true">✓</span>Portfolio rebalancing rules</li>
+      </ul>
     </div>
 
-    <div class="zf-cov-row">
-      <span class="zf-cov-label">Markets &amp; Macro</span>
-      <div class="zf-cov-items">
-        <span><i aria-hidden="true">✓</i> Index breadth &amp; valuation</span>
-        <span><i aria-hidden="true">✓</i> Treasury yields &amp; rates</span>
-        <span><i aria-hidden="true">✓</i> Gold hedging</span>
-        <span><i aria-hidden="true">✓</i> Crypto liquidity &amp; risk</span>
-        <span><i aria-hidden="true">✓</i> Real return after inflation</span>
-      </div>
+    <!-- Box 2 -->
+    <div class="zf-cov-card">
+      <h3>Markets &amp; Macro</h3>
+      <ul class="zf-cov-list">
+        <li><span class="zf-tick" aria-hidden="true">✓</span>Index breadth &amp; valuation</li>
+        <li><span class="zf-tick" aria-hidden="true">✓</span>Treasury yields &amp; rate shifts</li>
+        <li><span class="zf-tick" aria-hidden="true">✓</span>Gold hedging &amp; liquidity</li>
+        <li><span class="zf-tick" aria-hidden="true">✓</span>Crypto volatility &amp; custody</li>
+        <li><span class="zf-tick" aria-hidden="true">✓</span>Real return after inflation</li>
+      </ul>
     </div>
 
-    <div class="zf-cov-row">
-      <span class="zf-cov-label">Planning &amp; Execution</span>
-      <div class="zf-cov-items">
-        <span><i aria-hidden="true">✓</i> Staged cash deployment</span>
-        <span><i aria-hidden="true">✓</i> Fee &amp; expense audits</span>
-        <span><i aria-hidden="true">✓</i> After-tax yield modeling</span>
-        <span><i aria-hidden="true">✓</i> Emergency runway sizing</span>
-        <span><i aria-hidden="true">✓</i> Disciplined contributions</span>
-      </div>
+    <!-- Box 3 -->
+    <div class="zf-cov-card">
+      <h3>Planning &amp; Execution</h3>
+      <ul class="zf-cov-list">
+        <li><span class="zf-tick" aria-hidden="true">✓</span>Staged cash deployment</li>
+        <li><span class="zf-tick" aria-hidden="true">✓</span>Fee &amp; expense ratio audits</li>
+        <li><span class="zf-tick" aria-hidden="true">✓</span>After-tax yield modeling</li>
+        <li><span class="zf-tick" aria-hidden="true">✓</span>Emergency runway sizing</li>
+        <li><span class="zf-tick" aria-hidden="true">✓</span>Disciplined contributions</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <style>
-  .zf-cov-strip {
+  .zf-cov-grid-wrap {
     margin-top: 12px;
-    padding: 16px 20px;
+    padding: 18px 20px;
     border-radius: 14px;
     background: #ffffff;
     border: 1px solid #d5e6ec;
     box-shadow: 0 6px 18px rgba(7, 43, 68, 0.04);
   }
 
-  .zf-cov-head {
+  .zf-cov-grid-head {
     text-align: center;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
 
-  .zf-cov-head h2 {
-    margin: 0 0 3px;
-    font-size: 18px;
+  .zf-cov-grid-head h2 {
+    margin: 0 0 4px;
+    font-size: 19px;
     font-weight: 800;
     color: #072b44;
     line-height: 1.25;
   }
 
-  .zf-cov-head p {
+  .zf-cov-grid-head p {
     margin: 0;
     font-size: 12.8px;
     color: #526778;
   }
 
-  .zf-cov-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  .zf-cov-3cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
   }
 
-  .zf-cov-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 9px 12px;
-    border-radius: 10px;
+  .zf-cov-card {
     background: #f4f9fa;
-    border: 1px solid #dfedf2;
-    border-left: 3px solid #05a863;
+    border: 1px solid #d7e7ec;
+    border-top: 3px solid #05a863;
+    border-radius: 12px;
+    padding: 13px 14px;
   }
 
-  .zf-cov-label {
-    flex: 0 0 155px;
-    font-size: 12.5px;
+  .zf-cov-card h3 {
+    margin: 0 0 10px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #dcebf0;
+    font-size: 14px;
     font-weight: 800;
     color: #072b44;
-    white-space: nowrap;
+    text-align: center;
   }
 
-  .zf-cov-items {
+  .zf-cov-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 16px;
-    font-size: 12.6px;
-    font-weight: 600;
-    color: #1f3b52;
-  }
-
-  .zf-cov-items span {
-    display: inline-flex;
-    align-items: center;
+    flex-direction: column;
     gap: 6px;
-    white-space: nowrap;
   }
 
-  .zf-cov-items i {
-    font-style: normal;
-    width: 15px;
-    height: 15px;
+  .zf-cov-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 12.8px;
+    font-weight: 600;
+    color: #163247;
+    line-height: 1.35;
+  }
+
+  .zf-tick {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
     background: #05a863;
     color: #ffffff;
-    font-size: 9.5px;
+    font-size: 10px;
     font-weight: 800;
     display: inline-grid;
     place-items: center;
-    flex-shrink: 0;
+    margin-top: 1px;
   }
 
-  @media (max-width: 760px) {
-    .zf-cov-strip {
+  @media (max-width: 860px) {
+    .zf-cov-3cols {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .zf-cov-grid-wrap {
       padding: 14px;
-    }
-
-    .zf-cov-row {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-    }
-
-    .zf-cov-label {
-      flex: none;
-    }
-
-    .zf-cov-items span {
-      white-space: normal;
     }
   }
 </style>
