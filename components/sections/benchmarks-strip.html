@@ -1,0 +1,83 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Markets & Benchmarks Editorial Strip
+     File: /components/sections/benchmarks-strip.html
+     Note: Uses truthful benchmark labels instead of misleading "As Featured In" claims.
+     ========================================================================== -->
+
+<style>
+  .zf-trust-strip {
+    width: 100%;
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 14px;
+    padding: 16px 24px 18px;
+    margin: 12px 0 10px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(4, 27, 45, 0.04);
+  }
+  .zf-trust-eyebrow {
+    display: block;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7B8E9F;
+    margin-bottom: 12px;
+  }
+  .zf-trust-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+  }
+  .zf-trust-item {
+    text-decoration: none;
+    color: #0F2334;
+    opacity: 0.82;
+    transition: opacity 150ms ease, color 150ms ease;
+    white-space: nowrap;
+  }
+  .zf-trust-item:hover {
+    opacity: 1;
+    color: var(--color-emerald, #05A863);
+  }
+  .zf-trust-bold {
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .zf-trust-serif {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .zf-trust-clean {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.06rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 640px) {
+    .zf-trust-strip { padding: 14px 16px; }
+    .zf-trust-row { gap: 10px 18px; }
+    .zf-trust-bold { font-size: 1.05rem; }
+    .zf-trust-serif, .zf-trust-clean { font-size: 0.88rem; }
+  }
+</style>
+
+<section class="zf-trust-strip" aria-label="Markets and Benchmarks We Track">
+  <span class="zf-trust-eyebrow">Markets &amp; Benchmarks We Track</span>
+  <div class="zf-trust-row">
+    <a href="/markets/stocks-indices/" class="zf-trust-item zf-trust-bold">S&amp;P 500</a>
+    <a href="/markets/stocks-indices/" class="zf-trust-item zf-trust-serif">Nasdaq Composite</a>
+    <a href="/markets/stocks-indices/" class="zf-trust-item zf-trust-serif">Dow Jones</a>
+    <a href="/markets/forex-macro-trends/" class="zf-trust-item zf-trust-clean">U.S. Treasuries</a>
+    <a href="/markets/gold-commodities/" class="zf-trust-item zf-trust-bold">Gold &amp; Metals</a>
+  </div>
+</section>
