@@ -1,83 +1,79 @@
-<!-- ==========================================================================
-     ZevoraFinance.com — Sidebar Card: Promo Banner (Affiliate-Ready)
-     File: /components/sidebar/promo-banner.html
-     ========================================================================== -->
+<div class="zf-promo-wrap">
+  <div class="zf-promo-card">
+    <span class="zf-promo-tag">SMART PLANNING</span>
+    <h3>Grow Your Money Faster</h3>
+    <p>Run projections with our free financial calculators before you invest.</p>
+    <a class="zf-promo-btn" href="/calculators/">Start Calculating →</a>
+  </div>
+
+  <a class="zf-promo-img-box" href="/calculators/" aria-label="Open Financial Calculators">
+    <img src="/images/sidebar-calc-banner.jpg" alt="Compound growth bars, gold coins, and financial calculator" />
+  </a>
+</div>
 
 <style>
-  .zf-sb-promo {
-    position: relative;
-    overflow: hidden;
-    border-radius: 16px;
-    padding: 22px 18px;
-    background: linear-gradient(135deg, #041B2D 0%, #073B4C 55%, #05A863 100%);
-    color: #FFFFFF;
-    box-shadow: 0 8px 22px rgba(4, 27, 45, 0.16);
+  .zf-promo-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
-  .zf-sb-promo-graphic {
-    position: absolute;
-    right: -6px;
-    bottom: -6px;
-    opacity: 0.24;
-    pointer-events: none;
+
+  .zf-promo-card {
+    padding: 18px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #072b44 0%, #055a4c 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(7, 43, 68, 0.12);
   }
-  .zf-sb-promo-content {
-    position: relative;
-    z-index: 2;
-  }
-  .zf-sb-promo-badge {
+
+  .zf-promo-tag {
     display: inline-block;
-    font-size: 0.66rem;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #12C478;
+    letter-spacing: 0.08em;
+    color: #34d399;
     margin-bottom: 6px;
   }
-  .zf-sb-promo h3 {
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 1.24rem;
+
+  .zf-promo-card h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
     font-weight: 800;
-    line-height: 1.2;
-    color: #FFFFFF;
-    margin: 0 0 8px;
+    line-height: 1.25;
   }
-  .zf-sb-promo p {
-    font-size: 0.82rem;
-    line-height: 1.45;
-    color: #D9F2E8;
+
+  .zf-promo-card p {
     margin: 0 0 14px;
-    max-width: 210px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #d8ece8;
   }
-  .zf-sb-promo-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 9px 15px;
-    border-radius: 8px;
-    background-color: var(--color-gold, #F5B014);
-    color: #072B44 !important;
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.82rem;
+
+  .zf-promo-btn {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 9px;
+    background: #f5b014;
+    color: #072b44;
+    font-size: 13px;
     font-weight: 800;
     text-decoration: none;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
-    transition: transform 150ms ease, filter 150ms ease;
   }
-  .zf-sb-promo-btn:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.06);
+
+  .zf-promo-img-box {
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #d5e6ec;
+    aspect-ratio: 4 / 3;
+    background: #072b44;
+    box-shadow: 0 6px 16px rgba(7, 43, 68, 0.06);
+  }
+
+  .zf-promo-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 </style>
-
-<div class="zf-sb-promo">
-  <svg class="zf-sb-promo-graphic" width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-    <path d="M12 78L38 50L56 64L82 22" stroke="#12C478" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M64 22H82V40" stroke="#12C478" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
-  <div class="zf-sb-promo-content">
-    <span class="zf-sb-promo-badge">Smart Planning</span>
-    <h3>Grow Your<br>Money Faster</h3>
-    <p>Run projections with our free financial calculators before you invest.</p>
-    <a href="/calculators/" class="zf-sb-promo-btn">Start Calculating &rarr;</a>
-  </div>
-</div>
