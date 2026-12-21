@@ -1,203 +1,255 @@
-<!-- ==========================================================================
-     ZevoraFinance.com — Featured Investment Guide (Split Layout)
-     File: /components/sections/featured-guide.html
-     ========================================================================== -->
+<section class="zf-fg-section" aria-label="Featured Magazine Grid">
+  <div class="zf-fg-head">
+    <h2>Featured Magazine Grid</h2>
+    <a href="/guides/">All Guides →</a>
+  </div>
 
-<style>
-  .zf-feat-section {
-    padding: 20px 0 12px;
-  }
-  .zf-feat-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: 16px;
-    align-items: stretch;
-  }
-  /* Left Big Featured Card */
-  .zf-feat-main {
-    position: relative;
-    border-radius: 16px;
-    overflow: hidden;
-    background: linear-gradient(135deg, #041B2D 0%, #072B44 55%, #0A5248 100%);
-    color: #FFFFFF;
-    padding: 28px 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: 270px;
-    box-shadow: 0 8px 24px rgba(4, 27, 45, 0.14);
-  }
-  .zf-feat-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.28;
-    pointer-events: none;
-  }
-  .zf-feat-overlay {
-    position: relative;
-    z-index: 2;
-    max-width: 440px;
-  }
-  .zf-feat-badge {
-    display: inline-block;
-    padding: 4px 11px;
-    border-radius: 9999px;
-    background-color: var(--color-emerald, #05A863);
-    color: #FFFFFF;
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  .zf-feat-main h2 {
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-    font-weight: 800;
-    color: #FFFFFF;
-    line-height: 1.2;
-    margin: 0 0 10px;
-  }
-  .zf-feat-main p {
-    font-size: 0.9rem;
-    line-height: 1.5;
-    color: #D6E6EF;
-    margin: 0 0 18px;
-  }
-  .zf-feat-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 18px;
-    border-radius: 9999px;
-    background-color: var(--color-emerald, #05A863);
-    color: #FFFFFF !important;
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.86rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: background-color 150ms ease, transform 150ms ease;
-  }
-  .zf-feat-btn:hover {
-    background-color: var(--color-emerald-hover, #048F54);
-    transform: translateY(-1px);
-  }
-
-  /* Right 2 Stacked Cards */
-  .zf-feat-side {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .zf-feat-subcard {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 128px minmax(0, 1fr);
-    gap: 14px;
-    align-items: center;
-    background-color: #FFFFFF;
-    border: 1px solid var(--color-border, #DCE7EC);
-    border-radius: 14px;
-    padding: 12px;
-    text-decoration: none;
-    box-shadow: 0 3px 10px rgba(4, 27, 45, 0.04);
-    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
-  }
-  .zf-feat-subcard:hover {
-    border-color: var(--color-emerald, #05A863);
-    box-shadow: 0 8px 20px rgba(4, 27, 45, 0.09);
-    transform: translateY(-2px);
-  }
-  .zf-feat-thumb {
-    width: 128px;
-    height: 100%;
-    min-height: 98px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #072B44 0%, #05A863 100%);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .zf-feat-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .zf-feat-sub-body h3 {
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 1rem;
-    font-weight: 800;
-    color: var(--color-navy, #072B44);
-    line-height: 1.28;
-    margin: 0 0 4px;
-  }
-  .zf-feat-sub-body p {
-    font-size: 0.8rem;
-    color: var(--color-text-muted, #5B7083);
-    margin: 0 0 8px;
-    line-height: 1.35;
-  }
-  .zf-feat-link {
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--color-emerald, #05A863);
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  @media (max-width: 900px) {
-    .zf-feat-grid { grid-template-columns: 1fr; }
-    .zf-feat-main { min-height: 230px; }
-  }
-  @media (max-width: 480px) {
-    .zf-feat-subcard { grid-template-columns: 100px minmax(0, 1fr); }
-    .zf-feat-thumb { width: 100px; min-height: 82px; }
-  }
-</style>
-
-<section class="zf-feat-section" aria-label="Featured Investment Guide">
-  <div class="zf-feat-grid">
-    <!-- Left Main Featured Guide -->
-    <div class="zf-feat-main">
-      <img src="/images/featured-portfolio.jpg" alt="" class="zf-feat-bg" onerror="this.style.display='none'">
-      <div class="zf-feat-overlay">
-        <span class="zf-feat-badge">Featured Guide</span>
-        <h2>Where Should You Invest $10,000 in 2026?</h2>
-        <p>Compare stocks, real estate, index funds, and gold side by side with clear risk-reward trade-offs.</p>
-        <a href="/investing/portfolio-allocation/" class="zf-feat-btn">Read Full Guide &rarr;</a>
-      </div>
-    </div>
-
-    <!-- Right 2 Stacked Cards -->
-    <div class="zf-feat-side">
-      <a href="/comparisons/stocks-vs-real-estate/" class="zf-feat-subcard">
-        <div class="zf-feat-thumb">
-          <img src="/images/stocks-vs-real-estate.jpg" alt="Stocks vs Real Estate" onerror="this.style.display='none'">
+  <div class="zf-fg-grid">
+    <!-- Left Large Feature Card -->
+    <article class="zf-fg-main" style="--fg-img: url('/images/hero-investing.jpg');">
+      <div class="zf-fg-main-overlay">
+        <span class="zf-fg-tag">SPECIAL REPORT</span>
+        <h3>
+          <a href="/investing/portfolio-allocation/">
+            The 2026 Macro Shift: Where Top Funds Are Deploying Capital Now
+          </a>
+        </h3>
+        <p>
+          Institutional allocators are balancing equity duration, cash yields, and real assets with
+          stricter risk budgets.
+        </p>
+        <div class="zf-fg-meta">
+          <span>Zevora Editorial</span>
+          <span>•</span>
+          <span>8 min read</span>
+          <span>•</span>
+          <span>2026 Playbook</span>
         </div>
-        <div class="zf-feat-sub-body">
-          <h3>Stocks vs Real Estate: Which Wins?</h3>
-          <p>Liquidity, leverage &amp; long-term return comparison.</p>
-          <span class="zf-feat-link">Read More &rarr;</span>
+      </div>
+    </article>
+
+    <!-- Right 3 Stacked Horizontal Cards -->
+    <div class="zf-fg-side">
+      <a class="zf-fg-side-card" href="/markets/stocks-indices/">
+        <img
+          src="/images/hero-markets.jpg"
+          alt="Global Equity Rotation"
+          class="zf-fg-thumb"
+          loading="lazy"
+        />
+        <div class="zf-fg-side-body">
+          <h4>Global Equity Rotation</h4>
+          <p>Tracks leadership shifts across large-cap indices, sectors, and valuations.</p>
         </div>
       </a>
 
-      <a href="/comparisons/gold-vs-bitcoin/" class="zf-feat-subcard">
-        <div class="zf-feat-thumb" style="background:linear-gradient(135deg,#072B44 0%,#C6A66B 100%);">
-          <img src="/images/gold-vs-bitcoin.jpg" alt="Gold vs Bitcoin" onerror="this.style.display='none'">
+      <a class="zf-fg-side-card" href="/markets/forex-macro-trends/">
+        <img
+          src="/images/hero-news.jpg"
+          alt="Treasury Yield Strategies"
+          class="zf-fg-thumb"
+          loading="lazy"
+        />
+        <div class="zf-fg-side-body">
+          <h4>Treasury Yield Strategies</h4>
+          <p>How rate expectations and curve moves reshape cash and bond positioning.</p>
         </div>
-        <div class="zf-feat-sub-body">
-          <h3>Gold vs Bitcoin: Which Is Better?</h3>
-          <p>Scarcity, custody &amp; volatility breakdown.</p>
-          <span class="zf-feat-link">Read More &rarr;</span>
+      </a>
+
+      <a class="zf-fg-side-card" href="/comparisons/stocks-vs-real-estate/">
+        <img
+          src="/images/banner-real-estate.jpg"
+          alt="Private Credit & Real Assets"
+          class="zf-fg-thumb"
+          loading="lazy"
+        />
+        <div class="zf-fg-side-body">
+          <h4>Private Credit &amp; Real Assets</h4>
+          <p>Compare yield durability, liquidity limits, and underwriting discipline.</p>
         </div>
       </a>
     </div>
   </div>
 </section>
+
+<style>
+  .zf-fg-section {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .zf-fg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .zf-fg-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #072b44;
+  }
+
+  .zf-fg-head a {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #05a863;
+    text-decoration: none;
+  }
+
+  .zf-fg-head a:hover {
+    text-decoration: underline;
+  }
+
+  .zf-fg-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .zf-fg-main {
+    position: relative;
+    min-height: 320px;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #041b2d;
+    background-image: var(--fg-img);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .zf-fg-main-overlay {
+    width: 100%;
+    padding: 24px;
+    background: linear-gradient(
+      180deg,
+      rgba(4, 27, 45, 0.08) 0%,
+      rgba(4, 27, 45, 0.72) 55%,
+      rgba(4, 27, 45, 0.94) 100%
+    );
+    color: #ffffff;
+  }
+
+  .zf-fg-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #05a863;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+
+  .zf-fg-main h3 {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 2.2vw, 26px);
+    line-height: 1.22;
+    font-weight: 800;
+  }
+
+  .zf-fg-main h3 a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .zf-fg-main h3 a:hover {
+    text-decoration: underline;
+  }
+
+  .zf-fg-main p {
+    margin: 0 0 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .zf-fg-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .zf-fg-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .zf-fg-side-card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    text-decoration: none;
+    color: #0f172a;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .zf-fg-side-card:hover {
+    border-color: #05a863;
+    background: #ffffff;
+  }
+
+  .zf-fg-thumb {
+    width: 112px;
+    height: 78px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #072b44;
+  }
+
+  .zf-fg-side-body h4 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #072b44;
+  }
+
+  .zf-fg-side-body p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #475569;
+  }
+
+  @media (max-width: 900px) {
+    .zf-fg-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .zf-fg-main {
+      min-height: 270px;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .zf-fg-side-card {
+      align-items: flex-start;
+    }
+
+    .zf-fg-thumb {
+      width: 92px;
+      height: 68px;
+    }
+  }
+</style>
