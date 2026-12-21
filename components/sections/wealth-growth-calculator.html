@@ -1,88 +1,109 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — Interactive Wealth Growth Calculator + Result Popup
+     ZevoraFinance.com — Multi-Calculator Suite (3 Tabs + Tax + 2-3 Page PDF)
      File: /components/sections/wealth-growth-calculator.html
-     Includes: Live sliders, SVG charts, responsive popup, branded PDF/Print
+     Calculators: Wealth Growth · ROI Return · Fixed Deposit / CD
      ========================================================================== -->
 
 <style>
-  /* Inline Calculator Card */
-  .zf-wgc-section {
-    padding: 20px 0 14px;
-  }
+  .zf-wgc-section { padding: 20px 0 14px; }
   .zf-wgc-card {
     background: #FFFFFF;
     border: 1px solid var(--color-border, #DCE7EC);
     border-top: 4px solid var(--color-navy, #072B44);
     border-radius: 18px;
-    padding: 24px 26px;
+    padding: 20px 22px;
     box-shadow: 0 6px 22px rgba(4, 27, 45, 0.06);
   }
+
+  /* Header + Right-Side Submenu Switcher */
   .zf-wgc-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 14px;
     margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid #EEF3F6;
     flex-wrap: wrap;
   }
   .zf-wgc-head h2 {
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 1.2rem;
+    font-size: 1.12rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.02em;
     color: var(--color-navy, #072B44);
     margin: 0;
   }
-  .zf-wgc-badge {
-    padding: 4px 10px;
-    border-radius: 9999px;
-    background: #E5F6EF;
-    color: #048F54;
-    font-size: 0.72rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+  .zf-calc-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    background: #F0F6F9;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid #DCE7EC;
   }
+  .zf-calc-tab {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #5B7083;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 140ms ease;
+  }
+  .zf-calc-tab:hover { color: #072B44; }
+  .zf-calc-tab.active {
+    background: #072B44;
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(7, 43, 68, 0.2);
+  }
+
+  /* Compact Left Inputs + Bigger Right Result View */
   .zf-wgc-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 24px;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+    gap: 20px;
     align-items: stretch;
   }
   .zf-wgc-inputs {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 13px;
   }
   .zf-wgc-field-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
+    gap: 6px;
+    margin-bottom: 4px;
   }
   .zf-wgc-field-top label {
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.88rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    color: var(--color-navy, #072B44);
+    color: #072B44;
   }
   .zf-wgc-val {
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.92rem;
+    font-size: 0.8rem;
     font-weight: 800;
-    color: var(--color-emerald-hover, #048F54);
+    color: #048F54;
     background: #E5F6EF;
-    padding: 2px 10px;
-    border-radius: 7px;
+    padding: 2px 8px;
+    border-radius: 6px;
     font-variant-numeric: tabular-nums;
   }
   .zf-wgc-range {
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
-    height: 7px;
+    height: 6px;
     border-radius: 9999px;
     background: #DCE7EC;
     outline: none;
@@ -91,130 +112,163 @@
   }
   .zf-wgc-range::-webkit-slider-thumb {
     -webkit-appearance: none;
-    appearance: none;
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     background: #0284C7;
-    border: 3px solid #FFFFFF;
-    box-shadow: 0 2px 8px rgba(4, 27, 45, 0.25);
+    border: 2.5px solid #FFFFFF;
+    box-shadow: 0 2px 6px rgba(4, 27, 45, 0.25);
     cursor: pointer;
   }
   .zf-wgc-range::-moz-range-thumb {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     background: #0284C7;
-    border: 3px solid #FFFFFF;
-    box-shadow: 0 2px 8px rgba(4, 27, 45, 0.25);
+    border: 2.5px solid #FFFFFF;
+    box-shadow: 0 2px 6px rgba(4, 27, 45, 0.25);
     cursor: pointer;
+  }
+  .zf-wgc-select {
+    width: 100%;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 10px !important;
+    border-radius: 8px !important;
+    border: 1.5px solid #DCE7EC !important;
+    font-size: 0.82rem !important;
+    color: #072B44 !important;
+    background: #FFFFFF !important;
   }
   .zf-wgc-actions {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     margin-top: 6px;
-    flex-wrap: wrap;
   }
   .zf-wgc-btn {
     flex: 1 1 auto;
-    height: 46px;
-    padding: 0 22px;
+    height: 44px;
+    padding: 0 16px;
     border: none;
     border-radius: 10px;
     background: linear-gradient(135deg, #05A863 0%, #048F54 100%);
     color: #FFFFFF;
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.94rem;
+    font-size: 0.88rem;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(5, 168, 99, 0.28);
-    transition: transform 140ms ease, filter 140ms ease;
+    box-shadow: 0 5px 16px rgba(5, 168, 99, 0.26);
   }
-  .zf-wgc-btn:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.05);
-  }
+  .zf-wgc-btn:hover { filter: brightness(1.06); }
   .zf-wgc-reset {
-    height: 46px;
-    padding: 0 18px;
-    border: 1.5px solid var(--color-border, #DCE7EC);
+    height: 44px;
+    padding: 0 14px;
+    border: 1.5px solid #DCE7EC;
     border-radius: 10px;
     background: #FFFFFF;
-    color: var(--color-navy, #072B44);
+    color: #072B44;
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
   }
 
-  /* Live Preview Panel */
+  /* Larger Right Result View */
   .zf-wgc-preview {
     background: linear-gradient(160deg, #F5FAFC 0%, #EAF4F7 100%);
-    border: 1px solid var(--color-border, #DCE7EC);
+    border: 1px solid #DCE7EC;
     border-radius: 14px;
-    padding: 18px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
+  .zf-wgc-prev-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
   .zf-wgc-prev-label {
-    font-size: 0.78rem;
-    font-weight: 700;
+    font-size: 0.72rem;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--color-text-muted, #5B7083);
+    letter-spacing: 0.05em;
+    color: #5B7083;
+    display: block;
   }
   .zf-wgc-prev-total {
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+    font-size: clamp(1.85rem, 3vw, 2.45rem);
     font-weight: 800;
-    color: var(--color-navy, #072B44);
-    line-height: 1.1;
-    margin: 4px 0 10px;
+    color: #072B44;
+    line-height: 1.08;
     font-variant-numeric: tabular-nums;
+  }
+  .zf-wgc-net-pill {
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: #072B44;
+    color: #22E58F;
+    font-size: 0.78rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .zf-wgc-mini-stats {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
     margin-bottom: 12px;
   }
   .zf-wgc-mini-stat {
     background: #FFFFFF;
-    border: 1px solid var(--color-border, #DCE7EC);
+    border: 1px solid #DCE7EC;
     border-radius: 9px;
     padding: 8px 10px;
   }
   .zf-wgc-mini-stat span {
     display: block;
-    font-size: 0.68rem;
-    color: var(--color-text-muted, #5B7083);
+    font-size: 0.67rem;
+    color: #5B7083;
   }
   .zf-wgc-mini-stat strong {
     display: block;
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 800;
-    color: var(--color-navy, #072B44);
+    color: #072B44;
     font-variant-numeric: tabular-nums;
   }
   .zf-wgc-live-svg {
     width: 100%;
-    height: 125px;
+    height: 145px;
     display: block;
+    margin-bottom: 10px;
   }
-  .zf-wgc-hint {
-    margin: 8px 0 0;
-    font-size: 0.7rem;
-    color: var(--color-text-muted, #5B7083);
+  .zf-wgc-risk-box {
+    background: #FFFFFF;
+    border: 1px solid #E2EBF0;
+    border-left: 3.5px solid #F5B014;
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 0.77rem;
+    line-height: 1.48;
+    color: #364B5E;
+  }
+  .zf-wgc-risk-box strong {
+    color: #072B44;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
   }
 
-  /* ===================== Shared Result Popup Modal ===================== */
+  /* ===================== Popup Modal ===================== */
   .zf-modal-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(4, 21, 36, 0.72);
+    background: rgba(4, 21, 36, 0.74);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     z-index: 2000;
@@ -222,9 +276,7 @@
     justify-content: center;
     padding: 16px;
   }
-  .zf-modal-overlay.open {
-    display: flex;
-  }
+  .zf-modal-overlay.open { display: flex; }
   .zf-modal {
     width: 100%;
     max-width: 1040px;
@@ -242,573 +294,517 @@
     justify-content: space-between;
     gap: 12px;
     padding: 14px 20px;
-    background: var(--color-navy, #072B44);
+    background: #072B44;
     color: #FFFFFF;
     flex-shrink: 0;
     flex-wrap: wrap;
   }
-  .zf-modal-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .zf-modal-brand strong {
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 1.02rem;
-    display: block;
-    line-height: 1.15;
-  }
-  .zf-modal-brand span {
-    font-size: 0.72rem;
-    color: #B8D2E0;
-    display: block;
-  }
-  .zf-modal-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .zf-modal-brand { display: flex; align-items: center; gap: 10px; }
+  .zf-modal-brand strong { font-family: var(--font-heading, 'Manrope', sans-serif); font-size: 1rem; display: block; }
+  .zf-modal-brand span { font-size: 0.72rem; color: #B8D2E0; display: block; }
+  .zf-modal-controls { display: flex; align-items: center; gap: 8px; }
   .zf-mbtn {
-    height: 36px;
-    padding: 0 13px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.12);
-    color: #FFFFFF;
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.78rem;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
+    height: 36px; padding: 0 13px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #FFFFFF; font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
-  .zf-mbtn:hover { background: rgba(255, 255, 255, 0.22); }
-  .zf-mbtn-pdf {
-    background: var(--color-emerald, #05A863);
-    border-color: var(--color-emerald, #05A863);
-  }
-  .zf-mbtn-pdf:hover { background: var(--color-emerald-hover, #048F54); }
-  .zf-mbtn-close {
-    width: 36px;
-    padding: 0;
-    font-size: 1.05rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
+  .zf-mbtn-pdf { background: #05A863; border-color: #05A863; }
+  .zf-mbtn-close { width: 36px; padding: 0; font-size: 1.05rem; }
   .zf-modal-body {
-    padding: 20px 22px 26px;
+    padding: 18px 20px 24px;
     overflow-y: auto;
     flex: 1 1 auto;
-    background: #F7FAFC;
+    background: #F6FAFC;
   }
   .zf-kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 18px;
+    gap: 10px;
+    margin-bottom: 14px;
   }
   .zf-kpi {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border, #DCE7EC);
-    border-radius: 12px;
-    padding: 13px 14px;
+    background: #FFFFFF; border: 1px solid #DCE7EC;
+    border-radius: 12px; padding: 12px 13px;
   }
-  .zf-kpi span {
-    display: block;
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--color-text-muted, #5B7083);
-    margin-bottom: 4px;
-  }
-  .zf-kpi strong {
-    display: block;
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 1.18rem;
-    font-weight: 800;
-    color: var(--color-navy, #072B44);
-    font-variant-numeric: tabular-nums;
-  }
-  .zf-kpi-accent {
-    background: #072B44;
-    border-color: #072B44;
-  }
+  .zf-kpi span { display: block; font-size: 0.7rem; color: #5B7083; margin-bottom: 3px; }
+  .zf-kpi strong { font-family: var(--font-heading, 'Manrope', sans-serif); font-size: 1.12rem; font-weight: 800; color: #072B44; font-variant-numeric: tabular-nums; }
+  .zf-kpi-accent { background: #072B44; border-color: #072B44; }
   .zf-kpi-accent span { color: #B8D2E0; }
   .zf-kpi-accent strong { color: #22E58F; }
-
   .zf-charts-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    gap: 14px;
-    margin-bottom: 18px;
-  }
-  .zf-chart-box {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border, #DCE7EC);
-    border-radius: 14px;
-    padding: 16px;
-  }
-  .zf-chart-box h4 {
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.92rem;
-    font-weight: 800;
-    color: var(--color-navy, #072B44);
-    margin: 0 0 10px;
-  }
-  .zf-donut-wrap {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .zf-legend {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font-size: 0.8rem;
-    color: var(--color-navy, #072B44);
-  }
-  .zf-legend-item {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-  .zf-swatch {
-    width: 11px;
-    height: 11px;
-    border-radius: 3px;
-    flex-shrink: 0;
-  }
-
-  .zf-rep-table-wrap {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border, #DCE7EC);
-    border-radius: 14px;
-    overflow: hidden;
-    margin-bottom: 16px;
-  }
-  .zf-rep-table-scroll {
-    overflow-x: auto;
-  }
-  .zf-rep-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 520px;
-    font-size: 0.84rem;
-    font-variant-numeric: tabular-nums;
-  }
-  .zf-rep-table thead th {
-    background: var(--color-navy, #072B44);
-    color: #FFFFFF;
-    padding: 10px 12px;
-    text-align: right;
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.76rem;
-    font-weight: 700;
-  }
-  .zf-rep-table thead th:first-child,
-  .zf-rep-table tbody td:first-child { text-align: left; }
-  .zf-rep-table tbody td {
-    padding: 9px 12px;
-    border-bottom: 1px solid #EEF3F6;
-    text-align: right;
-  }
-  .zf-rep-table tbody tr:nth-child(even) { background: #F9FCFD; }
-
-  .zf-rep-notes {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 14px;
   }
-  .zf-note-box {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border, #DCE7EC);
-    border-left: 4px solid #0284C7;
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 0.8rem;
-    line-height: 1.5;
-    color: var(--color-text, #1E3345);
+  .zf-chart-box {
+    background: #FFFFFF; border: 1px solid #DCE7EC;
+    border-radius: 14px; padding: 14px;
   }
-  .zf-note-box strong {
-    display: block;
-    color: var(--color-navy, #072B44);
-    margin-bottom: 4px;
+  .zf-chart-box h4 {
     font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.88rem; font-weight: 800; color: #072B44; margin: 0 0 8px;
   }
+  .zf-donut-wrap { display: flex; align-items: center; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .zf-legend { display: flex; flex-direction: column; gap: 6px; font-size: 0.78rem; color: #072B44; }
+  .zf-legend-item { display: flex; align-items: center; gap: 6px; }
+  .zf-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .zf-rep-table-wrap { background: #FFFFFF; border: 1px solid #DCE7EC; border-radius: 14px; overflow: hidden; margin-bottom: 14px; }
+  .zf-rep-table-scroll { overflow-x: auto; }
+  .zf-rep-table { width: 100%; border-collapse: collapse; min-width: 500px; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+  .zf-rep-table thead th { background: #072B44; color: #FFFFFF; padding: 9px 11px; text-align: right; font-size: 0.74rem; }
+  .zf-rep-table thead th:first-child, .zf-rep-table tbody td:first-child { text-align: left; }
+  .zf-rep-table tbody td { padding: 7px 11px; border-bottom: 1px solid #EEF3F6; text-align: right; }
+  .zf-rep-table tbody tr:nth-child(even) { background: #F9FCFD; }
   .zf-rep-disclaimer {
-    background: #FBF9F3;
-    border: 1px solid #EAE0C8;
-    border-left: 4px solid #F5B014;
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 0.76rem;
-    line-height: 1.5;
-    color: #4B5F70;
+    background: #FBF9F3; border: 1px solid #EAE0C8; border-left: 4px solid #F5B014;
+    border-radius: 10px; padding: 11px 14px; font-size: 0.76rem; line-height: 1.5; color: #4B5F70;
   }
 
-  /* Responsive */
-  @media (max-width: 860px) {
-    .zf-wgc-grid,
-    .zf-charts-grid,
-    .zf-rep-notes { grid-template-columns: 1fr; }
+  @media (max-width: 900px) {
+    .zf-wgc-grid, .zf-charts-grid { grid-template-columns: 1fr; }
     .zf-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
-    .zf-wgc-card { padding: 18px 16px; }
+    .zf-wgc-card { padding: 16px 14px; }
+    .zf-wgc-mini-stats { grid-template-columns: repeat(2, 1fr); }
     .zf-modal-overlay { padding: 0; }
-    .zf-modal {
-      max-width: 100%;
-      width: 100%;
-      height: 100vh;
-      max-height: 100vh;
-      border-radius: 0;
-    }
-    .zf-modal-head { padding: 12px 14px; }
-    .zf-modal-body { padding: 14px 12px 24px; }
+    .zf-modal { max-width: 100%; height: 100vh; max-height: 100vh; border-radius: 0; }
     .zf-mbtn-label { display: none; }
-  }
-
-  /* Clean Branded PDF / Print Styles */
-  @media print {
-    body * { visibility: hidden !important; }
-    #zf-wgc-overlay,
-    #zf-wgc-overlay * { visibility: visible !important; }
-    #zf-wgc-overlay {
-      position: static !important;
-      background: #FFFFFF !important;
-      padding: 0 !important;
-      display: block !important;
-    }
-    .zf-modal {
-      max-width: 100% !important;
-      max-height: none !important;
-      box-shadow: none !important;
-      border-radius: 0 !important;
-    }
-    .zf-modal-body {
-      overflow: visible !important;
-      background: #FFFFFF !important;
-    }
-    .zf-modal-controls { display: none !important; }
-    .zf-rep-table thead { display: table-header-group; }
-    .zf-kpi-grid { grid-template-columns: repeat(4, 1fr) !important; }
   }
 </style>
 
-<section class="zf-wgc-section" id="wealth-growth-calculator" aria-label="Interactive Wealth Growth Calculator">
+<section class="zf-wgc-section" id="wealth-growth-calculator" aria-label="Interactive Financial Calculators">
   <div class="zf-wgc-card">
     <div class="zf-wgc-head">
-      <h2>Interactive Wealth Growth Calculator</h2>
-      <span class="zf-wgc-badge">Live Estimate</span>
+      <h2 id="zf-active-calc-title">Wealth Growth Calculator</h2>
+      <!-- Top-Right Submenu Switcher -->
+      <div class="zf-calc-tabs" role="tablist" aria-label="Switch Calculator">
+        <button type="button" class="zf-calc-tab active" data-calc="growth">Wealth Growth</button>
+        <button type="button" class="zf-calc-tab" data-calc="roi">ROI Return</button>
+        <button type="button" class="zf-calc-tab" data-calc="fd">Fixed Deposit / CD</button>
+      </div>
     </div>
 
     <div class="zf-wgc-grid">
-      <!-- Left: Sliders -->
+      <!-- Compact Left Inputs -->
       <div class="zf-wgc-inputs">
-        <div>
+        <div id="zf-f1-wrap">
           <div class="zf-wgc-field-top">
-            <label for="zf-in-initial">Initial Investment</label>
-            <span class="zf-wgc-val" id="zf-out-initial">$10,000</span>
+            <label for="zf-in-1" id="zf-lbl-1">Initial Investment</label>
+            <span class="zf-wgc-val" id="zf-out-1">$10,000</span>
           </div>
-          <input class="zf-wgc-range" type="range" id="zf-in-initial" min="0" max="200000" step="1000" value="10000">
+          <input class="zf-wgc-range" type="range" id="zf-in-1" min="0" max="200000" step="1000" value="10000">
         </div>
 
-        <div>
+        <div id="zf-f2-wrap">
           <div class="zf-wgc-field-top">
-            <label for="zf-in-monthly">Monthly Contribution</label>
-            <span class="zf-wgc-val" id="zf-out-monthly">$500</span>
+            <label for="zf-in-2" id="zf-lbl-2">Monthly Contribution</label>
+            <span class="zf-wgc-val" id="zf-out-2">$500</span>
           </div>
-          <input class="zf-wgc-range" type="range" id="zf-in-monthly" min="0" max="5000" step="50" value="500">
+          <input class="zf-wgc-range" type="range" id="zf-in-2" min="0" max="5000" step="50" value="500">
         </div>
 
-        <div>
+        <div id="zf-f3-wrap">
           <div class="zf-wgc-field-top">
-            <label for="zf-in-rate">Expected Annual Return</label>
-            <span class="zf-wgc-val" id="zf-out-rate">8.0%</span>
+            <label for="zf-in-3" id="zf-lbl-3">Expected Annual Return</label>
+            <span class="zf-wgc-val" id="zf-out-3">8.0%</span>
           </div>
-          <input class="zf-wgc-range" type="range" id="zf-in-rate" min="0" max="15" step="0.5" value="8">
+          <input class="zf-wgc-range" type="range" id="zf-in-3" min="0" max="15" step="0.5" value="8">
         </div>
 
+        <div id="zf-f4-wrap">
+          <div class="zf-wgc-field-top">
+            <label for="zf-in-4" id="zf-lbl-4">Duration (Years)</label>
+            <span class="zf-wgc-val" id="zf-out-4">20 Yrs</span>
+          </div>
+          <input class="zf-wgc-range" type="range" id="zf-in-4" min="1" max="40" step="1" value="20">
+        </div>
+
+        <!-- FD Payout Mode (shown only on Fixed Deposit tab) -->
+        <div id="zf-fd-mode-wrap" style="display:none;">
+          <div class="zf-wgc-field-top" style="margin-bottom:4px;">
+            <label for="zf-fd-mode">Interest Payout Method</label>
+          </div>
+          <select id="zf-fd-mode" class="zf-wgc-select">
+            <option value="monthly-payout">Monthly Payout (Simple — No Compounding)</option>
+            <option value="compound-monthly">Reinvested / Compounded Monthly</option>
+          </select>
+        </div>
+
+        <!-- Tax Rate Slider -->
         <div>
           <div class="zf-wgc-field-top">
-            <label for="zf-in-years">Investment Duration</label>
-            <span class="zf-wgc-val" id="zf-out-years">20 Years</span>
+            <label for="zf-in-tax">Estimated Tax on Gains</label>
+            <span class="zf-wgc-val" id="zf-out-tax" style="background:#FEF6E0;color:#9A6B12;">15%</span>
           </div>
-          <input class="zf-wgc-range" type="range" id="zf-in-years" min="1" max="40" step="1" value="20">
+          <input class="zf-wgc-range" type="range" id="zf-in-tax" min="0" max="35" step="1" value="15">
         </div>
 
         <div class="zf-wgc-actions">
-          <button type="button" class="zf-wgc-btn" id="zf-wgc-open">Calculate Now &amp; View Full Report &rarr;</button>
+          <button type="button" class="zf-wgc-btn" id="zf-wgc-open">Calculate Now &amp; PDF Report &rarr;</button>
           <button type="button" class="zf-wgc-reset" id="zf-wgc-reset">Reset</button>
         </div>
       </div>
 
-      <!-- Right: Live Preview & Rising Chart -->
+      <!-- Bigger Right Result View -->
       <div class="zf-wgc-preview">
         <div>
-          <span class="zf-wgc-prev-label">Projected Final Value</span>
-          <div class="zf-wgc-prev-total" id="zf-prev-total">$0</div>
+          <div class="zf-wgc-prev-top">
+            <div>
+              <span class="zf-wgc-prev-label" id="zf-prev-lbl">After-Tax Projected Value</span>
+              <div class="zf-wgc-prev-total" id="zf-prev-net">$0</div>
+            </div>
+            <span class="zf-wgc-net-pill" id="zf-prev-badge">Gross: $0</span>
+          </div>
+
           <div class="zf-wgc-mini-stats">
             <div class="zf-wgc-mini-stat">
-              <span>Total Contributed</span>
-              <strong id="zf-prev-contrib">$0</strong>
+              <span>Total Invested</span>
+              <strong id="zf-prev-invested">$0</strong>
             </div>
             <div class="zf-wgc-mini-stat">
-              <span>Estimated Growth</span>
-              <strong id="zf-prev-growth" style="color:#05A863;">$0</strong>
+              <span>Gross Profit</span>
+              <strong id="zf-prev-gross-profit" style="color:#05A863;">$0</strong>
+            </div>
+            <div class="zf-wgc-mini-stat">
+              <span>Est. Tax Drag</span>
+              <strong id="zf-prev-tax" style="color:#C53030;">$0</strong>
             </div>
           </div>
         </div>
-        <svg id="zf-live-chart" class="zf-wgc-live-svg" viewBox="0 0 360 125" fill="none" aria-label="Projected wealth growth chart"></svg>
-        <p class="zf-wgc-hint">Illustrative compounding estimate (monthly). Click <strong>Calculate Now</strong> for charts, yearly table &amp; PDF report.</p>
+
+        <svg id="zf-live-chart" class="zf-wgc-live-svg" viewBox="0 0 420 145" fill="none" aria-label="Growth projection chart"></svg>
+
+        <div class="zf-wgc-risk-box" id="zf-live-risk">
+          <strong>Risk &amp; Planning Note:</strong> Illustrative estimate only—actual returns fluctuate with market volatility, fees, and inflation.
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Shared Responsive Result Popup -->
+<!-- Responsive Result Popup -->
 <div class="zf-modal-overlay" id="zf-wgc-overlay" role="dialog" aria-modal="true" aria-labelledby="zf-modal-title">
   <div class="zf-modal">
     <div class="zf-modal-head">
       <div class="zf-modal-brand">
-        <!-- Brand Logo (Appears in Popup & PDF Report) -->
         <svg width="36" height="36" viewBox="0 0 44 44" fill="none" aria-hidden="true">
           <rect width="44" height="44" rx="10" fill="#05A863"/>
-          <rect x="8" y="25" width="6" height="11" rx="1.5" fill="#FFFFFF" fill-opacity="0.75"/>
-          <rect x="19" y="19" width="6" height="17" rx="1.5" fill="#FFFFFF" fill-opacity="0.9"/>
+          <rect x="8" y="25" width="6" height="11" rx="1.5" fill="#FFFFFF" fill-opacity="0.8"/>
+          <rect x="19" y="19" width="6" height="17" rx="1.5" fill="#FFFFFF" fill-opacity="0.92"/>
           <rect x="30" y="12" width="6" height="24" rx="1.5" fill="#FCD34D"/>
         </svg>
         <div>
-          <strong id="zf-modal-title">ZevoraFinance — Wealth Growth Report</strong>
+          <strong id="zf-modal-title">ZevoraFinance — Report</strong>
           <span id="zf-modal-date">Report Date: —</span>
         </div>
       </div>
-
       <div class="zf-modal-controls">
-        <button type="button" class="zf-mbtn zf-mbtn-pdf" id="zf-btn-pdf">&#11015; <span class="zf-mbtn-label">Download PDF</span></button>
+        <button type="button" class="zf-mbtn zf-mbtn-pdf" id="zf-btn-pdf">&#11015; <span class="zf-mbtn-label">Download PDF (2–3 Pages)</span></button>
         <button type="button" class="zf-mbtn" id="zf-btn-print">&#128424; <span class="zf-mbtn-label">Print</span></button>
         <button type="button" class="zf-mbtn zf-mbtn-close" id="zf-btn-close" aria-label="Close popup">&#10005;</button>
       </div>
     </div>
-
-    <div class="zf-modal-body">
-      <!-- 4 KPI Summary Cards -->
+    <div class="zf-modal-body" id="zf-modal-body-content">
       <div class="zf-kpi-grid">
-        <div class="zf-kpi">
-          <span>Initial Investment</span>
-          <strong id="zf-rep-initial">$0</strong>
-        </div>
-        <div class="zf-kpi">
-          <span>Total Contributions</span>
-          <strong id="zf-rep-contrib">$0</strong>
-        </div>
-        <div class="zf-kpi">
-          <span>Estimated Growth</span>
-          <strong id="zf-rep-growth" style="color:#05A863;">$0</strong>
-        </div>
-        <div class="zf-kpi zf-kpi-accent">
-          <span>Final Projected Value</span>
-          <strong id="zf-rep-final">$0</strong>
-        </div>
+        <div class="zf-kpi"><span>Total Invested</span><strong id="zf-rep-invested">$0</strong></div>
+        <div class="zf-kpi"><span>Gross Growth</span><strong id="zf-rep-gross-profit" style="color:#05A863;">$0</strong></div>
+        <div class="zf-kpi"><span>Est. Tax</span><strong id="zf-rep-tax" style="color:#C53030;">$0</strong></div>
+        <div class="zf-kpi zf-kpi-accent"><span>After-Tax Value</span><strong id="zf-rep-net">$0</strong></div>
       </div>
-
-      <!-- Charts Row -->
       <div class="zf-charts-grid">
         <div class="zf-chart-box">
-          <h4>Projected Balance Growth Over Time</h4>
-          <svg id="zf-modal-line" viewBox="0 0 460 185" style="width:100%;height:auto;display:block;" aria-label="Growth area chart"></svg>
+          <h4>Projected Balance Growth</h4>
+          <svg id="zf-modal-line" viewBox="0 0 460 175" style="width:100%;height:auto;display:block;"></svg>
         </div>
         <div class="zf-chart-box">
-          <h4>Final Portfolio Composition</h4>
+          <h4>After-Tax Composition</h4>
           <div class="zf-donut-wrap">
-            <svg id="zf-modal-donut" width="140" height="140" viewBox="0 0 140 140" aria-label="Portfolio composition donut chart"></svg>
+            <svg id="zf-modal-donut" width="132" height="132" viewBox="0 0 140 140"></svg>
             <div class="zf-legend" id="zf-modal-legend"></div>
           </div>
         </div>
       </div>
-
-      <!-- Yearly Breakdown Table -->
       <div class="zf-rep-table-wrap">
         <div class="zf-rep-table-scroll">
           <table class="zf-rep-table">
             <thead>
-              <tr>
-                <th>Year</th>
-                <th>Opening Balance</th>
-                <th>Annual Deposits</th>
-                <th>Estimated Interest</th>
-                <th>Ending Balance</th>
-              </tr>
+              <tr><th>Year</th><th>Opening</th><th>Added</th><th>Gross Interest</th><th>Ending (Gross)</th></tr>
             </thead>
             <tbody id="zf-rep-tbody"></tbody>
           </table>
         </div>
       </div>
-
-      <!-- Formula & Notes -->
-      <div class="zf-rep-notes">
-        <div class="zf-note-box">
-          <strong>Calculation Formula &amp; Method</strong>
-          Uses monthly compounding: <code>r = (annual rate / 100) / 12</code>. Each month the balance grows by <code>(1 + r)</code> plus the monthly contribution.
-        </div>
-        <div class="zf-note-box" style="border-left-color:#05A863;">
-          <strong>Important Notes</strong>
-          <span id="zf-rep-summary-note">Assumes steady monthly contributions and a constant illustrative annual return before taxes, fees, and inflation.</span>
-        </div>
-      </div>
-
-      <div class="zf-rep-disclaimer">
-        <strong>Financial Disclaimer:</strong> ZevoraFinance provides educational calculations for general informational purposes only. These projections are illustrative estimates based on your inputs—not guaranteed investment returns or personalized financial, tax, or legal advice.
-      </div>
+      <div class="zf-rep-disclaimer" id="zf-rep-note"></div>
     </div>
   </div>
 </div>
 
 <script>
   (function () {
-    var elInitial = document.getElementById('zf-in-initial');
-    var elMonthly = document.getElementById('zf-in-monthly');
-    var elRate = document.getElementById('zf-in-rate');
-    var elYears = document.getElementById('zf-in-years');
+    var mode = 'growth';
+    var in1 = document.getElementById('zf-in-1');
+    var in2 = document.getElementById('zf-in-2');
+    var in3 = document.getElementById('zf-in-3');
+    var in4 = document.getElementById('zf-in-4');
+    var inTax = document.getElementById('zf-in-tax');
+    var fdMode = document.getElementById('zf-fd-mode');
     var overlay = document.getElementById('zf-wgc-overlay');
+    var lastData = null;
 
-    function fmt(n) {
-      return '$' + Math.round(n).toLocaleString('en-US');
+    function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+
+    function configureMode(m) {
+      mode = m;
+      document.getElementById('zf-fd-mode-wrap').style.display = (m === 'fd') ? 'block' : 'none';
+      document.getElementById('zf-f3-wrap').style.display = (m === 'roi') ? 'none' : 'block';
+      if (m === 'growth') {
+        document.getElementById('zf-active-calc-title').textContent = 'Wealth Growth Calculator';
+        document.getElementById('zf-lbl-1').textContent = 'Initial Investment';
+        in1.min = 0; in1.max = 200000; in1.step = 1000; in1.value = 10000;
+        document.getElementById('zf-lbl-2').textContent = 'Monthly Contribution';
+        in2.min = 0; in2.max = 5000; in2.step = 50; in2.value = 500;
+        document.getElementById('zf-lbl-3').textContent = 'Expected Annual Return';
+        in3.min = 0; in3.max = 15; in3.step = 0.5; in3.value = 8;
+        document.getElementById('zf-lbl-4').textContent = 'Duration (Years)';
+        in4.min = 1; in4.max = 40; in4.step = 1; in4.value = 20;
+      } else if (m === 'roi') {
+        document.getElementById('zf-active-calc-title').textContent = 'ROI Return Calculator';
+        document.getElementById('zf-lbl-1').textContent = 'Initial Investment';
+        in1.min = 500; in1.max = 250000; in1.step = 500; in1.value = 10000;
+        document.getElementById('zf-lbl-2').textContent = 'Final Value';
+        in2.min = 500; in2.max = 500000; in2.step = 500; in2.value = 22000;
+        document.getElementById('zf-lbl-4').textContent = 'Holding Period (Years)';
+        in4.min = 1; in4.max = 30; in4.step = 1; in4.value = 5;
+      } else {
+        document.getElementById('zf-active-calc-title').textContent = 'Fixed Deposit / CD Calculator';
+        document.getElementById('zf-lbl-1').textContent = 'Deposit Amount';
+        in1.min = 1000; in1.max = 250000; in1.step = 1000; in1.value = 10000;
+        document.getElementById('zf-lbl-2').textContent = 'Annual Interest Rate';
+        in2.min = 0.5; in2.max = 12; in2.step = 0.25; in2.value = 5;
+        document.getElementById('zf-lbl-4').textContent = 'Deposit Term (Years)';
+        in4.min = 1; in4.max = 20; in4.step = 1; in4.value = 3;
+      }
+      updateLive();
     }
 
     function compute() {
-      var initial = parseFloat(elInitial.value) || 0;
-      var monthly = parseFloat(elMonthly.value) || 0;
-      var rate = parseFloat(elRate.value) || 0;
-      var years = Math.max(1, parseInt(elYears.value, 10) || 1);
-      var r = (rate / 100) / 12;
+      var v1 = parseFloat(in1.value) || 0;
+      var v2 = parseFloat(in2.value) || 0;
+      var v3 = parseFloat(in3.value) || 0;
+      var years = Math.max(1, parseInt(in4.value, 10) || 1);
+      var taxRate = (parseFloat(inTax.value) || 0) / 100;
+      var rows = [], invested = 0, grossFinal = 0, grossProfit = 0, riskNote = '', title = '';
 
-      var balance = initial;
-      var rows = [];
-      for (var y = 1; y <= years; y++) {
-        var opening = balance;
-        var yearlyDep = 0;
-        for (var m = 1; m <= 12; m++) {
-          balance = balance * (1 + r) + monthly;
-          yearlyDep += monthly;
+      if (mode === 'growth') {
+        title = 'Wealth Growth Report';
+        var r = (v3 / 100) / 12, bal = v1;
+        for (var y = 1; y <= years; y++) {
+          var open = bal, dep = 0;
+          for (var mo = 1; mo <= 12; mo++) { bal = bal * (1 + r) + v2; dep += v2; }
+          rows.push({ year: y, opening: open, added: dep, interest: bal - open - dep, ending: bal });
         }
-        var interest = balance - opening - yearlyDep;
-        rows.push({ year: y, opening: opening, deposits: yearlyDep, interest: interest, ending: balance });
+        invested = v1 + v2 * 12 * years;
+        grossFinal = bal;
+        grossProfit = grossFinal - invested;
+        riskNote = 'With ' + v3.toFixed(1) + '% illustrative return over ' + years + ' years, market downturns and fees can reduce actual gains. Higher expected returns typically carry higher volatility—consider diversification.';
+      } else if (mode === 'roi') {
+        title = 'ROI Return Report';
+        invested = v1; grossFinal = v2; grossProfit = v2 - v1;
+        var cagr = v1 > 0 ? Math.pow(v2 / v1, 1 / years) - 1 : 0;
+        var b = v1;
+        for (var y2 = 1; y2 <= years; y2++) {
+          var o2 = b; b = b * (1 + cagr);
+          rows.push({ year: y2, opening: o2, added: 0, interest: b - o2, ending: b });
+        }
+        riskNote = 'Total ROI: ' + ((invested > 0 ? (grossProfit / invested) * 100 : 0).toFixed(1)) + '% · Annualized (CAGR): ' + (cagr * 100).toFixed(2) + '%. Past gains do not guarantee future performance; check fees and holding-period taxes.';
+      } else {
+        title = 'Fixed Deposit / CD Report';
+        invested = v1;
+        var rate = v2 / 100;
+        if (fdMode.value === 'monthly-payout') {
+          var monthlyPay = (v1 * rate) / 12;
+          var yearlyInt = monthlyPay * 12;
+          var cum = v1;
+          for (var y3 = 1; y3 <= years; y3++) {
+            cum += yearlyInt;
+            rows.push({ year: y3, opening: v1, added: 0, interest: yearlyInt, ending: cum });
+          }
+          grossProfit = yearlyInt * years;
+          grossFinal = v1 + grossProfit;
+          riskNote = 'Simple monthly payout: est. ' + fmt(monthlyPay) + '/month (principal stays unchanged, NO compounding). Actual CDs may apply day-count rules, taxes, and early-withdrawal penalties.';
+        } else {
+          var rm = rate / 12, b3 = v1;
+          for (var y4 = 1; y4 <= years; y4++) {
+            var o4 = b3;
+            for (var m4 = 1; m4 <= 12; m4++) b3 = b3 * (1 + rm);
+            rows.push({ year: y4, opening: o4, added: 0, interest: b3 - o4, ending: b3 });
+          }
+          grossFinal = b3; grossProfit = b3 - v1;
+          riskNote = 'Reinvested monthly compounding increases total yield over time, but early withdrawals may trigger bank penalties and inflation can reduce real purchasing power.';
+        }
       }
-      var totalDeposits = monthly * years * 12;
-      var totalContributed = initial + totalDeposits;
-      var growth = balance - totalContributed;
-      return { initial: initial, monthly: monthly, rate: rate, years: years, totalDeposits: totalDeposits, totalContributed: totalContributed, growth: growth, final: balance, rows: rows };
+
+      var taxAmount = grossProfit > 0 ? grossProfit * taxRate : 0;
+      var netFinal = grossFinal - taxAmount;
+      return { title: title, mode: mode, invested: invested, grossProfit: grossProfit, grossFinal: grossFinal, taxRate: taxRate, taxAmount: taxAmount, netFinal: netFinal, years: years, rows: rows, riskNote: riskNote };
     }
 
-    function drawAreaChart(svgEl, d, w, h) {
-      if (!svgEl) return;
-      var pad = { t: 14, r: 10, b: 22, l: 10 };
-      var cw = w - pad.l - pad.r;
-      var ch = h - pad.t - pad.b;
-      var maxVal = Math.max(d.final, d.totalContributed, 1);
-
-      var ptsTotal = [{ x: pad.l, y: pad.t + ch - (d.initial / maxVal) * ch }];
-      var ptsContrib = [{ x: pad.l, y: pad.t + ch - (d.initial / maxVal) * ch }];
-      d.rows.forEach(function (row, idx) {
-        var x = pad.l + ((idx + 1) / d.years) * cw;
-        var contrib = d.initial + d.monthly * 12 * (idx + 1);
-        ptsTotal.push({ x: x, y: pad.t + ch - (row.ending / maxVal) * ch });
-        ptsContrib.push({ x: x, y: pad.t + ch - (contrib / maxVal) * ch });
+    function lineChartSvg(d, w, h) {
+      var pad = { t: 14, r: 10, b: 22, l: 10 }, cw = w - 20, ch = h - 36;
+      var maxV = Math.max(d.grossFinal, d.invested, 1);
+      var pts = [{ x: pad.l, y: pad.t + ch - (d.rows[0].opening / maxV) * ch }];
+      d.rows.forEach(function (r, i) {
+        pts.push({ x: pad.l + ((i + 1) / d.years) * cw, y: pad.t + ch - (r.ending / maxV) * ch });
       });
-
-      var lineT = ptsTotal.map(function (p, i) { return (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' ');
-      var areaT = lineT + ' L' + (pad.l + cw).toFixed(1) + ' ' + (pad.t + ch) + ' L' + pad.l + ' ' + (pad.t + ch) + ' Z';
-      var lineC = ptsContrib.map(function (p, i) { return (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' ');
-
-      svgEl.innerHTML =
-        '<defs><linearGradient id="zfWgcFill' + w + '" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0%" stop-color="#05A863" stop-opacity="0.32"/>' +
-        '<stop offset="100%" stop-color="#05A863" stop-opacity="0.02"/>' +
-        '</linearGradient></defs>' +
-        '<line x1="' + pad.l + '" y1="' + (pad.t + ch) + '" x2="' + (pad.l + cw) + '" y2="' + (pad.t + ch) + '" stroke="#CBD5E1" stroke-width="1"/>' +
-        '<path d="' + areaT + '" fill="url(#zfWgcFill' + w + ')"/>' +
-        '<path d="' + lineT + '" stroke="#05A863" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
-        '<path d="' + lineC + '" stroke="#072B44" stroke-width="2" stroke-dasharray="5 4" fill="none"/>' +
+      var l = pts.map(function (p, i) { return (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' ');
+      var a = l + ' L' + (pad.l + cw).toFixed(1) + ' ' + (pad.t + ch) + ' L' + pad.l + ' ' + (pad.t + ch) + ' Z';
+      return '<defs><linearGradient id="zfg' + w + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#05A863" stop-opacity="0.34"/><stop offset="100%" stop-color="#05A863" stop-opacity="0.03"/></linearGradient></defs>' +
+        '<line x1="' + pad.l + '" y1="' + (pad.t + ch) + '" x2="' + (pad.l + cw) + '" y2="' + (pad.t + ch) + '" stroke="#CBD5E1"/>' +
+        '<path d="' + a + '" fill="url(#zfg' + w + ')"/><path d="' + l + '" stroke="#05A863" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
         '<text x="' + pad.l + '" y="' + (h - 5) + '" font-size="10" fill="#5B7083">Start</text>' +
         '<text x="' + (w - pad.r) + '" y="' + (h - 5) + '" font-size="10" fill="#5B7083" text-anchor="end">Year ' + d.years + '</text>';
     }
 
-    function drawDonut(d) {
-      var svg = document.getElementById('zf-modal-donut');
-      var legend = document.getElementById('zf-modal-legend');
-      if (!svg || !legend) return;
-      var total = Math.max(d.final, 1);
-      var circ = 2 * Math.PI * 52;
-      var pInit = d.initial / total;
-      var pDep = d.totalDeposits / total;
-      var pGrow = Math.max(d.growth, 0) / total;
-
-      var s1 = pInit * circ, s2 = pDep * circ, s3 = pGrow * circ;
-      svg.innerHTML =
-        '<circle cx="70" cy="70" r="52" fill="none" stroke="#EEF3F6" stroke-width="18"/>' +
-        '<circle cx="70" cy="70" r="52" fill="none" stroke="#072B44" stroke-width="18" stroke-dasharray="' + s1 + ' ' + circ + '" transform="rotate(-90 70 70)"/>' +
-        '<circle cx="70" cy="70" r="52" fill="none" stroke="#0284C7" stroke-width="18" stroke-dasharray="' + s2 + ' ' + circ + '" stroke-dashoffset="' + (-s1) + '" transform="rotate(-90 70 70)"/>' +
-        '<circle cx="70" cy="70" r="52" fill="none" stroke="#05A863" stroke-width="18" stroke-dasharray="' + s3 + ' ' + circ + '" stroke-dashoffset="' + (-(s1 + s2)) + '" transform="rotate(-90 70 70)"/>' +
-        '<text x="70" y="74" text-anchor="middle" font-size="13" font-weight="800" fill="#072B44">' + Math.round(pGrow * 100) + '%</text>';
-
-      legend.innerHTML =
-        '<div class="zf-legend-item"><span class="zf-swatch" style="background:#072B44;"></span>Initial: <strong>' + fmt(d.initial) + '</strong></div>' +
-        '<div class="zf-legend-item"><span class="zf-swatch" style="background:#0284C7;"></span>Deposits: <strong>' + fmt(d.totalDeposits) + '</strong></div>' +
-        '<div class="zf-legend-item"><span class="zf-swatch" style="background:#05A863;"></span>Growth: <strong>' + fmt(d.growth) + '</strong></div>';
+    function donutSvg(d) {
+      var netGrow = Math.max(d.grossProfit - d.taxAmount, 0);
+      var total = Math.max(d.invested + netGrow + d.taxAmount, 1), c = 2 * Math.PI * 52;
+      var s1 = (d.invested / total) * c, s2 = (netGrow / total) * c, s3 = (d.taxAmount / total) * c;
+      var pct = Math.round((netGrow / total) * 100);
+      return '<circle cx="70" cy="70" r="52" fill="none" stroke="#EEF3F6" stroke-width="18"/>' +
+        '<circle cx="70" cy="70" r="52" fill="none" stroke="#072B44" stroke-width="18" stroke-dasharray="' + s1 + ' ' + c + '" transform="rotate(-90 70 70)"/>' +
+        '<circle cx="70" cy="70" r="52" fill="none" stroke="#05A863" stroke-width="18" stroke-dasharray="' + s2 + ' ' + c + '" stroke-dashoffset="' + (-s1) + '" transform="rotate(-90 70 70)"/>' +
+        '<circle cx="70" cy="70" r="52" fill="none" stroke="#D64545" stroke-width="18" stroke-dasharray="' + s3 + ' ' + c + '" stroke-dashoffset="' + (-(s1 + s2)) + '" transform="rotate(-90 70 70)"/>' +
+        '<text x="70" y="74" text-anchor="middle" font-size="13" font-weight="800" fill="#072B44">' + pct + '%</text>';
     }
 
     function updateLive() {
-      var d = compute();
-      document.getElementById('zf-out-initial').textContent = fmt(d.initial);
-      document.getElementById('zf-out-monthly').textContent = fmt(d.monthly);
-      document.getElementById('zf-out-rate').textContent = d.rate.toFixed(1) + '%';
-      document.getElementById('zf-out-years').textContent = d.years + (d.years === 1 ? ' Year' : ' Years');
-      document.getElementById('zf-prev-total').textContent = fmt(d.final);
-      document.getElementById('zf-prev-contrib').textContent = fmt(d.totalContributed);
-      document.getElementById('zf-prev-growth').textContent = fmt(d.growth);
-      drawAreaChart(document.getElementById('zf-live-chart'), d, 360, 125);
+      var d = compute(); lastData = d;
+      if (mode === 'growth') {
+        document.getElementById('zf-out-1').textContent = fmt(in1.value);
+        document.getElementById('zf-out-2').textContent = fmt(in2.value);
+        document.getElementById('zf-out-3').textContent = parseFloat(in3.value).toFixed(1) + '%';
+      } else if (mode === 'roi') {
+        document.getElementById('zf-out-1').textContent = fmt(in1.value);
+        document.getElementById('zf-out-2').textContent = fmt(in2.value);
+      } else {
+        document.getElementById('zf-out-1').textContent = fmt(in1.value);
+        document.getElementById('zf-out-2').textContent = parseFloat(in2.value).toFixed(2) + '%';
+      }
+      document.getElementById('zf-out-4').textContent = d.years + (d.years === 1 ? ' Yr' : ' Yrs');
+      document.getElementById('zf-out-tax').textContent = Math.round(d.taxRate * 100) + '%';
+
+      document.getElementById('zf-prev-net').textContent = fmt(d.netFinal);
+      document.getElementById('zf-prev-badge').textContent = 'Gross: ' + fmt(d.grossFinal);
+      document.getElementById('zf-prev-invested').textContent = fmt(d.invested);
+      document.getElementById('zf-prev-gross-profit').textContent = fmt(d.grossProfit);
+      document.getElementById('zf-prev-tax').textContent = fmt(d.taxAmount);
+      document.getElementById('zf-live-chart').innerHTML = lineChartSvg(d, 420, 145);
+      document.getElementById('zf-live-risk').innerHTML = '<strong>Risk &amp; Planning Note:</strong> ' + d.riskNote;
     }
 
     function openPopup() {
-      var d = compute();
-      document.getElementById('zf-modal-date').textContent = 'Report Date: ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-      document.getElementById('zf-rep-initial').textContent = fmt(d.initial);
-      document.getElementById('zf-rep-contrib').textContent = fmt(d.totalDeposits);
-      document.getElementById('zf-rep-growth').textContent = fmt(d.growth);
-      document.getElementById('zf-rep-final').textContent = fmt(d.final);
-      document.getElementById('zf-rep-summary-note').textContent =
-        'Starting with ' + fmt(d.initial) + ' and adding ' + fmt(d.monthly) + '/month at an illustrative ' + d.rate.toFixed(1) + '% annual return over ' + d.years + ' years yields an estimated ' + fmt(d.final) + ' before taxes, fees, and inflation.';
-
-      drawAreaChart(document.getElementById('zf-modal-line'), d, 460, 185);
-      drawDonut(d);
-
+      var d = compute(); lastData = d;
+      var dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+      document.getElementById('zf-modal-title').textContent = 'ZevoraFinance — ' + d.title;
+      document.getElementById('zf-modal-date').textContent = 'Generated: ' + dateStr;
+      document.getElementById('zf-rep-invested').textContent = fmt(d.invested);
+      document.getElementById('zf-rep-gross-profit').textContent = fmt(d.grossProfit);
+      document.getElementById('zf-rep-tax').textContent = fmt(d.taxAmount);
+      document.getElementById('zf-rep-net').textContent = fmt(d.netFinal);
+      document.getElementById('zf-modal-line').innerHTML = lineChartSvg(d, 460, 175);
+      document.getElementById('zf-modal-donut').innerHTML = donutSvg(d);
+      document.getElementById('zf-modal-legend').innerHTML =
+        '<div class="zf-legend-item"><span class="zf-swatch" style="background:#072B44;"></span>Invested: <strong>' + fmt(d.invested) + '</strong></div>' +
+        '<div class="zf-legend-item"><span class="zf-swatch" style="background:#05A863;"></span>Net Gain: <strong>' + fmt(Math.max(d.grossProfit - d.taxAmount, 0)) + '</strong></div>' +
+        '<div class="zf-legend-item"><span class="zf-swatch" style="background:#D64545;"></span>Tax (' + Math.round(d.taxRate * 100) + '%): <strong>' + fmt(d.taxAmount) + '</strong></div>';
       document.getElementById('zf-rep-tbody').innerHTML = d.rows.map(function (r) {
-        return '<tr><td>Year ' + r.year + '</td><td>' + fmt(r.opening) + '</td><td>' + fmt(r.deposits) + '</td><td style="color:#05A863;font-weight:700;">' + fmt(r.interest) + '</td><td><strong>' + fmt(r.ending) + '</strong></td></tr>';
+        return '<tr><td>Year ' + r.year + '</td><td>' + fmt(r.opening) + '</td><td>' + fmt(r.added) + '</td><td style="color:#05A863;font-weight:700;">' + fmt(r.interest) + '</td><td><strong>' + fmt(r.ending) + '</strong></td></tr>';
       }).join('');
-
+      document.getElementById('zf-rep-note').innerHTML = '<strong>Notes &amp; Disclaimer:</strong> ' + d.riskNote + ' All figures are educational estimates—not financial, tax, or legal advice.';
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
 
-    function closePopup() {
-      overlay.classList.remove('open');
-      document.body.style.overflow = '';
+    /* Dedicated Clean 2-3 Page Print/PDF Document (ZERO blank pages!) */
+    function printCleanPDF() {
+      var d = lastData || compute();
+      var dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+      var rowsHtml = d.rows.map(function (r) {
+        return '<tr><td>Year ' + r.year + '</td><td>' + fmt(r.opening) + '</td><td>' + fmt(r.added) + '</td><td style="color:#05A863;font-weight:700;">' + fmt(r.interest) + '</td><td><strong>' + fmt(r.ending) + '</strong></td></tr>';
+      }).join('');
+      var netGrow = Math.max(d.grossProfit - d.taxAmount, 0);
+
+      var win = window.open('', '_blank', 'width=900,height=700');
+      if (!win) { alert('Please allow popups to download/print the clean PDF report.'); return; }
+      win.document.write(
+        '<!DOCTYPE html><html><head><meta charset="utf-8"><title>ZevoraFinance — ' + d.title + '</title>' +
+        '<style>' +
+        '@page{size:A4;margin:12mm 14mm;}' +
+        'body{font-family:Inter,Arial,sans-serif;color:#1E3345;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
+        '.hdr{display:flex;justify-content:space-between;align-items:center;background:#072B44;color:#fff;padding:14px 18px;border-radius:10px;border-bottom:4px solid #05A863;margin-bottom:14px;}' +
+        '.brand{display:flex;align-items:center;gap:10px;}' +
+        '.brand h1{font-size:16pt;margin:0;line-height:1.1;}' +
+        '.brand small{color:#B8D2E0;font-size:9pt;}' +
+        '.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}' +
+        '.kpi{border:1px solid #DCE7EC;border-radius:8px;padding:10px;background:#F7FAFC;}' +
+        '.kpi span{font-size:8pt;color:#5B7083;display:block;margin-bottom:3px;}' +
+        '.kpi strong{font-size:13pt;color:#072B44;}' +
+        '.kpi.dark{background:#072B44;border-color:#072B44;}.kpi.dark span{color:#B8D2E0;}.kpi.dark strong{color:#22E58F;}' +
+        '.charts{display:grid;grid-template-columns:1.45fr 1fr;gap:12px;margin-bottom:14px;}' +
+        '.cbox{border:1px solid #DCE7EC;border-radius:10px;padding:10px 12px;}' +
+        '.cbox h3{font-size:9.5pt;margin:0 0 6px;color:#072B44;}' +
+        'table{width:100%;border-collapse:collapse;font-size:8.5pt;margin-bottom:12px;}' +
+        'thead{display:table-header-group;}' +
+        'tr{break-inside:avoid;}' +
+        'th{background:#072B44;color:#fff;padding:6px 8px;text-align:right;}th:first-child,td:first-child{text-align:left;}' +
+        'td{padding:5px 8px;border-bottom:1px solid #E5EEF3;text-align:right;}' +
+        'tbody tr:nth-child(even){background:#F7FAFC;}' +
+        '.note{border:1px solid #EAE0C8;border-left:4px solid #F5B014;background:#FBF9F3;padding:9px 12px;border-radius:8px;font-size:8.2pt;line-height:1.45;}' +
+        '.foot{margin-top:10px;font-size:7.8pt;color:#64748B;text-align:center;}' +
+        '</style></head><body>' +
+        '<div class="hdr"><div class="brand">' +
+        '<svg width="36" height="36" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="10" fill="#05A863"/><rect x="8" y="25" width="6" height="11" rx="1.5" fill="#fff" fill-opacity="0.8"/><rect x="19" y="19" width="6" height="17" rx="1.5" fill="#fff"/><rect x="30" y="12" width="6" height="24" rx="1.5" fill="#FCD34D"/></svg>' +
+        '<div><h1>ZevoraFinance</h1><small>' + d.title + ' · zevorafinance.com</small></div></div>' +
+        '<div style="text-align:right;font-size:8.5pt;color:#CBE0EC;">Generated<br><strong style="color:#fff;">' + dateStr + '</strong></div></div>' +
+        '<div class="kpis">' +
+        '<div class="kpi"><span>Total Invested</span><strong>' + fmt(d.invested) + '</strong></div>' +
+        '<div class="kpi"><span>Gross Growth</span><strong style="color:#05A863;">' + fmt(d.grossProfit) + '</strong></div>' +
+        '<div class="kpi"><span>Est. Tax (' + Math.round(d.taxRate * 100) + '%)</span><strong style="color:#C53030;">' + fmt(d.taxAmount) + '</strong></div>' +
+        '<div class="kpi dark"><span>After-Tax Value</span><strong>' + fmt(d.netFinal) + '</strong></div></div>' +
+        '<div class="charts"><div class="cbox"><h3>Projected Balance Growth</h3><svg viewBox="0 0 460 155" style="width:100%;height:auto;">' + lineChartSvg(d, 460, 155) + '</svg></div>' +
+        '<div class="cbox"><h3>After-Tax Composition</h3><div style="display:flex;align-items:center;gap:12px;">' +
+        '<svg width="110" height="110" viewBox="0 0 140 140">' + donutSvg(d) + '</svg>' +
+        '<div style="font-size:8.2pt;line-height:1.7;"><div>Invested: <strong>' + fmt(d.invested) + '</strong></div><div>Net Gain: <strong style="color:#05A863;">' + fmt(netGrow) + '</strong></div><div>Est. Tax: <strong style="color:#C53030;">' + fmt(d.taxAmount) + '</strong></div></div></div></div></div>' +
+        '<table><thead><tr><th>Year</th><th>Opening Balance</th><th>Added</th><th>Gross Interest</th><th>Ending (Gross)</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+        '<div class="note"><strong>Notes &amp; Disclaimer:</strong> ' + d.riskNote + ' Educational estimates only—not personalized financial, investment, tax, or legal advice. Investing involves risk, including possible loss of principal.</div>' +
+        '<div class="foot">&copy; ZevoraFinance.com · Build Wealth. Invest With Confidence.</div>' +
+        '</body></html>'
+      );
+      win.document.close();
+      win.focus();
+      setTimeout(function () { win.print(); }, 250);
     }
 
-    [elInitial, elMonthly, elRate, elYears].forEach(function (el) { el.addEventListener('input', updateLive); });
-    document.getElementById('zf-wgc-open').addEventListener('click', openPopup);
-    document.getElementById('zf-btn-close').addEventListener('click', closePopup);
-    overlay.addEventListener('click', function (e) { if (e.target === overlay) closePopup(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closePopup(); });
-    document.getElementById('zf-btn-print').addEventListener('click', function () { window.print(); });
-    document.getElementById('zf-btn-pdf').addEventListener('click', function () { window.print(); });
-    document.getElementById('zf-wgc-reset').addEventListener('click', function () {
-      elInitial.value = 10000; elMonthly.value = 500; elRate.value = 8; elYears.value = 20; updateLive();
+    document.querySelectorAll('.zf-calc-tab').forEach(function (t) {
+      t.addEventListener('click', function () {
+        document.querySelectorAll('.zf-calc-tab').forEach(function (b) { b.classList.remove('active'); });
+        t.classList.add('active');
+        configureMode(t.getAttribute('data-calc'));
+      });
     });
+
+    [in1, in2, in3, in4, inTax, fdMode].forEach(function (el) { el.addEventListener('input', updateLive); el.addEventListener('change', updateLive); });
+    document.getElementById('zf-wgc-open').addEventListener('click', openPopup);
+    document.getElementById('zf-btn-close').addEventListener('click', function () { overlay.classList.remove('open'); document.body.style.overflow = ''; });
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) { overlay.classList.remove('open'); document.body.style.overflow = ''; } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) { overlay.classList.remove('open'); document.body.style.overflow = ''; } });
+    document.getElementById('zf-btn-pdf').addEventListener('click', printCleanPDF);
+    document.getElementById('zf-btn-print').addEventListener('click', printCleanPDF);
+    document.getElementById('zf-wgc-reset').addEventListener('click', function () { configureMode(mode); });
 
     updateLive();
   })();
