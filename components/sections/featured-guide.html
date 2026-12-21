@@ -5,9 +5,17 @@
   </div>
 
   <div class="zf-fg-grid">
-    <!-- Left Large Feature Card -->
-    <article class="zf-fg-main" style="--fg-img: url('/images/hero-investing.jpg');">
-      <div class="zf-fg-main-overlay">
+    <!-- Left Large Feature Card: Image separate above, text clean below -->
+    <article class="zf-fg-main">
+      <a href="/investing/portfolio-allocation/" class="zf-fg-main-media" aria-label="The 2026 Macro Shift: Where Top Funds Are Deploying Capital Now">
+        <img
+          src="/images/hero-investing.jpg"
+          alt="The 2026 Macro Shift"
+          class="zf-fg-main-img"
+          loading="lazy"
+        />
+      </a>
+      <div class="zf-fg-main-body">
         <span class="zf-fg-tag">SPECIAL REPORT</span>
         <h3>
           <a href="/investing/portfolio-allocation/">
@@ -117,71 +125,79 @@
   }
 
   .zf-fg-main {
-    position: relative;
-    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e2e8f0;
     border-radius: 14px;
     overflow: hidden;
-    background-color: #041b2d;
-    background-image: var(--fg-img);
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: flex-end;
+    background: #ffffff;
   }
 
-  .zf-fg-main-overlay {
+  .zf-fg-main-media {
+    display: block;
     width: 100%;
-    padding: 24px;
-    background: linear-gradient(
-      180deg,
-      rgba(4, 27, 45, 0.08) 0%,
-      rgba(4, 27, 45, 0.72) 55%,
-      rgba(4, 27, 45, 0.94) 100%
-    );
-    color: #ffffff;
+    height: 220px;
+    overflow: hidden;
+    background: #041b2d;
+  }
+
+  .zf-fg-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .zf-fg-main-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
   }
 
   .zf-fg-tag {
-    display: inline-block;
+    align-self: flex-start;
     padding: 4px 10px;
     border-radius: 6px;
-    background: #05a863;
-    color: #ffffff;
+    background: #eaf4f6;
+    color: #072b44;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.06em;
-    margin-bottom: 10px;
   }
 
   .zf-fg-main h3 {
-    margin: 0 0 8px;
-    font-size: clamp(20px, 2.2vw, 26px);
-    line-height: 1.22;
+    margin: 0;
+    font-size: clamp(19px, 2vw, 23px);
+    line-height: 1.28;
     font-weight: 800;
   }
 
   .zf-fg-main h3 a {
-    color: #ffffff;
+    color: #072b44;
     text-decoration: none;
   }
 
   .zf-fg-main h3 a:hover {
-    text-decoration: underline;
+    color: #05a863;
   }
 
   .zf-fg-main p {
-    margin: 0 0 14px;
+    margin: 0;
     font-size: 14px;
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.55;
+    color: #475569;
   }
 
   .zf-fg-meta {
+    margin-top: auto;
+    padding-top: 8px;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     font-size: 12.5px;
-    color: rgba(255, 255, 255, 0.78);
+    color: #64748b;
   }
 
   .zf-fg-side {
@@ -237,8 +253,8 @@
       grid-template-columns: 1fr;
     }
 
-    .zf-fg-main {
-      min-height: 270px;
+    .zf-fg-main-media {
+      height: 200px;
     }
   }
 
