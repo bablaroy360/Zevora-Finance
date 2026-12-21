@@ -1,0 +1,109 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Gold, Silver & Commodities 2026 Outlook Banner
+     File: /components/sections/gold-outlook-banner.html
+     Image: /images/banner-gold.jpg
+     ========================================================================== -->
+
+<style>
+  .zf-gold-banner {
+    position: relative;
+    width: 100%;
+    min-height: 230px;
+    border-radius: 18px;
+    overflow: hidden;
+    background-color: #06352B;
+    background-image:
+      linear-gradient(
+        92deg,
+        rgba(4, 34, 28, 0.88) 0%,
+        rgba(6, 53, 43, 0.62) 45%,
+        rgba(6, 53, 43, 0.00) 76%
+      ),
+      url('/images/banner-gold.jpg');
+    background-size: cover;
+    background-position: right bottom;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 34px 32px;
+    margin: 22px 0;
+    box-shadow: 0 10px 28px rgba(4, 27, 45, 0.14);
+    border-left: 4px solid #F5B014;
+  }
+  .zf-gold-inner {
+    max-width: 560px;
+    position: relative;
+    z-index: 2;
+  }
+  .zf-gold-banner h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+    font-weight: 800;
+    line-height: 1.18;
+    color: #FDE68A;
+    margin: 0 0 14px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+  }
+  .zf-gold-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .zf-gold-pill {
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(253, 230, 138, 0.35);
+    color: #FEF3C7;
+    font-size: 0.75rem;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .zf-gold-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 10px;
+    background-color: #D4AF37;
+    color: #072B44 !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    transition: filter 150ms ease, transform 150ms ease;
+  }
+  .zf-gold-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+  @media (max-width: 720px) {
+    .zf-gold-banner {
+      padding: 26px 20px;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(4, 34, 28, 0.88) 0%,
+          rgba(6, 53, 43, 0.76) 70%,
+          rgba(4, 34, 28, 0.90) 100%
+        ),
+        url('/images/banner-gold.jpg');
+    }
+  }
+</style>
+
+<section class="zf-gold-banner" aria-label="Gold, Silver and Commodities 2026 Outlook">
+  <div class="zf-gold-inner">
+    <h2>Gold, Silver &amp; Commodities<br>2026 Outlook</h2>
+    <div class="zf-gold-pills">
+      <span class="zf-gold-pill">Inflation Hedges</span>
+      <span class="zf-gold-pill">Precious Metals</span>
+      <span class="zf-gold-pill">Macro Cycles</span>
+    </div>
+    <a href="/markets/gold-commodities/" class="zf-gold-btn">Explore Commodities Outlook &rarr;</a>
+  </div>
+</section>
