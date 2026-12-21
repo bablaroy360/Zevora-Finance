@@ -1,0 +1,113 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Real Estate & REITs Wealth Strategy Banner (Slim 21:9)
+     File: /components/sections/real-estate-banner.html
+     Image: /images/banner-real-estate.jpg
+     ========================================================================== -->
+
+<style>
+  .zf-re-banner {
+    position: relative;
+    width: 100%;
+    min-height: 225px;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #06352B;
+    background-image:
+      linear-gradient(
+        92deg,
+        rgba(4, 34, 28, 0.90) 0%,
+        rgba(6, 53, 43, 0.65) 48%,
+        rgba(6, 53, 43, 0.00) 78%
+      ),
+      url('/images/banner-real-estate.jpg');
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 30px 32px;
+    margin: 20px 0;
+    box-shadow: 0 8px 24px rgba(4, 27, 45, 0.16);
+    border-left: 4px solid #F5B014;
+  }
+  .zf-re-inner {
+    max-width: 580px;
+    position: relative;
+    z-index: 2;
+  }
+  .zf-re-banner h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: clamp(1.38rem, 2.3vw, 1.92rem);
+    font-weight: 800;
+    line-height: 1.18;
+    color: #FFFFFF;
+    margin: 0 0 12px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.34);
+  }
+  .zf-re-list {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.86rem;
+    color: #E2F5EE;
+  }
+  .zf-re-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+  }
+  .zf-re-list li::before {
+    content: '✓';
+    color: #22E58F;
+    font-weight: 800;
+  }
+  .zf-re-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 9px;
+    background-color: #D4AF37;
+    color: #072B44 !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.86rem;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.22);
+    transition: filter 150ms ease, transform 150ms ease;
+  }
+  .zf-re-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+  @media (max-width: 720px) {
+    .zf-re-banner {
+      padding: 24px 20px;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(4, 34, 28, 0.90) 0%,
+          rgba(6, 53, 43, 0.78) 70%,
+          rgba(4, 34, 28, 0.92) 100%
+        ),
+        url('/images/banner-real-estate.jpg');
+    }
+  }
+</style>
+
+<section class="zf-re-banner" aria-label="Real Estate and REITs Wealth Strategy 2026">
+  <div class="zf-re-inner">
+    <h2>Real Estate &amp; REITs Wealth Strategy 2026</h2>
+    <ul class="zf-re-list">
+      <li>Diversified REIT Portfolios &amp; Rental Cash Flow</li>
+      <li>Property ROI, Cap Rate &amp; Mortgage Math</li>
+      <li>Inflation-Resilient Income Fundamentals</li>
+    </ul>
+    <a href="/investing/real-estate-investing/" class="zf-re-btn">Explore Real Estate Guide &rarr;</a>
+  </div>
+</section>
