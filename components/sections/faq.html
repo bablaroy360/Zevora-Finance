@@ -1,5 +1,5 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — FAQ Split Section (Accordion + Editorial Image)
+     ZevoraFinance.com — Frequently Asked Questions (5-Item Split Layout)
      File: /components/sections/faq.html
      Image: /images/faq-illustration.jpg
      ========================================================================== -->
@@ -16,10 +16,9 @@
   }
   .zf-faqs-head h2 {
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 800;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
     color: var(--color-navy, #072B44);
     margin: 0;
     white-space: nowrap;
@@ -108,7 +107,7 @@
     position: relative;
     border-radius: 16px;
     overflow: hidden;
-    min-height: 240px;
+    min-height: 260px;
     background: linear-gradient(135deg, #072B44 0%, #05A863 100%);
     box-shadow: 0 8px 24px rgba(4, 27, 45, 0.12);
     border: 1px solid var(--color-border, #DCE7EC);
@@ -121,13 +120,8 @@
   }
 
   @media (max-width: 900px) {
-    .zf-faqs-grid {
-      grid-template-columns: 1fr;
-    }
-    .zf-faqs-media {
-      min-height: 210px;
-      aspect-ratio: 16 / 9;
-    }
+    .zf-faqs-grid { grid-template-columns: 1fr; }
+    .zf-faqs-media { min-height: 210px; aspect-ratio: 16 / 9; }
   }
   @media (max-width: 560px) {
     .zf-faqs-line { display: none; }
@@ -136,14 +130,24 @@
 
 <section class="zf-faqs-section" aria-label="Frequently Asked Questions">
   <div class="zf-faqs-head">
-    <h2>FAQ Split Section</h2>
+    <h2>Frequently Asked Questions</h2>
     <span class="zf-faqs-line" aria-hidden="true"></span>
   </div>
 
   <div class="zf-faqs-grid">
-    <!-- Left: Accordion -->
+    <!-- Left: 5-Item Accordion -->
     <div class="zf-faqs-list">
-      <details class="zf-faqs-item" open>
+      <details class="zf-faqs-item">
+        <summary>
+          <span>How much money do you need to start investing?</span>
+          <span class="zf-faqs-icon" aria-hidden="true">+</span>
+        </summary>
+        <div class="zf-faqs-answer">
+          Many modern brokerages allow you to begin with small amounts—often $10 to $100—using low-minimum ETFs or fractional shares. Building an emergency fund first and contributing consistently usually matters more than waiting for a large lump sum.
+        </div>
+      </details>
+
+      <details class="zf-faqs-item">
         <summary>
           <span>How does ZevoraFinance review investment platforms?</span>
           <span class="zf-faqs-icon" aria-hidden="true">+</span>
@@ -179,7 +183,7 @@
           <span class="zf-faqs-icon" aria-hidden="true">+</span>
         </summary>
         <div class="zf-faqs-answer">
-          Yes! Open the <a href="#wealth-growth-calculator">Wealth Growth Calculator</a>, click <strong>Calculate Now</strong>, and use the <strong>Download PDF</strong> button inside the popup to save a branded report with charts and yearly tables.
+          Yes! Open the <a href="#wealth-growth-calculator">Wealth Growth Calculator</a>, click <strong>Calculate Now</strong>, and use the <strong>Download PDF</strong> button inside the popup to save a clean, branded 2–3 page report with charts and yearly tables.
         </div>
       </details>
     </div>
