@@ -1,0 +1,258 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Top Recommended Platforms Table (Affiliate-Ready)
+     File: /components/sections/top-platforms-table.html
+     Note: Verify current fees, ratings & terms on each provider's site
+     before publishing live affiliate links.
+     ========================================================================== -->
+
+<style>
+  .zf-tpt-section {
+    padding: 20px 0 12px;
+  }
+  .zf-tpt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .zf-tpt-head h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+  }
+  .zf-tpt-disc {
+    font-size: 0.74rem;
+    color: var(--color-text-muted, #5B7083);
+  }
+  .zf-tpt-disc a {
+    color: var(--color-emerald, #05A863);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .zf-tpt-disc a:hover { text-decoration: underline; }
+
+  .zf-tpt-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(4, 27, 45, 0.05);
+  }
+  .zf-tpt-scroll {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .zf-tpt-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .zf-tpt-table thead th {
+    background-color: #F4F8FA;
+    color: var(--color-navy, #072B44);
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 13px 16px;
+    border-bottom: 1.5px solid var(--color-border, #DCE7EC);
+    text-align: left;
+    white-space: nowrap;
+  }
+  .zf-tpt-table tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #EEF3F6;
+    vertical-align: middle;
+    color: var(--color-text, #1E3345);
+  }
+  .zf-tpt-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .zf-tpt-table tbody tr:hover {
+    background-color: #F9FCFD;
+  }
+
+  .zf-tpt-broker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .zf-tpt-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    color: #FFFFFF;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .zf-tpt-name {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    font-size: 0.92rem;
+    display: block;
+  }
+  .zf-tpt-type {
+    font-size: 0.72rem;
+    color: var(--color-text-muted, #5B7083);
+    display: block;
+  }
+
+  .zf-tpt-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .zf-pill-gold  { background: #FEF6E0; color: #9A6B12; border: 1px solid #F3DCA2; }
+  .zf-pill-green { background: #E5F6EF; color: #048F54; border: 1px solid #BFEAD8; }
+  .zf-pill-blue  { background: #E6F2F8; color: #075985; border: 1px solid #C2E1F0; }
+  .zf-pill-slate { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
+
+  .zf-tpt-fee strong {
+    display: block;
+    color: var(--color-navy, #072B44);
+    font-weight: 700;
+  }
+  .zf-tpt-fee span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--color-text-muted, #5B7083);
+  }
+
+  .zf-tpt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background-color: var(--color-navy, #072B44);
+    color: #FFFFFF !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 140ms ease, transform 140ms ease;
+  }
+  .zf-tpt-btn:hover {
+    background-color: var(--color-emerald, #05A863);
+    transform: translateY(-1px);
+  }
+  .zf-tpt-foot {
+    padding: 10px 16px;
+    background: #F9FCFD;
+    border-top: 1px solid #EEF3F6;
+    font-size: 0.72rem;
+    color: var(--color-text-muted, #5B7083);
+  }
+</style>
+
+<section class="zf-tpt-section" aria-label="Top Recommended Platforms 2026">
+  <div class="zf-tpt-head">
+    <h2>Top Recommended Platforms 2026</h2>
+    <span class="zf-tpt-disc">Reader-supported · <a href="/affiliate-disclosure/">Affiliate Disclosure</a></span>
+  </div>
+
+  <div class="zf-tpt-card">
+    <div class="zf-tpt-scroll">
+      <table class="zf-tpt-table">
+        <thead>
+          <tr>
+            <th>Brokerage</th>
+            <th>Best For</th>
+            <th>Core Focus</th>
+            <th>Fees</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="zf-tpt-broker">
+                <span class="zf-tpt-logo" style="background:#00A0DF;">CS</span>
+                <span>
+                  <span class="zf-tpt-name">Charles Schwab</span>
+                  <span class="zf-tpt-type">Full-Service Broker</span>
+                </span>
+              </div>
+            </td>
+            <td><span class="zf-tpt-pill zf-pill-gold">All-Around</span></td>
+            <td>Stocks, ETFs &amp; IRAs</td>
+            <td class="zf-tpt-fee"><strong>Check Live Fees</strong><span>Provider terms apply</span></td>
+            <td><a href="/comparisons/" class="zf-tpt-btn" rel="nofollow sponsored noopener">Compare &rarr;</a></td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="zf-tpt-broker">
+                <span class="zf-tpt-logo" style="background:#05A863;">F</span>
+                <span>
+                  <span class="zf-tpt-name">Fidelity Investments</span>
+                  <span class="zf-tpt-type">Brokerage &amp; Retirement</span>
+                </span>
+              </div>
+            </td>
+            <td><span class="zf-tpt-pill zf-pill-green">Beginners</span></td>
+            <td>Index Funds &amp; Research</td>
+            <td class="zf-tpt-fee"><strong>Check Live Fees</strong><span>Provider terms apply</span></td>
+            <td><a href="/comparisons/" class="zf-tpt-btn" rel="nofollow sponsored noopener">Compare &rarr;</a></td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="zf-tpt-broker">
+                <span class="zf-tpt-logo" style="background:#072B44;">V</span>
+                <span>
+                  <span class="zf-tpt-name">Vanguard</span>
+                  <span class="zf-tpt-type">Passive Investing</span>
+                </span>
+              </div>
+            </td>
+            <td><span class="zf-tpt-pill zf-pill-blue">Long-Term ETFs</span></td>
+            <td>Low-Cost Index Funds</td>
+            <td class="zf-tpt-fee"><strong>Check Live Fees</strong><span>Provider terms apply</span></td>
+            <td><a href="/comparisons/" class="zf-tpt-btn" rel="nofollow sponsored noopener">Compare &rarr;</a></td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="zf-tpt-broker">
+                <span class="zf-tpt-logo" style="background:#1E293B;">RH</span>
+                <span>
+                  <span class="zf-tpt-name">Robinhood</span>
+                  <span class="zf-tpt-type">Mobile Brokerage</span>
+                </span>
+              </div>
+            </td>
+            <td><span class="zf-tpt-pill zf-pill-slate">Mobile First</span></td>
+            <td>Stocks, ETFs &amp; Crypto</td>
+            <td class="zf-tpt-fee"><strong>Check Live Fees</strong><span>Provider terms apply</span></td>
+            <td><a href="/comparisons/" class="zf-tpt-btn" rel="nofollow sponsored noopener">Compare &rarr;</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="zf-tpt-foot">
+      Educational overview only — not personalized investment advice. Always verify current commissions, account minimums, and regulatory disclosures directly with each platform.
+    </div>
+  </div>
+</section>
