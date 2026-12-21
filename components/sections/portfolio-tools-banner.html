@@ -1,0 +1,113 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Master Portfolio Allocation Banner (Slim 21:9)
+     File: /components/sections/portfolio-tools-banner.html
+     Image: /images/banner-portfolio.jpg
+     ========================================================================== -->
+
+<style>
+  .zf-ptb-banner {
+    position: relative;
+    width: 100%;
+    min-height: 220px;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #061C2E;
+    background-image:
+      linear-gradient(
+        92deg,
+        rgba(4, 21, 36, 0.90) 0%,
+        rgba(7, 36, 58, 0.60) 48%,
+        rgba(7, 36, 58, 0.00) 78%
+      ),
+      url('/images/banner-portfolio.jpg');
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 30px 32px;
+    margin: 20px 0;
+    box-shadow: 0 8px 24px rgba(4, 21, 36, 0.16);
+    border-left: 4px solid #D4AF37;
+  }
+  .zf-ptb-inner {
+    max-width: 580px;
+    position: relative;
+    z-index: 2;
+  }
+  .zf-ptb-banner h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: clamp(1.38rem, 2.3vw, 1.92rem);
+    font-weight: 800;
+    line-height: 1.18;
+    color: #FFFFFF;
+    margin: 0 0 12px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.34);
+  }
+  .zf-ptb-list {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.86rem;
+    color: #DCEAF2;
+  }
+  .zf-ptb-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+  }
+  .zf-ptb-list li::before {
+    content: '✓';
+    color: #22E58F;
+    font-weight: 800;
+  }
+  .zf-ptb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 9px;
+    background-color: #D4AF37;
+    color: #072B44 !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.86rem;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.22);
+    transition: filter 150ms ease, transform 150ms ease;
+  }
+  .zf-ptb-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+  @media (max-width: 720px) {
+    .zf-ptb-banner {
+      padding: 24px 20px;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(4, 21, 36, 0.90) 0%,
+          rgba(7, 36, 58, 0.78) 70%,
+          rgba(4, 21, 36, 0.92) 100%
+        ),
+        url('/images/banner-portfolio.jpg');
+    }
+  }
+</style>
+
+<section class="zf-ptb-banner" aria-label="Master Portfolio Allocation and Investing Tools">
+  <div class="zf-ptb-inner">
+    <h2>Master Portfolio Allocation &amp; Investing Tools</h2>
+    <ul class="zf-ptb-list">
+      <li>Balanced Equity, Bond, Gold &amp; Cash Mixes</li>
+      <li>Risk Tolerance &amp; Rebalancing Frameworks</li>
+      <li>Interactive Compounding &amp; Return Calculators</li>
+    </ul>
+    <a href="/investing/portfolio-allocation/" class="zf-ptb-btn">Explore Allocation Guide &rarr;</a>
+  </div>
+</section>
