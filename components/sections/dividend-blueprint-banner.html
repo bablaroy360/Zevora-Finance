@@ -1,0 +1,140 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Dividend & Passive Income Blueprint Banner (Slim 21:9)
+     File: /components/sections/dividend-blueprint-banner.html
+     Image: /images/banner-dividend.jpg
+     ========================================================================== -->
+
+<style>
+  .zf-div-banner {
+    position: relative;
+    width: 100%;
+    min-height: 220px;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #061C2E;
+    background-image:
+      linear-gradient(
+        92deg,
+        rgba(4, 21, 36, 0.90) 0%,
+        rgba(7, 36, 58, 0.62) 48%,
+        rgba(7, 36, 58, 0.00) 78%
+      ),
+      url('/images/banner-dividend.jpg');
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 30px 32px;
+    margin: 20px 0;
+    box-shadow: 0 8px 24px rgba(4, 21, 36, 0.16);
+    border-left: 4px solid #0EA5E9;
+  }
+  .zf-div-inner {
+    max-width: 580px;
+    position: relative;
+    z-index: 2;
+  }
+  .zf-div-banner h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+    font-weight: 800;
+    line-height: 1.18;
+    color: #FFFFFF;
+    margin: 0 0 12px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.34);
+  }
+  .zf-div-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 26px;
+    margin-bottom: 14px;
+  }
+  .zf-div-stat strong {
+    display: block;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #FCD34D;
+    line-height: 1.15;
+  }
+  .zf-div-stat span {
+    display: block;
+    font-size: 0.72rem;
+    color: #C7DCE8;
+  }
+  .zf-div-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .zf-div-pill {
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(125, 211, 252, 0.32);
+    color: #E0F2FE;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .zf-div-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 9px;
+    background-color: #0284C7;
+    color: #FFFFFF !important;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 5px 16px rgba(2, 132, 199, 0.32);
+    transition: background-color 150ms ease, transform 150ms ease;
+  }
+  .zf-div-btn:hover {
+    background-color: #0369A1;
+    transform: translateY(-1px);
+  }
+  @media (max-width: 720px) {
+    .zf-div-banner {
+      padding: 24px 20px;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(4, 21, 36, 0.90) 0%,
+          rgba(7, 36, 58, 0.78) 70%,
+          rgba(4, 21, 36, 0.92) 100%
+        ),
+        url('/images/banner-dividend.jpg');
+    }
+  }
+</style>
+
+<section class="zf-div-banner" aria-label="Dividend and Passive Income Blueprint">
+  <div class="zf-div-inner">
+    <h2>Dividend &amp; Passive Income Blueprint</h2>
+    <div class="zf-div-stats">
+      <div class="zf-div-stat">
+        <strong>DRIP</strong>
+        <span>Reinvestment Growth</span>
+      </div>
+      <div class="zf-div-stat">
+        <strong>Yield</strong>
+        <span>Sustainability Checks</span>
+      </div>
+      <div class="zf-div-stat">
+        <strong>ETFs</strong>
+        <span>Diversified Income</span>
+      </div>
+    </div>
+    <div class="zf-div-pills">
+      <span class="zf-div-pill">Dividend Stocks</span>
+      <span class="zf-div-pill">Payout Ratios</span>
+      <span class="zf-div-pill">Compound Income</span>
+    </div>
+    <a href="/investing/dividend-passive-income/" class="zf-div-btn">Explore Blueprint &rarr;</a>
+  </div>
+</section>
