@@ -1,0 +1,239 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Video Briefings & Money Explainers (3 Live Embeds)
+     File: /components/sections/video-briefings.html
+     Videos: 5L-sbNZZGuw · v-subvcMcC0 · p4j9MuHYLro
+     ========================================================================== -->
+
+<style>
+  .zf-vid-section {
+    padding: 20px 0 12px;
+  }
+  .zf-vid-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .zf-vid-head-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .zf-vid-head h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+  }
+  .zf-vid-all {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-emerald, #05A863);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .zf-vid-all:hover { text-decoration: underline; }
+
+  .zf-vid-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .zf-vid-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(4, 27, 45, 0.04);
+    display: flex;
+    flex-direction: column;
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .zf-vid-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-emerald, #05A863);
+    box-shadow: 0 8px 22px rgba(4, 27, 45, 0.09);
+  }
+  .zf-vid-player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #041B2D 0%, #073B4C 60%, #05A863 100%);
+    overflow: hidden;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    display: block;
+  }
+  .zf-vid-player img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 240ms ease;
+  }
+  .zf-vid-card:hover .zf-vid-player img {
+    transform: scale(1.03);
+  }
+  .zf-vid-play-btn {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: rgba(5, 168, 99, 0.92);
+    border: 2.5px solid #FFFFFF;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition: transform 160ms ease, background-color 160ms ease;
+  }
+  .zf-vid-card:hover .zf-vid-play-btn {
+    transform: scale(1.08);
+    background: #048F54;
+  }
+  .zf-vid-dur {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(4, 21, 36, 0.86);
+    color: #FFFFFF;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .zf-vid-player iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .zf-vid-body {
+    padding: 14px 15px 15px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .zf-vid-tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: #E5F6EF;
+    color: #048F54;
+    font-size: 0.66rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .zf-vid-body h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  .zf-vid-body p {
+    font-size: 0.79rem;
+    color: var(--color-text-muted, #5B7083);
+    margin: 0;
+    line-height: 1.42;
+  }
+
+  @media (max-width: 960px) {
+    .zf-vid-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .zf-vid-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<section class="zf-vid-section" aria-label="Video Briefings and Money Explainers">
+  <div class="zf-vid-head">
+    <div class="zf-vid-head-left">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#05A863" stroke-width="2.2" aria-hidden="true">
+        <rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-3v10l-6-3z"/>
+      </svg>
+      <h2>Video Briefings &amp; Money Explainers</h2>
+    </div>
+    <a href="https://www.youtube.com/watch?v=5L-sbNZZGuw" class="zf-vid-all" target="_blank" rel="noopener">Watch More &rarr;</a>
+  </div>
+
+  <div class="zf-vid-grid">
+    <!-- Video 1 -->
+    <article class="zf-vid-card">
+      <button type="button" class="zf-vid-player" data-youtube-id="5L-sbNZZGuw" aria-label="Play ZevoraFinance Video 1">
+        <img src="https://i.ytimg.com/vi/5L-sbNZZGuw/hqdefault.jpg" alt="ZevoraFinance Video Briefing 1" loading="lazy" onerror="this.style.display='none'">
+        <span class="zf-vid-play-btn" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </span>
+        <span class="zf-vid-dur">Watch</span>
+      </button>
+      <div class="zf-vid-body">
+        <span class="zf-vid-tag">Featured</span>
+        <h3>Money &amp; Wealth Briefing</h3>
+        <p>Click play to watch directly inside ZevoraFinance.</p>
+      </div>
+    </article>
+
+    <!-- Video 2 -->
+    <article class="zf-vid-card">
+      <button type="button" class="zf-vid-player" data-youtube-id="v-subvcMcC0" aria-label="Play ZevoraFinance Video 2">
+        <img src="https://i.ytimg.com/vi/v-subvcMcC0/hqdefault.jpg" alt="ZevoraFinance Video Briefing 2" loading="lazy" onerror="this.style.display='none'">
+        <span class="zf-vid-play-btn" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </span>
+        <span class="zf-vid-dur">Watch</span>
+      </button>
+      <div class="zf-vid-body">
+        <span class="zf-vid-tag" style="background:#E6F2F8;color:#075985;">Explainer</span>
+        <h3>Financial Strategy Breakdown</h3>
+        <p>Practical money concepts explained step by step.</p>
+      </div>
+    </article>
+
+    <!-- Video 3 -->
+    <article class="zf-vid-card">
+      <button type="button" class="zf-vid-player" data-youtube-id="p4j9MuHYLro" aria-label="Play ZevoraFinance Video 3">
+        <img src="https://i.ytimg.com/vi/p4j9MuHYLro/hqdefault.jpg" alt="ZevoraFinance Video Briefing 3" loading="lazy" onerror="this.style.display='none'">
+        <span class="zf-vid-play-btn" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </span>
+        <span class="zf-vid-dur">Watch</span>
+      </button>
+      <div class="zf-vid-body">
+        <span class="zf-vid-tag" style="background:#FEF6E0;color:#9A6B12;">Insight</span>
+        <h3>Smart Investing Lesson</h3>
+        <p>Key wealth-building principles for long-term investors.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  (function () {
+    document.querySelectorAll('.zf-vid-player[data-youtube-id]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-youtube-id');
+        if (!id) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'zf-vid-player';
+        wrap.style.cursor = 'default';
+        wrap.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+        btn.parentNode.replaceChild(wrap, btn);
+      });
+    });
+  })();
+</script>
