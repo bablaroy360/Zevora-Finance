@@ -1,0 +1,61 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Sidebar Card: Investing Term of the Day
+     File: /components/sidebar/term-of-the-day.html
+     ========================================================================== -->
+
+<style>
+  .zf-termday-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-top: 3px solid var(--color-navy, #072B44);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(4, 27, 45, 0.05);
+  }
+  .zf-termday-eyebrow {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-emerald-hover, #048F54);
+    background: #E5F6EF;
+    padding: 3px 9px;
+    border-radius: 9999px;
+    margin-bottom: 10px;
+  }
+  .zf-termday-card h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0 0 6px;
+    line-height: 1.25;
+  }
+  .zf-termday-card p {
+    font-size: 0.83rem;
+    color: var(--color-text-muted, #5B7083);
+    line-height: 1.52;
+    margin: 0 0 12px;
+  }
+  .zf-termday-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-emerald, #05A863);
+    text-decoration: none;
+  }
+  .zf-termday-link:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<div class="zf-termday-card" aria-label="Investing Term of the Day">
+  <span class="zf-termday-eyebrow">Term of the Day</span>
+  <h3>Dollar-Cost Averaging (DCA)</h3>
+  <p>Investing a fixed dollar amount at regular intervals regardless of market price, helping smooth out short-term volatility over time.</p>
+  <a href="/guides/" class="zf-termday-link">Read More Guides &rarr;</a>
+</div>
