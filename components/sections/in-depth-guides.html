@@ -1,0 +1,198 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — In-Depth Investment Guides (3-Card Editorial Grid)
+     File: /components/sections/in-depth-guides.html
+     ========================================================================== -->
+
+<style>
+  .zf-idg-section {
+    padding: 20px 0 12px;
+  }
+  .zf-idg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .zf-idg-head h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+  }
+  .zf-idg-all {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-emerald, #05A863);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .zf-idg-all:hover { text-decoration: underline; }
+
+  .zf-idg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .zf-idg-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 15px;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(4, 27, 45, 0.04);
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .zf-idg-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-emerald, #05A863);
+    box-shadow: 0 8px 22px rgba(4, 27, 45, 0.09);
+  }
+  .zf-idg-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #072B44 0%, #0A5448 100%);
+    overflow: hidden;
+  }
+  .zf-idg-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .zf-idg-pill {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    padding: 3px 9px;
+    border-radius: 9999px;
+    background: rgba(4, 27, 45, 0.82);
+    color: #FFFFFF;
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .zf-idg-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 15px 16px 14px;
+  }
+  .zf-idg-body h3 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  .zf-idg-card:hover .zf-idg-body h3 {
+    color: var(--color-emerald, #05A863);
+  }
+  .zf-idg-summary {
+    font-size: 0.8rem;
+    color: var(--color-text-muted, #5B7083);
+    line-height: 1.45;
+    margin: 0 0 12px;
+    flex: 1;
+  }
+  .zf-idg-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #EEF3F6;
+    font-size: 0.72rem;
+    color: var(--color-text-muted, #5B7083);
+  }
+  .zf-idg-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--color-navy, #072B44);
+  }
+  .zf-idg-avatar {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--color-emerald, #05A863);
+    color: #FFFFFF;
+    font-size: 0.62rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (max-width: 960px) {
+    .zf-idg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .zf-idg-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<section class="zf-idg-section" aria-label="In-Depth Investment Guides">
+  <div class="zf-idg-head">
+    <h2>In-Depth Investment Guides</h2>
+    <a href="/guides/" class="zf-idg-all">All Guides &rarr;</a>
+  </div>
+
+  <div class="zf-idg-grid">
+    <a href="/investing/dividend-passive-income/" class="zf-idg-card">
+      <div class="zf-idg-media">
+        <img src="/images/guide-bonds.jpg" alt="High-Yield Bond and Income Handbook" onerror="this.style.display='none'">
+        <span class="zf-idg-pill">Fixed Income</span>
+      </div>
+      <div class="zf-idg-body">
+        <h3>The 2026 Yield &amp; Dividend Income Handbook</h3>
+        <p class="zf-idg-summary">Understand payout sustainability, treasury yields, and building steady cash flow across market cycles.</p>
+        <div class="zf-idg-meta">
+          <span class="zf-idg-author"><span class="zf-idg-avatar">Z</span>Zevora Editorial</span>
+          <span>10 min read</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="/investing/portfolio-allocation/" class="zf-idg-card">
+      <div class="zf-idg-media" style="background:linear-gradient(135deg,#041B2D 0%,#0284C7 100%);">
+        <img src="/images/guide-tax.jpg" alt="Tax-Advantaged Wealth Preservation" onerror="this.style.display='none'">
+        <span class="zf-idg-pill">Strategy</span>
+      </div>
+      <div class="zf-idg-body">
+        <h3>Tax-Advantaged Wealth Preservation Guide</h3>
+        <p class="zf-idg-summary">Compare tax-deferred vs tax-free retirement accounts and disciplined asset allocation principles.</p>
+        <div class="zf-idg-meta">
+          <span class="zf-idg-author"><span class="zf-idg-avatar">Z</span>Zevora Editorial</span>
+          <span>12 min read</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="/markets/stocks-indices/" class="zf-idg-card">
+      <div class="zf-idg-media" style="background:linear-gradient(135deg,#072B44 0%,#C6A66B 100%);">
+        <img src="/images/guide-markets.jpg" alt="Global Market Rebound Strategy" onerror="this.style.display='none'">
+        <span class="zf-idg-pill">Markets</span>
+      </div>
+      <div class="zf-idg-body">
+        <h3>Global Index &amp; Rebalancing Strategy</h3>
+        <p class="zf-idg-summary">How broad index exposure, periodic rebalancing, and low expense ratios protect long-term returns.</p>
+        <div class="zf-idg-meta">
+          <span class="zf-idg-author"><span class="zf-idg-avatar">Z</span>Zevora Editorial</span>
+          <span>9 min read</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
