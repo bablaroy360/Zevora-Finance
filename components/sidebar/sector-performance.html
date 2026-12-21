@@ -1,0 +1,138 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Global Sector Performance (Horizontal Bar Chart)
+     File: /components/sections/sector-performance.html
+     Note: Illustrative example figures until connected to a live data provider.
+     ========================================================================== -->
+
+<style>
+  .zf-sec-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border, #DCE7EC);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(4, 27, 45, 0.05);
+    margin: 16px 0 12px;
+  }
+  .zf-sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #EEF3F6;
+    flex-wrap: wrap;
+  }
+  .zf-sec-head h2 {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    margin: 0;
+  }
+  .zf-sec-tag {
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-emerald-hover, #048F54);
+    background: var(--color-emerald-soft, #E5F6EF);
+    padding: 3px 9px;
+    border-radius: 9999px;
+  }
+  .zf-sec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .zf-sec-row {
+    display: grid;
+    grid-template-columns: 165px minmax(0, 1fr) 54px;
+    gap: 12px;
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .zf-sec-name {
+    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-navy, #072B44);
+    white-space: nowrap;
+  }
+  .zf-sec-track {
+    width: 100%;
+    height: 14px;
+    border-radius: 9999px;
+    background-color: #EEF4F7;
+    overflow: hidden;
+  }
+  .zf-sec-bar {
+    height: 100%;
+    border-radius: 9999px;
+  }
+  .zf-sec-val {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--color-navy, #072B44);
+    text-align: right;
+  }
+  .zf-sec-note {
+    margin: 14px 0 0;
+    font-size: 0.72rem;
+    color: var(--color-text-muted, #5B7083);
+  }
+  @media (max-width: 560px) {
+    .zf-sec-row {
+      grid-template-columns: 118px minmax(0, 1fr) 46px;
+      gap: 8px;
+    }
+    .zf-sec-name { font-size: 0.78rem; }
+  }
+</style>
+
+<section class="zf-sec-card" aria-label="Global Sector Performance (Example Data)">
+  <div class="zf-sec-head">
+    <h2>Global Sector Performance</h2>
+    <span class="zf-sec-tag">Example Data</span>
+  </div>
+
+  <div class="zf-sec-list">
+    <div class="zf-sec-row">
+      <span class="zf-sec-name">Technology</span>
+      <div class="zf-sec-track"><div class="zf-sec-bar" style="width:92%;background:linear-gradient(90deg,#064E3B,#05A863);"></div></div>
+      <span class="zf-sec-val">+9.2%</span>
+    </div>
+
+    <div class="zf-sec-row">
+      <span class="zf-sec-name">Energy</span>
+      <div class="zf-sec-track"><div class="zf-sec-bar" style="width:74%;background:linear-gradient(90deg,#0A6F58,#12C478);"></div></div>
+      <span class="zf-sec-val">+7.4%</span>
+    </div>
+
+    <div class="zf-sec-row">
+      <span class="zf-sec-name">Healthcare</span>
+      <div class="zf-sec-track"><div class="zf-sec-bar" style="width:58%;background:linear-gradient(90deg,#0284C7,#38BDF8);"></div></div>
+      <span class="zf-sec-val">+5.8%</span>
+    </div>
+
+    <div class="zf-sec-row">
+      <span class="zf-sec-name">Financials</span>
+      <div class="zf-sec-track"><div class="zf-sec-bar" style="width:47%;background:linear-gradient(90deg,#072B44,#155E75);"></div></div>
+      <span class="zf-sec-val">+4.7%</span>
+    </div>
+
+    <div class="zf-sec-row">
+      <span class="zf-sec-name">Real Estate</span>
+      <div class="zf-sec-track"><div class="zf-sec-bar" style="width:39%;background:linear-gradient(90deg,#B7791F,#F5B014);"></div></div>
+      <span class="zf-sec-val">+3.9%</span>
+    </div>
+
+    <div class="zf-sec-row">
+      <span class="zf-sec-name">Consumer Discr.</span>
+      <div class="zf-sec-track"><div class="zf-sec-bar" style="width:23%;background:linear-gradient(90deg,#475569,#94A3B8);"></div></div>
+      <span class="zf-sec-val">+2.3%</span>
+    </div>
+  </div>
+
+  <p class="zf-sec-note">Illustrative sector weights for visual preview only — replace with verified benchmark data when live feed is connected.</p>
+</section>
