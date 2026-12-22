@@ -1,7 +1,7 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — Wealth Growth Calculator Suite (Final Polished Edition)
+     ZevoraFinance.com — Wealth Growth Calculator Suite (Direct PDF + Readable)
      File: /components/sections/wealth-growth-calculator.html
-     Includes: Wealth Growth | ROI Return | Fixed Deposit / CD + Tax + Clean PDF
+     Includes: Wealth Growth | ROI Return | Fixed Deposit / CD + Direct PDF
      ========================================================================== -->
 
 <style>
@@ -444,6 +444,11 @@
     white-space: nowrap;
   }
 
+  .zf-wgc-mbtn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
   .zf-wgc-mbtn-pdf { background: #05A863; color: #FFFFFF; }
   .zf-wgc-mbtn-print { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25); color: #FFFFFF; }
   .zf-wgc-mbtn-close {
@@ -536,7 +541,7 @@
   .zf-wgc-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
     margin: 0;
   }
@@ -586,7 +591,7 @@
     .zf-wgc-modal { max-width: 600px; }
   }
 
-  /* ---- Mobile Popup: ALL 5 Table Columns Fit Cleanly Without Cutoff ---- */
+  /* ---- Mobile Popup ---- */
   @media (max-width: 640px) {
     .zf-wgc-modal-backdrop { padding: 16px 16px; }
     .zf-wgc-modal { max-width: 410px; border-radius: 14px; }
@@ -743,6 +748,7 @@
     var taxEl = $('wgc-tax');
     var monthlyWrap = $('wgc-monthly-wrap');
     var backdrop = $('wgc-modal-backdrop');
+    var pdfBtn = $('wgc-download-pdf');
 
     var defaults = {
       growth: { title: 'Wealth Growth Calculator', initLbl: 'Initial Investment', rateLbl: 'Expected Annual Return', showMonthly: true, init: 10000, monthly: 500, rate: 8, years: 20, tax: 15 },
@@ -811,7 +817,7 @@
         '<line x1="0" y1="' + (h - 6) + '" x2="' + w + '" y2="' + (h - 6) + '" stroke="#D5E4EC" stroke-width="1"/>';
     }
 
-    function buildDonutSvg(d) {
+    function buildDonutSvg(d, size) {
       var total = d.totalInvested + Math.max(0, d.netGain) + Math.max(0, d.taxDrag) || 1;
       var invPct = (d.totalInvested / total) * 100;
       var gainPct = (Math.max(0, d.netGain) / total) * 100;
@@ -820,18 +826,19 @@
       var invLen = (invPct / 100) * C;
       var gainLen = (gainPct / 100) * C;
       var taxLen = (taxPct / 100) * C;
-      return '<div style="display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;">' +
-        '<svg width="104" height="104" viewBox="0 0 100 100">' +
+      var px = size || 110;
+      return '<div style="display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;">' +
+        '<svg width="' + px + '" height="' + px + '" viewBox="0 0 100 100">' +
           '<circle cx="50" cy="50" r="38" fill="none" stroke="#E8F0F5" stroke-width="12"/>' +
           '<circle cx="50" cy="50" r="38" fill="none" stroke="#072B44" stroke-width="12" stroke-dasharray="' + invLen.toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 50 50)"/>' +
           '<circle cx="50" cy="50" r="38" fill="none" stroke="#05A863" stroke-width="12" stroke-dasharray="' + gainLen.toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="-' + invLen.toFixed(1) + '" transform="rotate(-90 50 50)"/>' +
           '<circle cx="50" cy="50" r="38" fill="none" stroke="#DC2626" stroke-width="12" stroke-dasharray="' + taxLen.toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="-' + (invLen + gainLen).toFixed(1) + '" transform="rotate(-90 50 50)"/>' +
-          '<text x="50" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#072B44">' + Math.round(gainPct) + '%</text>' +
+          '<text x="50" y="55" text-anchor="middle" font-size="14" font-weight="800" fill="#072B44">' + Math.round(gainPct) + '%</text>' +
         '</svg>' +
-        '<div style="font-size:12px;line-height:1.9;color:#1E3345;">' +
-          '<div><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#072B44;margin-right:6px;"></span>Invested: <strong>' + fmt(d.totalInvested) + '</strong></div>' +
-          '<div><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#05A863;margin-right:6px;"></span>Net Gain: <strong>' + fmt(d.netGain) + '</strong></div>' +
-          '<div><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#DC2626;margin-right:6px;"></span>Tax (' + d.taxRate + '%): <strong>' + fmt(d.taxDrag) + '</strong></div>' +
+        '<div style="font-size:13px;line-height:2;color:#1E3345;">' +
+          '<div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#072B44;margin-right:7px;"></span>Invested: <strong>' + fmt(d.totalInvested) + '</strong></div>' +
+          '<div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#05A863;margin-right:7px;"></span>Net Gain: <strong>' + fmt(d.netGain) + '</strong></div>' +
+          '<div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#DC2626;margin-right:7px;"></span>Tax (' + d.taxRate + '%): <strong>' + fmt(d.taxDrag) + '</strong></div>' +
         '</div></div>';
     }
 
@@ -865,6 +872,61 @@
       }).join('');
     }
 
+    function buildReportInnerHtml(d, cfg, today, isPdf) {
+      var pad = isPdf ? '0' : '';
+      return '<div style="font-family:Arial,Helvetica,sans-serif;color:#0F2940;padding:' + pad + ';-webkit-print-color-adjust:exact;print-color-adjust:exact;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #05A863;padding-bottom:10px;margin-bottom:14px;">' +
+          '<div style="display:flex;align-items:center;gap:9px;font-size:18px;font-weight:800;color:#072B44;">' +
+            '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#05A863"/><path d="M6 17V12M12 17V7.5M18 17V4.5" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></svg>' +
+            'ZevoraFinance — ' + cfg.title.replace(' Calculator', '') + ' Report' +
+          '</div>' +
+          '<div style="font-size:11px;color:#5B7083;">' + today + ' · Year 1–' + d.years + '</div>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;break-inside:avoid;">' +
+          '<div style="border:1px solid #D5E4EC;border-radius:8px;padding:10px 12px;background:#FFFFFF;"><div style="font-size:10.5px;color:#5B7083;">Total Invested</div><div style="font-size:17px;font-weight:800;color:#072B44;margin-top:3px;">' + fmt(d.totalInvested) + '</div></div>' +
+          '<div style="border:1px solid #D5E4EC;border-radius:8px;padding:10px 12px;background:#FFFFFF;"><div style="font-size:10.5px;color:#5B7083;">Gross Growth</div><div style="font-size:17px;font-weight:800;color:#059669;margin-top:3px;">' + fmt(d.grossProfit) + '</div></div>' +
+          '<div style="border:1px solid #D5E4EC;border-radius:8px;padding:10px 12px;background:#FFFFFF;"><div style="font-size:10.5px;color:#5B7083;">Est. Tax (' + d.taxRate + '%)</div><div style="font-size:17px;font-weight:800;color:#DC2626;margin-top:3px;">' + fmt(d.taxDrag) + '</div></div>' +
+          '<div style="border:1px solid #072B44;border-radius:8px;padding:10px 12px;background:#072B44;color:#FFFFFF;"><div style="font-size:10.5px;color:#CBD5E1;">After-Tax Value</div><div style="font-size:17px;font-weight:800;color:#22E58F;margin-top:3px;">' + fmt(d.afterTax) + '</div></div>' +
+        '</div>' +
+        '<div style="border:1px solid #DCE8F0;border-radius:8px;padding:12px 14px;margin-bottom:14px;background:#FFFFFF;break-inside:avoid;">' +
+          '<div style="font-size:12.5px;font-weight:800;color:#072B44;margin-bottom:8px;">Projected Balance Growth (Year 1 – Year ' + d.years + ')</div>' +
+          '<svg viewBox="0 0 620 140" width="100%" height="125" style="display:block;">' + buildAreaSvg(d.rows, d.init, 620, 140) + '</svg>' +
+          '<div style="display:flex;justify-content:space-between;font-size:10.5px;color:#64748B;margin-top:4px;"><span>Start (' + fmt(d.init) + ')</span><span>Year ' + d.years + ' (' + fmt(d.grossEnd) + ' Gross)</span></div>' +
+        '</div>' +
+        '<div style="border:1px solid #DCE8F0;border-radius:8px;padding:12px 14px;margin-bottom:16px;background:#FFFFFF;break-inside:avoid;">' +
+          '<div style="font-size:12.5px;font-weight:800;color:#072B44;margin-bottom:10px;">After-Tax Composition</div>' +
+          buildDonutSvg(d, 126) +
+          '<p style="margin:12px 0 0;padding:9px 12px;background:#F4F9FC;border-left:3px solid #05A863;border-radius:4px;font-size:11px;line-height:1.5;color:#334B5E;">' + getShortChartNote(d) + '</p>' +
+        '</div>' +
+        '<table style="width:100%;border-collapse:collapse;font-size:12px;margin:0 0 14px;font-variant-numeric:tabular-nums;">' +
+          '<thead style="display:table-header-group;">' +
+            '<tr>' +
+              '<th style="background:#072B44;color:#FFFFFF;padding:8px 9px;text-align:left;font-size:11.5px;">Year</th>' +
+              '<th style="background:#072B44;color:#FFFFFF;padding:8px 9px;text-align:right;font-size:11.5px;">Opening</th>' +
+              '<th style="background:#072B44;color:#FFFFFF;padding:8px 9px;text-align:right;font-size:11.5px;">Added</th>' +
+              '<th style="background:#072B44;color:#FFFFFF;padding:8px 9px;text-align:right;font-size:11.5px;">Interest</th>' +
+              '<th style="background:#072B44;color:#FFFFFF;padding:8px 9px;text-align:right;font-size:11.5px;">Ending</th>' +
+            '</tr>' +
+          '</thead>' +
+          '<tbody>' +
+            d.rows.map(function (r, idx) {
+              var bg = idx % 2 === 1 ? '#F8FBFD' : '#FFFFFF';
+              return '<tr style="break-inside:avoid;background:' + bg + ';">' +
+                '<td style="padding:6.5px 9px;border-bottom:1px solid #E5EEF3;text-align:left;">Year ' + r.year + '</td>' +
+                '<td style="padding:6.5px 9px;border-bottom:1px solid #E5EEF3;text-align:right;">' + fmt(r.opening) + '</td>' +
+                '<td style="padding:6.5px 9px;border-bottom:1px solid #E5EEF3;text-align:right;">' + fmt(r.added) + '</td>' +
+                '<td style="padding:6.5px 9px;border-bottom:1px solid #E5EEF3;text-align:right;color:#059669;font-weight:700;">' + fmt(r.interest) + '</td>' +
+                '<td style="padding:6.5px 9px;border-bottom:1px solid #E5EEF3;text-align:right;"><strong>' + fmt(r.ending) + '</strong></td>' +
+              '</tr>';
+            }).join('') +
+          '</tbody>' +
+        '</table>' +
+        '<div style="margin:0;border:1px solid #DCE8F0;border-left:4px solid #072B44;background:#F8FBFD;padding:10px 12px;border-radius:6px;font-size:11px;color:#415A6E;line-height:1.5;break-inside:avoid;">' +
+          '<strong style="color:#072B44;">Financial Disclaimer:</strong> ZevoraFinance provides educational calculations for general informational purposes only. These projections are illustrative estimates based on your inputs—not guaranteed investment returns or personalized financial, tax, or legal advice.' +
+        '</div>' +
+      '</div>';
+    }
+
     function openReport() {
       var d = compute();
       var cfg = defaults[mode];
@@ -883,7 +945,7 @@
           '<svg viewBox="0 0 600 135" width="100%" height="120" preserveAspectRatio="none">' + buildAreaSvg(d.rows, d.init, 600, 135) + '</svg>' +
           '<div class="zf-wgc-chart-labels"><span>Start (' + fmt(d.init) + ')</span><span>Year ' + d.years + ' (' + fmt(d.grossEnd) + ' Gross)</span></div>' +
         '</div>' +
-        '<div class="zf-wgc-mcard"><h4>After-Tax Composition</h4>' + buildDonutSvg(d) +
+        '<div class="zf-wgc-mcard"><h4>After-Tax Composition</h4>' + buildDonutSvg(d, 108) +
           '<p class="zf-wgc-chart-note">' + getShortChartNote(d) + '</p>' +
         '</div>' +
         '<div class="zf-wgc-table-scroll"><table class="zf-wgc-table"><thead><tr><th>Year</th><th>Opening</th><th>Added</th><th>Interest</th><th>Ending</th></tr></thead><tbody>' +
@@ -901,51 +963,85 @@
       document.body.style.overflow = '';
     }
 
-    function printCleanReport() {
+    /* Hidden iframe print — NO new browser tab! */
+    function printInPlace() {
       var d = compute();
       var cfg = defaults[mode];
       var today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-      var win = window.open('', '_blank', 'width=900,height=720');
-      if (!win) { window.print(); return; }
-      var html = '<!doctype html><html><head><meta charset="utf-8"><title>ZevoraFinance Report</title>' +
-        '<style>' +
-          '@page{size:A4;margin:16mm 15mm 15mm 15mm;}' +
-          '*{box-sizing:border-box;}' +
-          'body{font-family:Arial,Helvetica,sans-serif;color:#0F2940;margin:0;padding:6px 2px 0;font-size:10.5px;line-height:1.38;}' +
-          '.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #05A863;padding-bottom:8px;margin-bottom:12px;}' +
-          '.brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#072B44;}' +
-          '.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:11px;break-inside:avoid;}' +
-          '.k{border:1px solid #D5E4EC;border-radius:7px;padding:7px 9px;} .k.d{background:#072B44;color:#fff;border-color:#072B44;}' +
-          '.kl{font-size:9px;color:#5B7083;} .k.d .kl{color:#CBD5E1;} .kv{font-size:14px;font-weight:800;margin-top:2px;}' +
-          '.box{border:1px solid #DCE8F0;border-radius:7px;padding:10px 12px;margin-bottom:11px;break-inside:avoid;}' +
-          '.cnote{margin:8px 0 0;padding:6px 9px;background:#F4F9FC;border-left:3px solid #05A863;border-radius:4px;font-size:9.2px;color:#334B5E;}' +
-          'table{width:100%;border-collapse:collapse;font-size:9.8px;margin:0 0 10px;}' +
-          'thead{display:table-header-group;}' +
-          'tr{break-inside:avoid;}' +
-          'th{background:#072B44;color:#fff;padding:5.5px 7px;text-align:right;}' +
-          'th:first-child,td:first-child{text-align:left;}' +
-          'td{padding:4px 7px;border-bottom:1px solid #E5EEF3;text-align:right;}' +
-          'tr:nth-child(even) td{background:#F8FBFD;}.pos{color:#059669;font-weight:700;}' +
-          '.disc{margin:0;border:1px solid #DCE8F0;border-left:3px solid #072B44;background:#F8FBFD;padding:8px 10px;border-radius:5px;font-size:9px;color:#415A6E;line-height:1.45;break-inside:avoid;}' +
-          '.disc strong{color:#072B44;}' +
-        '</style></head><body>' +
-        '<div class="hdr"><div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect width="22" height="22" rx="5" fill="#05A863"/><path d="M5 15V10M10.5 15V6.5M16 15V4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>ZevoraFinance — ' + cfg.title.replace(' Calculator', '') + ' Report</div><div style="font-size:9.5px;color:#5B7083;">' + today + ' · Year 1–' + d.years + '</div></div>' +
-        '<div class="kpis">' +
-          '<div class="k"><div class="kl">Total Invested</div><div class="kv">' + fmt(d.totalInvested) + '</div></div>' +
-          '<div class="k"><div class="kl">Gross Growth</div><div class="kv" style="color:#059669;">' + fmt(d.grossProfit) + '</div></div>' +
-          '<div class="k"><div class="kl">Est. Tax (' + d.taxRate + '%)</div><div class="kv" style="color:#DC2626;">' + fmt(d.taxDrag) + '</div></div>' +
-          '<div class="k d"><div class="kl">After-Tax Value</div><div class="kv" style="color:#22E58F;">' + fmt(d.afterTax) + '</div></div>' +
-        '</div>' +
-        '<div class="box"><strong style="font-size:10.5px;">Projected Balance Growth</strong><svg viewBox="0 0 600 105" width="100%" height="92" style="margin-top:5px;">' + buildAreaSvg(d.rows, d.init, 600, 105) + '</svg></div>' +
-        '<div class="box"><strong style="font-size:10.5px;">After-Tax Composition</strong><div style="margin-top:5px;">' + buildDonutSvg(d) + '</div><p class="cnote">' + getShortChartNote(d) + '</p></div>' +
-        '<table><thead><tr><th>Year</th><th>Opening</th><th>Added</th><th>Interest</th><th>Ending</th></tr></thead><tbody>' + buildTableRows(d.rows) + '</tbody></table>' +
-        '<div class="disc"><strong>Financial Disclaimer:</strong> ZevoraFinance provides educational calculations for general informational purposes only. These projections are illustrative estimates based on your inputs—not guaranteed investment returns or personalized financial, tax, or legal advice.</div>' +
-        '</body></html>';
-      win.document.open();
-      win.document.write(html);
-      win.document.close();
-      win.focus();
-      setTimeout(function () { win.print(); }, 280);
+      var existing = document.getElementById('zf-wgc-print-frame');
+      if (existing) existing.remove();
+      var iframe = document.createElement('iframe');
+      iframe.id = 'zf-wgc-print-frame';
+      iframe.style.position = 'fixed';
+      iframe.style.right = '0';
+      iframe.style.bottom = '0';
+      iframe.style.width = '0';
+      iframe.style.height = '0';
+      iframe.style.border = '0';
+      document.body.appendChild(iframe);
+
+      var doc = iframe.contentWindow.document;
+      doc.open();
+      doc.write(
+        '<!doctype html><html><head><meta charset="utf-8"><title>ZevoraFinance Report</title>' +
+        '<style>@page{size:A4;margin:13mm 13mm 13mm 13mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{margin:0;padding:0;}</style>' +
+        '</head><body>' + buildReportInnerHtml(d, cfg, today, true) + '</body></html>'
+      );
+      doc.close();
+      setTimeout(function () {
+        iframe.contentWindow.focus();
+        iframe.contentWindow.print();
+      }, 250);
+    }
+
+    /* Direct PDF Download in the SAME tab (lazy-loads html2pdf.js) */
+    function loadHtml2Pdf(cb) {
+      if (window.html2pdf) { cb(true); return; }
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js';
+      s.onload = function () { cb(true); };
+      s.onerror = function () { cb(false); };
+      document.head.appendChild(s);
+    }
+
+    function downloadDirectPdf() {
+      var origLabel = pdfBtn.innerHTML;
+      pdfBtn.disabled = true;
+      pdfBtn.textContent = 'Generating...';
+
+      loadHtml2Pdf(function (ok) {
+        if (!ok || !window.html2pdf) {
+          pdfBtn.disabled = false;
+          pdfBtn.innerHTML = origLabel;
+          printInPlace();
+          return;
+        }
+        var d = compute();
+        var cfg = defaults[mode];
+        var today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        var container = document.createElement('div');
+        container.style.width = '760px';
+        container.style.padding = '12px 14px';
+        container.style.background = '#FFFFFF';
+        container.innerHTML = buildReportInnerHtml(d, cfg, today, true);
+
+        var fileName = 'ZevoraFinance-' + mode.toUpperCase() + '-Report-' + d.years + 'Y.pdf';
+        window.html2pdf().set({
+          margin: [10, 10, 10, 10],
+          filename: fileName,
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        }).from(container).save().then(function () {
+          pdfBtn.disabled = false;
+          pdfBtn.innerHTML = origLabel;
+        }).catch(function () {
+          pdfBtn.disabled = false;
+          pdfBtn.innerHTML = origLabel;
+          printInPlace();
+        });
+      });
     }
 
     document.querySelectorAll('#zf-wgc .zf-wgc-tab').forEach(function (btn) {
@@ -987,8 +1083,8 @@
 
     $('wgc-open-report').addEventListener('click', openReport);
     $('wgc-close-modal').addEventListener('click', closeReport);
-    $('wgc-download-pdf').addEventListener('click', printCleanReport);
-    $('wgc-print-report').addEventListener('click', printCleanReport);
+    pdfBtn.addEventListener('click', downloadDirectPdf);
+    $('wgc-print-report').addEventListener('click', printInPlace);
     backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeReport(); });
 
     update();
