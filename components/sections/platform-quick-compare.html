@@ -1,7 +1,7 @@
 <!-- ==========================================================================
      ZevoraFinance.com — How We Frame Wealth, Markets & Planning
      File: /components/sections/platform-quick-compare.html
-     Responsive: 3-col Desktop | 2+1 Wide Tablet | 1-col Mobile
+     Responsive: 3-col Desktop (5 ea) | 2+1 Wide Tablet (Planning centered, 3+3) | 1-col Mobile (5 ea)
      ========================================================================== -->
 
 <style>
@@ -133,6 +133,11 @@
     margin: 0;
   }
 
+  /* 6th item hidden on desktop & mobile */
+  .zf-pqc-list li.zf-pqc-tablet-only {
+    display: none;
+  }
+
   .zf-pqc-check {
     width: 18px;
     height: 18px;
@@ -154,7 +159,7 @@
     background: #D97706;
   }
 
-  /* ---- Tablet Layout (2 columns top + 1 full-width 2-col list bottom) ---- */
+  /* ---- Tablet Layout (2 top + 1 full-width centered, 3 left + 3 right) ---- */
   @media (max-width: 960px) and (min-width: 640px) {
     .zf-pqc-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -165,9 +170,17 @@
       grid-column: 1 / -1;
     }
 
+    .zf-pqc-pillar--planning .zf-pqc-pillar-head {
+      justify-content: center;
+    }
+
     .zf-pqc-pillar--planning .zf-pqc-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px 20px;
+      gap: 10px 24px;
+    }
+
+    .zf-pqc-list li.zf-pqc-tablet-only {
+      display: flex;
     }
   }
 
@@ -316,6 +329,10 @@
           <li>
             <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
             <span>Disciplined contributions</span>
+          </li>
+          <li class="zf-pqc-tablet-only">
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>Risk-tolerance checkpoints</span>
           </li>
         </ul>
       </article>
