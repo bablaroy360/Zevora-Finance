@@ -1,6 +1,7 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — Compact Image-First Auto-Sliding Article Strip
+     ZevoraFinance.com — Auto-Populated Article Strip (Image-First, Max 2-Line Title)
      File: /components/sections/article-carousel.html
+     Auto-loads from /data/articles.json (falls back cleanly if missing/empty)
      Desktop: 7 small cards | Tablet: 4 cards | Mobile: 2 cards
      ========================================================================== -->
 
@@ -116,17 +117,23 @@
     transform: scale(1.06);
   }
 
+  /* Strictly max 2 lines — NEVER 3 lines */
   .zf-ac-title {
     margin: 6px 0 2px;
     font-family: 'Manrope', 'Inter', sans-serif;
     font-size: 0.74rem;
     font-weight: 700;
     line-height: 1.28;
+    height: calc(1.28em * 2);
+    max-height: calc(1.28em * 2);
     color: #072B44;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
     transition: color 0.15s ease;
   }
 
@@ -136,50 +143,27 @@
 
   /* Tablet: 4 compact cards */
   @media (max-width: 1080px) {
-    .zf-ac-inner {
-      padding: 0 20px;
-    }
-    .zf-ac-card {
-      flex: 0 0 calc((100% - 36px) / 4);
-    }
+    .zf-ac-inner { padding: 0 20px; }
+    .zf-ac-card { flex: 0 0 calc((100% - 36px) / 4); }
   }
 
   /* Mobile: 2 compact cards */
   @media (max-width: 639px) {
-    .zf-ac-section {
-      padding: 12px 0 8px;
-      margin-top: 8px;
-    }
-    .zf-ac-inner {
-      padding: 0 14px;
-    }
-    .zf-ac-head {
-      margin-bottom: 8px;
-    }
-    .zf-ac-head h2 {
-      font-size: 0.88rem;
-    }
-    .zf-ac-arrow {
-      width: 26px;
-      height: 26px;
-      font-size: 0.8rem;
-    }
-    .zf-ac-track {
-      gap: 10px;
-    }
-    .zf-ac-card {
-      flex: 0 0 calc((100% - 10px) / 2);
-    }
-    .zf-ac-title {
-      font-size: 0.73rem;
-    }
+    .zf-ac-section { padding: 12px 0 8px; margin-top: 8px; }
+    .zf-ac-inner { padding: 0 14px; }
+    .zf-ac-head { margin-bottom: 8px; }
+    .zf-ac-head h2 { font-size: 0.88rem; }
+    .zf-ac-arrow { width: 26px; height: 26px; font-size: 0.8rem; }
+    .zf-ac-track { gap: 10px; }
+    .zf-ac-card { flex: 0 0 calc((100% - 10px) / 2); }
+    .zf-ac-title { font-size: 0.73rem; }
   }
 </style>
 
 <section class="zf-ac-section" id="zf-article-carousel" aria-label="More Articles">
   <div class="zf-ac-inner">
     <div class="zf-ac-head">
-      <h2>More Guides &amp; Insights</h2>
+      <h2>More Articles &amp; Guides</h2>
       <div class="zf-ac-controls">
         <button type="button" class="zf-ac-arrow" id="zf-ac-prev" aria-label="Previous articles">&larr;</button>
         <button type="button" class="zf-ac-arrow" id="zf-ac-next" aria-label="Next articles">&rarr;</button>
@@ -187,83 +171,7 @@
     </div>
 
     <div class="zf-ac-viewport" id="zf-ac-viewport">
-      <div class="zf-ac-track" id="zf-ac-track">
-        <!-- 1 -->
-        <a href="/investing/stock-investing/" class="zf-ac-card">
-          <div class="zf-ac-thumb"><img src="/images/hero-investing.jpg" alt="Stock Investing" loading="lazy" onerror="this.style.opacity='0'"></div>
-          <span class="zf-ac-title">Stock Investing Basics for 2026</span>
-        </a>
-        <!-- 2 -->
-        <a href="/investing/dividend-passive-income/" class="zf-ac-card">
-          <div class="zf-ac-thumb"><img src="/images/banner-dividend.jpg" alt="Dividend Income" loading="lazy" onerror="this.style.opacity='0'"></div>
-          <span class="zf-ac-title">Dividend &amp; DRIP Income Guide</span>
-        </a>
-        <!-- 3 -->
-        <a href="/investing/real-estate-investing/" class="zf-ac-card">
-          <div class="zf-ac-thumb"><img src="/images/banner-real-estate.jpg" alt="Real Estate" loading="lazy" onerror="this.style.opacity='0'"></div>
-          <span class="zf-ac-title">REITs vs Rental Property Cash Flow</span>
-        </a>
-        <!-- 4 -->
-        <a href="/markets/gold-commodities/" class="zf-ac-card">
-          <div class="zf-ac-thumb"><img src="/images/banner-gold.jpg" alt="Gold & Commodities" loading="lazy" onerror="this.style.opacity='0'"></div>
-          <span class="zf-ac-title">Gold &amp; Commodities Hedge</span>
-        </a>
-        <!-- 5 -->
-        <a href="/investing/portfolio-allocation/" class="zf-ac-card">
-          <div class="zf-ac-thumb"><img src="/images/banner-portfolio.jpg" alt="Portfolio Allocation" loading="lazy" onerror="this.style.opacity='0'"></div>
-          <span class="zf-ac-title">Balanced Portfolio Allocation</span>
-        </a>
-        <!-- 6 -->
-        <a href="/comparisons/stocks-vs-real-estate/" class="zf-ac-card">
-          <div class="zf-ac-thumb"><img src="/images/hero-comparisons.jpg" alt="Stocks vs Real Estate" loading="lazy" onerror="this.style.opacity='0'"></div>
-          <span class="zf-ac-title">Stocks vs Real Estate Compared</span>
-        </a>
-        <!-- 7 -->
-        <a href="/markets/stocks-indices/" class="zf-ac-card">
-          <div class="zf-ac-thumb"><img src="/images/hero-markets.jpg" alt="Global Indices" loading="lazy" onerror="this.style.opacity='0'"></div>
-          <span class="zf-ac-title">S&amp;P 500 &amp; Global Index Trends</span>
-        </a>
-        <!-- 8 -->
-        <a href="/markets/forex-macro-trends/" class="zf-ac-card">
-          <div class="zf-ac-thumb"><img src="/images/hero-news.jpg" alt="Macro Briefings" loading="lazy" onerror="this.style.opacity='0'"></div>
-          <span class="zf-ac-title">Rates, FX &amp; Central Bank Briefings</span>
-        </a>
-        <!-- 9 -->
-        <a href="/calculators/" class="zf-ac-card">
-          <div class="zf-ac-thumb"><img src="/images/hero-calculators.jpg" alt="Calculators" loading="lazy" onerror="this.style.opacity='0'"></div>
-          <span class="zf-ac-title">Compound, ROI &amp; Tax Calculators</span>
-        </a>
-        <!-- 10 -->
-        <a href="/guides/" class="zf-ac-card">
-          <div class="zf-ac-thumb"><img src="/images/hero-guides.jpg" alt="Wealth Guides" loading="lazy" onerror="this.style.opacity='0'"></div>
-          <span class="zf-ac-title">Beginner-to-Pro Wealth Library</span>
-        </a>
-        <!-- 11 -->
-        <a href="/comparisons/gold-vs-bitcoin/" class="zf-ac-card">
-          <div class="zf-ac-thumb"><img src="/images/faq-illustration.jpg" alt="Gold vs Bitcoin" loading="lazy" onerror="this.style.opacity='0'"></div>
-          <span class="zf-ac-title">Gold vs Bitcoin Trade-Offs</span>
-        </a>
-        <!-- 12 -->
-        <a href="/investing/crypto-investing/" class="zf-ac-card">
-          <div class="zf-ac-thumb"><img src="/images/hero-home.jpg" alt="Crypto Investing" loading="lazy" onerror="this.style.opacity='0'"></div>
-          <span class="zf-ac-title">Crypto Custody &amp; Risk Sizing</span>
-        </a>
-        <!-- 13 -->
-        <a href="/comparisons/investing-vs-trading/" class="zf-ac-card">
-          <div class="zf-ac-thumb"><img src="/images/sidebar-calc-banner.jpg" alt="Investing vs Trading" loading="lazy" onerror="this.style.opacity='0'"></div>
-          <span class="zf-ac-title">Investing vs Active Trading</span>
-        </a>
-        <!-- 14 -->
-        <a href="/comparisons/credit-cards-vs-debit-cards/" class="zf-ac-card">
-          <div class="zf-ac-thumb"><img src="/images/trust-banner.jpg" alt="Credit vs Debit Cards" loading="lazy" onerror="this.style.opacity='0'"></div>
-          <span class="zf-ac-title">Credit vs Debit Card Protection</span>
-        </a>
-        <!-- 15 -->
-        <a href="/markets/crypto-market/" class="zf-ac-card">
-          <div class="zf-ac-thumb"><img src="/images/hero-markets.jpg" alt="Crypto Market" loading="lazy" onerror="this.style.opacity='0'"></div>
-          <span class="zf-ac-title">Crypto Liquidity &amp; Market Cycles</span>
-        </a>
-      </div>
+      <div class="zf-ac-track" id="zf-ac-track"></div>
     </div>
   </div>
 </section>
@@ -276,9 +184,59 @@
     var nextBtn = document.getElementById('zf-ac-next');
     if (!track || !viewport) return;
 
+    var FALLBACK_ARTICLES = [
+      { title: 'Stock Investing Basics for 2026', url: '/investing/stock-investing/', image: '/images/hero-investing.jpg' },
+      { title: 'Dividend & DRIP Income Strategy', url: '/investing/dividend-passive-income/', image: '/images/banner-dividend.jpg' },
+      { title: 'REITs vs Rental Property Cash Flow', url: '/investing/real-estate-investing/', image: '/images/banner-real-estate.jpg' },
+      { title: 'Gold & Commodities Hedge Guide', url: '/markets/gold-commodities/', image: '/images/banner-gold.jpg' },
+      { title: 'Balanced Portfolio Allocation', url: '/investing/portfolio-allocation/', image: '/images/banner-portfolio.jpg' },
+      { title: 'Stocks vs Real Estate Compared', url: '/comparisons/stocks-vs-real-estate/', image: '/images/hero-comparisons.jpg' },
+      { title: 'S&P 500 & Global Index Trends', url: '/markets/stocks-indices/', image: '/images/hero-markets.jpg' },
+      { title: 'Rates, FX & Central Bank Briefings', url: '/markets/forex-macro-trends/', image: '/images/hero-news.jpg' },
+      { title: 'Compound, ROI & Tax Calculators', url: '/calculators/', image: '/images/hero-calculators.jpg' },
+      { title: 'Beginner-to-Pro Wealth Library', url: '/guides/', image: '/images/hero-guides.jpg' },
+      { title: 'Gold vs Bitcoin Trade-Offs', url: '/comparisons/gold-vs-bitcoin/', image: '/images/faq-illustration.jpg' },
+      { title: 'Crypto Custody & Risk Sizing', url: '/investing/crypto-investing/', image: '/images/hero-home.jpg' },
+      { title: 'Investing vs Active Trading', url: '/comparisons/investing-vs-trading/', image: '/images/sidebar-calc-banner.jpg' },
+      { title: 'Credit vs Debit Card Protection', url: '/comparisons/credit-cards-vs-debit-cards/', image: '/images/trust-banner.jpg' },
+      { title: 'Crypto Liquidity & Market Cycles', url: '/markets/crypto-market/', image: '/images/hero-markets.jpg' }
+    ];
+
     var index = 0;
     var timer = null;
     var INTERVAL = 5500; // 5.5s auto-slide right -> left
+    var MAX_ITEMS = 20;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeItem(item) {
+      var url = item.url || item.href || item.path || (item.slug ? '/' + item.slug.replace(/^\/+/, '') : '#');
+      var image = item.featuredImage || item.featured_image || item.image || item.thumbnail || item.cover || '/images/hero-investing.jpg';
+      var title = item.title || 'Read Article';
+      var date = item.date || item.publishedAt || '';
+      return { title: title, url: url, image: image, date: date };
+    }
+
+    function renderCards(items) {
+      var list = items.slice(0, MAX_ITEMS);
+      track.innerHTML = list.map(function (art) {
+        return '<a href="' + escapeHtml(art.url) + '" class="zf-ac-card">' +
+          '<div class="zf-ac-thumb">' +
+            '<img src="' + escapeHtml(art.image) + '" alt="' + escapeHtml(art.title) + '" loading="lazy" onerror="this.style.opacity=\'0\'">' +
+          '</div>' +
+          '<span class="zf-ac-title">' + escapeHtml(art.title) + '</span>' +
+        '</a>';
+      }).join('');
+      index = 0;
+      slideTo(0);
+      startAuto();
+    }
 
     function getVisibleCount() {
       if (window.innerWidth <= 639) return 2;
@@ -306,6 +264,7 @@
 
     function startAuto() {
       stopAuto();
+      if (track.children.length <= getVisibleCount()) return;
       timer = setInterval(function () { slideTo(index + 1); }, INTERVAL);
     }
 
@@ -320,8 +279,28 @@
     viewport.addEventListener('mouseleave', startAuto);
     viewport.addEventListener('touchstart', stopAuto, { passive: true });
     viewport.addEventListener('touchend', startAuto, { passive: true });
-
     window.addEventListener('resize', function () { slideTo(index); });
-    startAuto();
+
+    // Auto-load real articles from /data/articles.json (newest first, max 20)
+    fetch('/data/articles.json')
+      .then(function (res) {
+        if (!res.ok) throw new Error('No articles.json');
+        return res.json();
+      })
+      .then(function (data) {
+        var arr = Array.isArray(data) ? data : (data.articles || data.items || []);
+        if (!arr || !arr.length) {
+          renderCards(FALLBACK_ARTICLES);
+          return;
+        }
+        var normalized = arr.map(normalizeItem);
+        normalized.sort(function (a, b) {
+          return (b.date || '').localeCompare(a.date || '');
+        });
+        renderCards(normalized);
+      })
+      .catch(function () {
+        renderCards(FALLBACK_ARTICLES);
+      });
   })();
 </script>
