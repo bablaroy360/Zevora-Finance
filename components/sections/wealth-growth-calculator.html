@@ -994,7 +994,7 @@
       }, 250);
     }
 
-    /* Direct PDF Download in the SAME tab (lazy-loads html2pdf.js) */
+    /* Direct PDF Download in the SAME tab (lazy-loads html2pdf.js only on click) */
     function loadHtml2Pdf(cb) {
       if (window.html2pdf) { cb(true); return; }
       var s = document.createElement('script');
@@ -1019,28 +1019,52 @@
         var d = compute();
         var cfg = defaults[mode];
         var today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+        // Attach to document.body so html2canvas renders charts & tables cleanly
+        var oldWrap = document.getElementById('zf-pdf-render-tmp');
+        if (oldWrap) oldWrap.remove();
+
         var container = document.createElement('div');
-        container.style.width = '760px';
+        container.id = 'zf-pdf-render-tmp';
+        container.style.position = 'fixed';
+        container.style.left = '0';
+        container.style.top = '0';
+        container.style.width = '720px';
         container.style.padding = '12px 14px';
         container.style.background = '#FFFFFF';
+        container.style.zIndex = '-9999';
+        container.style.pointerEvents = 'none';
         container.innerHTML = buildReportInnerHtml(d, cfg, today, true);
+        document.body.appendChild(container);
 
         var fileName = 'ZevoraFinance-' + mode.toUpperCase() + '-Report-' + d.years + 'Y.pdf';
-        window.html2pdf().set({
-          margin: [10, 10, 10, 10],
-          filename: fileName,
-          image: { type: 'jpeg', quality: 0.96 },
-          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
-        }).from(container).save().then(function () {
-          pdfBtn.disabled = false;
-          pdfBtn.innerHTML = origLabel;
-        }).catch(function () {
-          pdfBtn.disabled = false;
-          pdfBtn.innerHTML = origLabel;
-          printInPlace();
-        });
+
+        setTimeout(function () {
+          window.html2pdf().set({
+            margin: [10, 10, 10, 10],
+            filename: fileName,
+            image: { type: 'jpeg', quality: 0.96 },
+            html2canvas: {
+              scale: 2,
+              useCORS: true,
+              backgroundColor: '#FFFFFF',
+              scrollX: 0,
+              scrollY: 0,
+              windowWidth: 760
+            },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+          }).from(container).save().then(function () {
+            container.remove();
+            pdfBtn.disabled = false;
+            pdfBtn.innerHTML = origLabel;
+          }).catch(function () {
+            container.remove();
+            pdfBtn.disabled = false;
+            pdfBtn.innerHTML = origLabel;
+            printInPlace();
+          });
+        }, 120);
       });
     }
 
