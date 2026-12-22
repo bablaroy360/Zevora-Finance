@@ -1,7 +1,7 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — Wealth Growth Calculator Suite (Polished & Equal-Height)
+     ZevoraFinance.com — Wealth Growth Calculator Suite (Final Clean Layout)
      File: /components/sections/wealth-growth-calculator.html
-     Includes: Wealth Growth | ROI Return | Fixed Deposit / CD + Tax + Full PDF
+     Includes: Wealth Growth | ROI Return | Fixed Deposit / CD + Tax + Clean PDF
      ========================================================================== -->
 
 <style>
@@ -77,7 +77,6 @@
     align-items: stretch;
   }
 
-  /* ---- Left Panel: Inputs (Equal Height Box) ---- */
   .zf-wgc-inputs {
     background: #FBFDFF;
     border: 1px solid #D9E8F0;
@@ -210,7 +209,6 @@
     background: #F4F9FC;
   }
 
-  /* ---- Right Panel: Result (Equal Height Box) ---- */
   .zf-wgc-result {
     background: #F5FAFD;
     border: 1px solid #D9E8F0;
@@ -330,101 +328,28 @@
 
   /* ---- Tablet & Mobile: Result ON TOP + Compact Spacing ---- */
   @media (max-width: 960px) {
-    .zf-wgc-wrap {
-      padding: 15px 14px;
-    }
-
-    .zf-wgc-head {
-      margin-bottom: 12px;
-      padding-bottom: 11px;
-      gap: 10px;
-    }
-
-    .zf-wgc-title {
-      font-size: 1.02rem;
-    }
-
-    .zf-wgc-tabs {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .zf-wgc-tab {
-      font-size: 0.73rem;
-      padding: 7px 6px;
-      text-align: center;
-    }
-
-    .zf-wgc-grid {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .zf-wgc-result {
-      order: -1;
-      height: auto;
-      padding: 12px;
-      gap: 9px;
-    }
-
-    .zf-wgc-inputs {
-      height: auto;
-      padding: 12px;
-      gap: 10px;
-    }
-
-    .zf-wgc-fields-group {
-      gap: 9px;
-    }
-
-    .zf-wgc-res-big {
-      font-size: 1.55rem;
-    }
-
-    .zf-wgc-gross-badge {
-      font-size: 0.71rem;
-      padding: 4px 9px;
-    }
-
-    .zf-wgc-kpis {
-      gap: 6px;
-    }
-
-    .zf-wgc-kpi {
-      padding: 6px 7px;
-    }
-
-    .zf-wgc-kpi-lbl {
-      font-size: 0.63rem;
-    }
-
-    .zf-wgc-kpi-val {
-      font-size: 0.8rem;
-    }
-
-    .zf-wgc-label-row label {
-      font-size: 0.76rem;
-    }
-
-    .zf-wgc-val-pill {
-      font-size: 0.73rem;
-      padding: 1px 7px;
-    }
-
-    .zf-wgc-btn-primary,
-    .zf-wgc-btn-reset {
-      height: 38px;
-      font-size: 0.8rem;
-    }
-
-    .zf-wgc-note {
-      font-size: 0.72rem;
-      padding: 7px 9px;
-    }
+    .zf-wgc-wrap { padding: 15px 14px; }
+    .zf-wgc-head { margin-bottom: 12px; padding-bottom: 11px; gap: 10px; }
+    .zf-wgc-title { font-size: 1.02rem; }
+    .zf-wgc-tabs { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .zf-wgc-tab { font-size: 0.73rem; padding: 7px 6px; text-align: center; }
+    .zf-wgc-grid { grid-template-columns: 1fr; gap: 12px; }
+    .zf-wgc-result { order: -1; height: auto; padding: 12px; gap: 9px; }
+    .zf-wgc-inputs { height: auto; padding: 12px; gap: 10px; }
+    .zf-wgc-fields-group { gap: 9px; }
+    .zf-wgc-res-big { font-size: 1.55rem; }
+    .zf-wgc-gross-badge { font-size: 0.71rem; padding: 4px 9px; }
+    .zf-wgc-kpis { gap: 6px; }
+    .zf-wgc-kpi { padding: 6px 7px; }
+    .zf-wgc-kpi-lbl { font-size: 0.63rem; }
+    .zf-wgc-kpi-val { font-size: 0.8rem; }
+    .zf-wgc-label-row label { font-size: 0.76rem; }
+    .zf-wgc-val-pill { font-size: 0.73rem; padding: 1px 7px; }
+    .zf-wgc-btn-primary, .zf-wgc-btn-reset { height: 38px; font-size: 0.8rem; }
+    .zf-wgc-note { font-size: 0.72rem; padding: 7px 9px; }
   }
 
-  /* ---- Popup Modal: Sharp 4-Corner Box (6px subtle radius) + Side Gaps ---- */
+  /* ---- Popup Modal: Balanced 10px Corners + Side Gaps ---- */
   .zf-wgc-modal-backdrop {
     display: none;
     position: fixed;
@@ -432,7 +357,7 @@
     z-index: 99999;
     background: rgba(4, 20, 34, 0.74);
     backdrop-filter: blur(4px);
-    padding: 28px 40px;
+    padding: 24px 36px;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
@@ -443,12 +368,12 @@
   }
 
   .zf-wgc-modal {
-    width: calc(100% - 80px);
+    width: calc(100% - 72px);
     max-width: 740px;
-    max-height: 86vh;
+    max-height: 88vh;
     background: #FFFFFF;
     border: 1px solid #C8DCE7;
-    border-radius: 6px;
+    border-radius: 10px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -478,7 +403,7 @@
   .zf-wgc-modal-logo {
     width: 32px;
     height: 32px;
-    border-radius: 5px;
+    border-radius: 7px;
     background: #05A863;
     display: inline-flex;
     align-items: center;
@@ -511,7 +436,7 @@
   .zf-wgc-mbtn {
     height: 32px;
     padding: 0 12px;
-    border-radius: 5px;
+    border-radius: 6px;
     border: none;
     font-family: 'Manrope', 'Inter', sans-serif;
     font-size: 0.76rem;
@@ -543,16 +468,16 @@
     border: 1px solid rgba(255, 255, 255, 0.25);
     color: #FFFFFF;
     font-size: 1.05rem;
-    border-radius: 5px;
+    border-radius: 6px;
     cursor: pointer;
   }
 
   .zf-wgc-modal-body {
-    padding: 16px 18px 18px;
+    padding: 15px 18px 14px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
 
   .zf-wgc-mkpis {
@@ -563,7 +488,7 @@
 
   .zf-wgc-mkpi {
     border: 1px solid #DCE8F0;
-    border-radius: 5px;
+    border-radius: 7px;
     padding: 9px 11px;
     background: #FFFFFF;
   }
@@ -599,7 +524,7 @@
 
   .zf-wgc-mcard {
     border: 1px solid #DCE8F0;
-    border-radius: 6px;
+    border-radius: 8px;
     padding: 12px 14px;
     background: #FFFFFF;
   }
@@ -612,11 +537,22 @@
     color: #072B44;
   }
 
+  .zf-wgc-chart-note {
+    margin: 10px 0 0;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #F4F9FC;
+    border-left: 3px solid #05A863;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: #334B5E;
+  }
+
   .zf-wgc-table-scroll {
     width: 100%;
     overflow-x: auto;
     border: 1px solid #DCE8F0;
-    border-radius: 6px;
+    border-radius: 8px;
   }
 
   .zf-wgc-table {
@@ -643,7 +579,7 @@
 
   .zf-wgc-table td {
     text-align: right;
-    padding: 7px 10px;
+    padding: 6px 10px;
     border-bottom: 1px solid #EBF2F6;
     color: #1E3345;
   }
@@ -652,110 +588,50 @@
     background: #F8FBFD;
   }
 
+  .zf-wgc-table tr:last-child td {
+    border-bottom: none;
+  }
+
   .zf-wgc-table td.pos {
     color: #059669;
     font-weight: 700;
   }
 
-  .zf-wgc-info-box {
+  .zf-wgc-disclaimer {
+    margin: 0;
     border: 1px solid #DCE8F0;
     border-left: 3px solid #072B44;
-    border-radius: 5px;
+    border-radius: 7px;
     background: #F8FBFD;
-    padding: 10px 12px;
-    font-size: 0.76rem;
-    line-height: 1.5;
-    color: #334B5E;
+    padding: 9px 12px;
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: #415A6E;
   }
 
-  .zf-wgc-info-box--note {
-    border-left-color: #D97706;
-    background: #FFFBEB;
-    border-color: #FDE68A;
-  }
-
-  .zf-wgc-info-box strong {
-    display: block;
+  .zf-wgc-disclaimer strong {
     color: #072B44;
-    margin-bottom: 3px;
-    font-size: 0.78rem;
   }
 
-  /* ---- Tablet Popup: Narrower with Clear Left/Right Gaps ---- */
+  /* ---- Tablet Popup ---- */
   @media (max-width: 960px) and (min-width: 641px) {
-    .zf-wgc-modal-backdrop {
-      padding: 28px 36px;
-    }
-
-    .zf-wgc-modal {
-      width: calc(100% - 72px);
-      max-width: 600px;
-      border-radius: 6px;
-    }
+    .zf-wgc-modal-backdrop { padding: 24px 34px; }
+    .zf-wgc-modal { width: calc(100% - 68px); max-width: 600px; border-radius: 10px; }
   }
 
-  /* ---- Mobile Popup: Generous Left/Right Gaps + Top-Right Close ---- */
+  /* ---- Mobile Popup ---- */
   @media (max-width: 640px) {
-    .zf-wgc-modal-backdrop {
-      padding: 22px 22px;
-    }
-
-    .zf-wgc-modal {
-      width: calc(100% - 20px);
-      max-width: 390px;
-      max-height: 88vh;
-      border-radius: 6px;
-    }
-
-    .zf-wgc-modal-head {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 12px 44px 11px 12px;
-      gap: 9px;
-    }
-
-    .zf-wgc-modal-title {
-      font-size: 0.86rem;
-    }
-
-    .zf-wgc-mbtn-close {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 30px;
-      height: 30px;
-    }
-
-    .zf-wgc-modal-actions {
-      width: 100%;
-    }
-
-    .zf-wgc-mbtn-pdf,
-    .zf-wgc-mbtn-print {
-      flex: 1;
-      justify-content: center;
-      height: 34px;
-      font-size: 0.74rem;
-      padding: 0 8px;
-    }
-
-    .zf-wgc-modal-body {
-      padding: 12px;
-      gap: 11px;
-    }
-
-    .zf-wgc-mkpis {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
-    }
-
-    .zf-wgc-mkpi {
-      padding: 7px 9px;
-    }
-
-    .zf-wgc-mkpi-val {
-      font-size: 0.92rem;
-    }
+    .zf-wgc-modal-backdrop { padding: 20px 20px; }
+    .zf-wgc-modal { width: calc(100% - 16px); max-width: 390px; max-height: 89vh; border-radius: 10px; }
+    .zf-wgc-modal-head { flex-direction: column; align-items: flex-start; padding: 12px 44px 11px 12px; gap: 9px; }
+    .zf-wgc-modal-title { font-size: 0.86rem; }
+    .zf-wgc-mbtn-close { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; }
+    .zf-wgc-modal-actions { width: 100%; }
+    .zf-wgc-mbtn-pdf, .zf-wgc-mbtn-print { flex: 1; justify-content: center; height: 34px; font-size: 0.74rem; padding: 0 8px; }
+    .zf-wgc-modal-body { padding: 12px 12px 12px; gap: 10px; }
+    .zf-wgc-mkpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .zf-wgc-mkpi { padding: 7px 9px; }
+    .zf-wgc-mkpi-val { font-size: 0.92rem; }
   }
 </style>
 
@@ -770,7 +646,6 @@
   </div>
 
   <div class="zf-wgc-grid">
-    <!-- Left: Inputs (Equal Height & Comfortable Width) -->
     <div class="zf-wgc-inputs">
       <div class="zf-wgc-fields-group">
         <div class="zf-wgc-field">
@@ -820,7 +695,6 @@
       </div>
     </div>
 
-    <!-- Right (TOP on Tablet & Mobile): Live Result -->
     <div class="zf-wgc-result">
       <div class="zf-wgc-res-top">
         <div>
@@ -858,7 +732,7 @@
   </div>
 </section>
 
-<!-- Popup Report Modal (4-corner subtle radius + generous gaps) -->
+<!-- Popup Report Modal -->
 <div class="zf-wgc-modal-backdrop" id="wgc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wgc-modal-title">
   <div class="zf-wgc-modal">
     <div class="zf-wgc-modal-head">
@@ -940,21 +814,10 @@
       return { init: init, monthly: monthly, rate: rate, years: years, taxRate: taxRate, totalInvested: totalInvested, grossEnd: grossEnd, grossProfit: grossProfit, taxDrag: taxDrag, afterTax: afterTax, netGain: netGain, rows: rows };
     }
 
-    function getFormulaText(d) {
-      if (mode === 'growth') {
-        return 'Uses monthly compounding: r = (' + d.rate.toFixed(1) + '% / 100) / 12. Each month for ' + (d.years * 12) + ' months, the balance compounds by (1 + r) plus the ' + fmt(d.monthly) + ' contribution. Simplified flat ' + d.taxRate + '% tax is applied to total gross gains at the end.';
-      }
-      if (mode === 'cd') {
-        return 'Uses annual compounding on a single fixed deposit of ' + fmt(d.init) + ' at ' + d.rate.toFixed(1) + '% APY over ' + d.years + ' year(s) (distinct from monthly payout CDs). Estimated ' + d.taxRate + '% tax is subtracted from total earned interest.';
-      }
-      return 'Uses annual compound growth on a ' + fmt(d.init) + ' principal at ' + d.rate.toFixed(1) + '% CAGR over ' + d.years + ' year(s): Ending = Principal × (1 + r)^t, with a flat ' + d.taxRate + '% tax estimate on total profit.';
-    }
-
-    function getImportantNote(d) {
-      return 'Starting with ' + fmt(d.init) + (mode === 'growth' ? ' and adding ' + fmt(d.monthly) + '/month' : '') +
-        ' at an illustrative ' + d.rate.toFixed(1) + '% annual rate over ' + d.years + ' year(s) yields an estimated ' +
-        fmt(d.grossEnd) + ' gross (' + fmt(d.afterTax) + ' after an estimated ' + d.taxRate + '% tax of ' + fmt(d.taxDrag) + '). ' +
-        'Real-world returns fluctuate year to year, and inflation or fees can lower real purchasing power.';
+    function getShortChartNote(d) {
+      return 'Over ' + d.years + ' year(s) at an illustrative ' + d.rate.toFixed(1) + '% annual rate, your ' + fmt(d.totalInvested) +
+        ' total contribution grows to ' + fmt(d.afterTax) + ' after an estimated ' + d.taxRate + '% tax (' + fmt(d.taxDrag) + '). ' +
+        'Actual returns fluctuate year to year, and inflation or fees can lower real value.';
     }
 
     function buildAreaSvg(rows, init, w, h) {
@@ -986,7 +849,7 @@
       var gainLen = (gainPct / 100) * C;
       var taxLen = (taxPct / 100) * C;
       return '<div style="display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;">' +
-        '<svg width="106" height="106" viewBox="0 0 100 100">' +
+        '<svg width="104" height="104" viewBox="0 0 100 100">' +
           '<circle cx="50" cy="50" r="38" fill="none" stroke="#E8F0F5" stroke-width="12"/>' +
           '<circle cx="50" cy="50" r="38" fill="none" stroke="#072B44" stroke-width="12" stroke-dasharray="' + invLen.toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 50 50)"/>' +
           '<circle cx="50" cy="50" r="38" fill="none" stroke="#05A863" stroke-width="12" stroke-dasharray="' + gainLen.toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="-' + invLen.toFixed(1) + '" transform="rotate(-90 50 50)"/>' +
@@ -1016,14 +879,11 @@
       $('wgc-chart-end').textContent = 'Year ' + d.years;
       $('wgc-chart-svg').innerHTML = buildAreaSvg(d.rows, d.init, 420, 110);
 
-      var noteText = '';
-      if (mode === 'cd') {
-        noteText = '<strong>Risk &amp; Planning Note:</strong> Assumes annual compounding on a single deposit (distinct from monthly payout CDs). Taxes and inflation can reduce real purchasing power—verify bank terms before committing.';
-      } else if (d.rate >= 12) {
-        noteText = '<strong>Risk &amp; Planning Note:</strong> At ' + d.rate.toFixed(1) + '%/yr, modeled returns exceed long-term broad market averages and carry higher volatility risk. Test lower return rates and review tax impact before investing.';
-      } else {
-        noteText = '<strong>Risk &amp; Planning Note:</strong> Illustrative estimate before inflation and fund fees. Actual market returns fluctuate year to year, and tax treatment varies by account type and jurisdiction.';
-      }
+      var noteText = mode === 'cd'
+        ? '<strong>Risk &amp; Planning Note:</strong> Assumes annual compounding on a single deposit (distinct from monthly payout CDs). Taxes and inflation can reduce real purchasing power.'
+        : (d.rate >= 12
+          ? '<strong>Risk &amp; Planning Note:</strong> At ' + d.rate.toFixed(1) + '%/yr, modeled returns exceed broad market averages and carry higher risk. Test lower rates before investing.'
+          : '<strong>Risk &amp; Planning Note:</strong> Illustrative estimate before inflation and fund fees. Actual returns fluctuate year to year.');
       $('wgc-note').innerHTML = noteText;
     }
 
@@ -1048,16 +908,16 @@
           '<div class="zf-wgc-mkpi zf-wgc-mkpi--dark"><div class="zf-wgc-mkpi-lbl">After-Tax Value</div><div class="zf-wgc-mkpi-val">' + fmt(d.afterTax) + '</div></div>' +
         '</div>' +
         '<div class="zf-wgc-mcard"><h4>Projected Balance Growth (Year 1 – Year ' + d.years + ')</h4>' +
-          '<svg viewBox="0 0 600 140" width="100%" height="125" preserveAspectRatio="none">' + buildAreaSvg(d.rows, d.init, 600, 140) + '</svg>' +
+          '<svg viewBox="0 0 600 135" width="100%" height="120" preserveAspectRatio="none">' + buildAreaSvg(d.rows, d.init, 600, 135) + '</svg>' +
           '<div class="zf-wgc-chart-labels"><span>Start (' + fmt(d.init) + ')</span><span>Year ' + d.years + ' (' + fmt(d.grossEnd) + ' Gross)</span></div>' +
         '</div>' +
-        '<div class="zf-wgc-mcard"><h4>After-Tax Composition</h4>' + buildDonutSvg(d) + '</div>' +
+        '<div class="zf-wgc-mcard"><h4>After-Tax Composition</h4>' + buildDonutSvg(d) +
+          '<p class="zf-wgc-chart-note">' + getShortChartNote(d) + '</p>' +
+        '</div>' +
         '<div class="zf-wgc-table-scroll"><table class="zf-wgc-table"><thead><tr><th>Year</th><th>Opening</th><th>Added</th><th>Gross Interest</th><th>Ending (Gross)</th></tr></thead><tbody>' +
           buildTableRows(d.rows) +
         '</tbody></table></div>' +
-        '<div class="zf-wgc-info-box"><strong>Calculation Formula &amp; Method</strong>' + getFormulaText(d) + '</div>' +
-        '<div class="zf-wgc-info-box zf-wgc-info-box--note"><strong>Important Notes</strong>' + getImportantNote(d) + '</div>' +
-        '<div class="zf-wgc-info-box"><strong>Financial Disclaimer</strong>ZevoraFinance provides educational calculations for general informational purposes only. These projections are illustrative estimates based on your inputs—not guaranteed investment returns or personalized financial, tax, or legal advice.</div>';
+        '<div class="zf-wgc-disclaimer"><strong>Financial Disclaimer:</strong> ZevoraFinance provides educational calculations for general informational purposes only. These projections are illustrative estimates based on your inputs—not guaranteed investment returns or personalized financial, tax, or legal advice.</div>';
 
       backdrop.classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -1076,33 +936,35 @@
       if (!win) { window.print(); return; }
       var html = '<!doctype html><html><head><meta charset="utf-8"><title>ZevoraFinance Report</title>' +
         '<style>' +
-          '@page{size:A4;margin:11mm;}body{font-family:Arial,Helvetica,sans-serif;color:#0F2940;margin:0;padding:0;font-size:11px;}' +
-          '.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #05A863;padding-bottom:8px;margin-bottom:10px;}' +
-          '.brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#072B44;}' +
-          '.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;}' +
-          '.k{border:1px solid #D5E4EC;border-radius:5px;padding:7px 9px;} .k.d{background:#072B44;color:#fff;}' +
-          '.kl{font-size:9px;color:#5B7083;} .k.d .kl{color:#CBD5E1;} .kv{font-size:14px;font-weight:800;margin-top:2px;}' +
-          '.box{border:1px solid #DCE8F0;border-radius:5px;padding:9px 11px;margin-bottom:9px;break-inside:avoid;}' +
-          'table{width:100%;border-collapse:collapse;font-size:9.8px;margin-bottom:10px;}th{background:#072B44;color:#fff;padding:5px 7px;text-align:right;}' +
-          'th:first-child,td:first-child{text-align:left;}td{padding:4px 7px;border-bottom:1px solid #E5EEF3;text-align:right;}' +
+          '@page{size:A4;margin:8mm 10mm;}' +
+          '*{box-sizing:border-box;}' +
+          'body{font-family:Arial,Helvetica,sans-serif;color:#0F2940;margin:0;padding:0;font-size:10.5px;line-height:1.35;}' +
+          '.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #05A863;padding-bottom:6px;margin-bottom:8px;}' +
+          '.brand{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:800;color:#072B44;}' +
+          '.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:8px;}' +
+          '.k{border:1px solid #D5E4EC;border-radius:7px;padding:6px 8px;} .k.d{background:#072B44;color:#fff;border-color:#072B44;}' +
+          '.kl{font-size:8.8px;color:#5B7083;} .k.d .kl{color:#CBD5E1;} .kv{font-size:13.5px;font-weight:800;margin-top:1px;}' +
+          '.box{border:1px solid #DCE8F0;border-radius:7px;padding:8px 10px;margin-bottom:8px;break-inside:avoid;}' +
+          '.cnote{margin:7px 0 0;padding:6px 8px;background:#F4F9FC;border-left:3px solid #05A863;border-radius:4px;font-size:9px;color:#334B5E;}' +
+          'table{width:100%;border-collapse:collapse;font-size:9.5px;margin:0 0 8px;}' +
+          'th{background:#072B44;color:#fff;padding:4.5px 6px;text-align:right;}' +
+          'th:first-child,td:first-child{text-align:left;}' +
+          'td{padding:3.5px 6px;border-bottom:1px solid #E5EEF3;text-align:right;}' +
           'tr:nth-child(even) td{background:#F8FBFD;}.pos{color:#059669;font-weight:700;}' +
-          '.info{border:1px solid #DCE8F0;border-left:3px solid #072B44;background:#F8FBFD;padding:7px 10px;border-radius:4px;margin-bottom:7px;font-size:9.5px;line-height:1.45;break-inside:avoid;}' +
-          '.info.note{border-left-color:#D97706;background:#FFFBEB;border-color:#FDE68A;}' +
-          '.info strong{display:block;color:#072B44;margin-bottom:2px;}' +
+          '.disc{margin:0;border:1px solid #DCE8F0;border-left:3px solid #072B44;background:#F8FBFD;padding:6px 9px;border-radius:5px;font-size:8.8px;color:#415A6E;line-height:1.4;break-inside:avoid;}' +
+          '.disc strong{color:#072B44;}' +
         '</style></head><body>' +
-        '<div class="hdr"><div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect width="22" height="22" rx="4" fill="#05A863"/><path d="M5 16V11M11 16V7M17 16V4" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></svg>ZevoraFinance — ' + cfg.title.replace(' Calculator', '') + ' Report</div><div style="font-size:9.5px;color:#5B7083;">' + today + ' · Year 1–' + d.years + '</div></div>' +
+        '<div class="hdr"><div class="brand"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect width="21" height="21" rx="5" fill="#05A863"/><path d="M5 15V10M10.5 15V6.5M16 15V4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>ZevoraFinance — ' + cfg.title.replace(' Calculator', '') + ' Report</div><div style="font-size:9px;color:#5B7083;">' + today + ' · Year 1–' + d.years + '</div></div>' +
         '<div class="kpis">' +
           '<div class="k"><div class="kl">Total Invested</div><div class="kv">' + fmt(d.totalInvested) + '</div></div>' +
           '<div class="k"><div class="kl">Gross Growth</div><div class="kv" style="color:#059669;">' + fmt(d.grossProfit) + '</div></div>' +
           '<div class="k"><div class="kl">Est. Tax (' + d.taxRate + '%)</div><div class="kv" style="color:#DC2626;">' + fmt(d.taxDrag) + '</div></div>' +
           '<div class="k d"><div class="kl">After-Tax Value</div><div class="kv" style="color:#22E58F;">' + fmt(d.afterTax) + '</div></div>' +
         '</div>' +
-        '<div class="box"><strong style="font-size:10.5px;">Projected Balance Growth</strong><svg viewBox="0 0 600 115" width="100%" height="98" style="margin-top:5px;">' + buildAreaSvg(d.rows, d.init, 600, 115) + '</svg></div>' +
-        '<div class="box"><strong style="font-size:10.5px;">After-Tax Composition</strong><div style="margin-top:5px;">' + buildDonutSvg(d) + '</div></div>' +
+        '<div class="box"><strong style="font-size:10px;">Projected Balance Growth</strong><svg viewBox="0 0 600 105" width="100%" height="92" style="margin-top:4px;">' + buildAreaSvg(d.rows, d.init, 600, 105) + '</svg></div>' +
+        '<div class="box"><strong style="font-size:10px;">After-Tax Composition</strong><div style="margin-top:4px;">' + buildDonutSvg(d) + '</div><p class="cnote">' + getShortChartNote(d) + '</p></div>' +
         '<table><thead><tr><th>Year</th><th>Opening</th><th>Added</th><th>Gross Interest</th><th>Ending (Gross)</th></tr></thead><tbody>' + buildTableRows(d.rows) + '</tbody></table>' +
-        '<div class="info"><strong>Calculation Formula &amp; Method</strong>' + getFormulaText(d) + '</div>' +
-        '<div class="info note"><strong>Important Notes</strong>' + getImportantNote(d) + '</div>' +
-        '<div class="info"><strong>Financial Disclaimer</strong>ZevoraFinance provides educational calculations for general informational purposes only. These projections are illustrative estimates based on your inputs—not guaranteed investment returns or personalized financial, tax, or legal advice.</div>' +
+        '<div class="disc"><strong>Financial Disclaimer:</strong> ZevoraFinance provides educational calculations for general informational purposes only. These projections are illustrative estimates based on your inputs—not guaranteed investment returns or personalized financial, tax, or legal advice.</div>' +
         '</body></html>';
       win.document.open();
       win.document.write(html);
