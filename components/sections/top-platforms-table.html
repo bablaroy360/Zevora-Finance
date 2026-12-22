@@ -1,258 +1,445 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — Top Recommended Platforms Table (Affiliate-Ready)
+     ZevoraFinance.com — Top Recommended Platforms 2026 (Responsive Table/Cards)
      File: /components/sections/top-platforms-table.html
-     Note: Verify current fees, ratings & terms on each provider's site
-     before publishing live affiliate links.
+     Note: Update affiliate URLs and verify current fees/terms before launch.
      ========================================================================== -->
 
 <style>
   .zf-tpt-section {
-    padding: 20px 0 12px;
+    padding: 22px 0 14px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
+
   .zf-tpt-head {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     flex-wrap: wrap;
   }
-  .zf-tpt-head h2 {
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 1.15rem;
+
+  .zf-tpt-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .zf-tpt-title {
+    margin: 0;
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 1.25rem;
     font-weight: 800;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.015em;
+    color: #072B44;
     text-transform: uppercase;
-    color: var(--color-navy, #072B44);
+  }
+
+  .zf-tpt-disclosure {
+    font-size: 0.78rem;
+    color: #5B7083;
     margin: 0;
   }
-  .zf-tpt-disc {
-    font-size: 0.74rem;
-    color: var(--color-text-muted, #5B7083);
-  }
-  .zf-tpt-disc a {
-    color: var(--color-emerald, #05A863);
+
+  .zf-tpt-disclosure a {
+    color: #05A863;
     font-weight: 700;
     text-decoration: none;
   }
-  .zf-tpt-disc a:hover { text-decoration: underline; }
+
+  .zf-tpt-disclosure a:hover {
+    text-decoration: underline;
+  }
+
+  .zf-tpt-all {
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #05A863;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .zf-tpt-all:hover {
+    text-decoration: underline;
+  }
 
   .zf-tpt-card {
-    background-color: #FFFFFF;
-    border: 1px solid var(--color-border, #DCE7EC);
+    background: #FFFFFF;
+    border: 1px solid #D7E5EC;
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 3px 12px rgba(4, 27, 45, 0.05);
+    box-shadow: 0 6px 22px rgba(7, 43, 68, 0.06);
   }
-  .zf-tpt-scroll {
-    width: 100%;
-    overflow-x: auto;
-  }
+
   .zf-tpt-table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 640px;
-    font-size: 0.88rem;
-    font-variant-numeric: tabular-nums;
+    margin: 0;
   }
+
   .zf-tpt-table thead th {
-    background-color: #F4F8FA;
-    color: var(--color-navy, #072B44);
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.75rem;
+    background: #F4F9FC;
+    color: #072B44;
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 0.72rem;
     font-weight: 800;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 13px 16px;
-    border-bottom: 1.5px solid var(--color-border, #DCE7EC);
     text-align: left;
+    padding: 13px 16px;
+    border-bottom: 1px solid #DCE7EC;
     white-space: nowrap;
   }
-  .zf-tpt-table tbody td {
-    padding: 14px 16px;
-    border-bottom: 1px solid #EEF3F6;
-    vertical-align: middle;
-    color: var(--color-text, #1E3345);
+
+  .zf-tpt-table thead th:last-child {
+    text-align: right;
   }
-  .zf-tpt-table tbody tr:last-child td {
+
+  .zf-tpt-table tbody tr {
+    border-bottom: 1px solid #EBF2F6;
+    transition: background-color 0.16s ease;
+  }
+
+  .zf-tpt-table tbody tr:last-child {
     border-bottom: none;
   }
+
   .zf-tpt-table tbody tr:hover {
-    background-color: #F9FCFD;
+    background: #F9FCFE;
+  }
+
+  .zf-tpt-table tbody td {
+    padding: 16px;
+    vertical-align: middle;
+    font-size: 0.84rem;
+    color: #1E3345;
+  }
+
+  .zf-tpt-table tbody td:last-child {
+    text-align: right;
+    white-space: nowrap;
   }
 
   .zf-tpt-broker {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 10px;
-    white-space: nowrap;
+    gap: 12px;
   }
+
   .zf-tpt-logo {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    color: #FFFFFF;
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.78rem;
-    font-weight: 800;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
-  }
-  .zf-tpt-name {
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-weight: 800;
-    color: var(--color-navy, #072B44);
+    font-family: 'Manrope', 'Inter', sans-serif;
     font-size: 0.92rem;
-    display: block;
+    font-weight: 800;
+    color: #FFFFFF;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(7, 43, 68, 0.16);
   }
-  .zf-tpt-type {
-    font-size: 0.72rem;
-    color: var(--color-text-muted, #5B7083);
-    display: block;
+
+  .zf-tpt-logo-cs { background: linear-gradient(135deg, #00A0DF, #0284C7); }
+  .zf-tpt-logo-f  { background: linear-gradient(135deg, #05A863, #047857); }
+  .zf-tpt-logo-v  { background: linear-gradient(135deg, #072B44, #0E4D74); }
+  .zf-tpt-logo-rh { background: linear-gradient(135deg, #1E293B, #334155); }
+
+  .zf-tpt-name {
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #072B44;
+    line-height: 1.2;
+  }
+
+  .zf-tpt-sub {
+    font-size: 0.75rem;
+    color: #607689;
+    margin-top: 2px;
   }
 
   .zf-tpt-pill {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     padding: 4px 10px;
-    border-radius: 9999px;
+    border-radius: 999px;
     font-size: 0.74rem;
     font-weight: 700;
     white-space: nowrap;
   }
-  .zf-pill-gold  { background: #FEF6E0; color: #9A6B12; border: 1px solid #F3DCA2; }
-  .zf-pill-green { background: #E5F6EF; color: #048F54; border: 1px solid #BFEAD8; }
-  .zf-pill-blue  { background: #E6F2F8; color: #075985; border: 1px solid #C2E1F0; }
-  .zf-pill-slate { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
 
-  .zf-tpt-fee strong {
-    display: block;
-    color: var(--color-navy, #072B44);
-    font-weight: 700;
+  .zf-tpt-pill-gold  { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+  .zf-tpt-pill-green { background: #DCFCE7; color: #065F46; border: 1px solid #BBF7D0; }
+  .zf-tpt-pill-blue  { background: #E0F2FE; color: #075985; border: 1px solid #BAE6FD; }
+  .zf-tpt-pill-slate { background: #F1F5F9; color: #334155; border: 1px solid #E2E8F0; }
+
+  .zf-tpt-focus {
+    font-weight: 600;
+    color: #1E3345;
+    line-height: 1.38;
   }
-  .zf-tpt-fee span {
+
+  .zf-tpt-focus small {
     display: block;
-    font-size: 0.72rem;
-    color: var(--color-text-muted, #5B7083);
+    font-weight: 400;
+    color: #607689;
+    font-size: 0.75rem;
+    margin-top: 2px;
   }
 
   .zf-tpt-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 6px;
     height: 36px;
-    padding: 0 16px;
-    border-radius: 8px;
-    background-color: var(--color-navy, #072B44);
+    padding: 0 15px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #072B44 0%, #0E4D74 100%);
     color: #FFFFFF !important;
-    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-family: 'Manrope', 'Inter', sans-serif;
     font-size: 0.8rem;
     font-weight: 700;
     text-decoration: none;
-    white-space: nowrap;
-    transition: background-color 140ms ease, transform 140ms ease;
+    box-shadow: 0 3px 10px rgba(7, 43, 68, 0.16);
+    transition: transform 0.15s ease, filter 0.15s ease;
   }
+
   .zf-tpt-btn:hover {
-    background-color: var(--color-emerald, #05A863);
     transform: translateY(-1px);
+    filter: brightness(1.08);
   }
+
+  .zf-tpt-btn-accent {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+  }
+
   .zf-tpt-foot {
-    padding: 10px 16px;
-    background: #F9FCFD;
-    border-top: 1px solid #EEF3F6;
-    font-size: 0.72rem;
-    color: var(--color-text-muted, #5B7083);
+    margin: 10px 0 0;
+    font-size: 0.73rem;
+    color: #607689;
+    text-align: right;
+  }
+
+  /* ---- Mobile Card Layout (No horizontal scroll or cutoff!) ---- */
+  @media (max-width: 760px) {
+    .zf-tpt-title {
+      font-size: 1.08rem;
+    }
+
+    .zf-tpt-card {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    .zf-tpt-table,
+    .zf-tpt-table tbody,
+    .zf-tpt-table tr,
+    .zf-tpt-table td {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .zf-tpt-table thead {
+      display: none;
+    }
+
+    .zf-tpt-table tbody {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .zf-tpt-table tbody tr {
+      background: #FFFFFF;
+      border: 1px solid #D7E5EC;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 4px 14px rgba(7, 43, 68, 0.06);
+    }
+
+    .zf-tpt-table tbody td {
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px dashed #E6EFF4;
+      text-align: right;
+    }
+
+    .zf-tpt-table tbody td:first-child {
+      padding-top: 0;
+      padding-bottom: 11px;
+      justify-content: flex-start;
+      text-align: left;
+      border-bottom: 1px solid #E6EFF4;
+    }
+
+    .zf-tpt-table tbody td:last-child {
+      padding-top: 12px;
+      padding-bottom: 0;
+      border-bottom: none;
+      text-align: center;
+    }
+
+    .zf-tpt-table tbody td[data-label]::before {
+      content: attr(data-label);
+      font-family: 'Manrope', 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #64748B;
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .zf-tpt-focus {
+      text-align: right;
+    }
+
+    .zf-tpt-btn {
+      width: 100%;
+      height: 40px;
+      font-size: 0.84rem;
+    }
+
+    .zf-tpt-foot {
+      text-align: left;
+    }
   }
 </style>
 
 <section class="zf-tpt-section" aria-label="Top Recommended Platforms 2026">
   <div class="zf-tpt-head">
-    <h2>Top Recommended Platforms 2026</h2>
-    <span class="zf-tpt-disc">Reader-supported · <a href="/affiliate-disclosure/">Affiliate Disclosure</a></span>
+    <div class="zf-tpt-title-wrap">
+      <h2 class="zf-tpt-title">Top Recommended Platforms 2026</h2>
+      <p class="zf-tpt-disclosure">
+        Reader-supported · <a href="/affiliate-disclosure/">Affiliate Disclosure</a>
+      </p>
+    </div>
+    <a href="/comparisons/" class="zf-tpt-all">Compare All &rarr;</a>
   </div>
 
   <div class="zf-tpt-card">
-    <div class="zf-tpt-scroll">
-      <table class="zf-tpt-table">
-        <thead>
-          <tr>
-            <th>Brokerage</th>
-            <th>Best For</th>
-            <th>Core Focus</th>
-            <th>Fees</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <div class="zf-tpt-broker">
-                <span class="zf-tpt-logo" style="background:#00A0DF;">CS</span>
-                <span>
-                  <span class="zf-tpt-name">Charles Schwab</span>
-                  <span class="zf-tpt-type">Full-Service Broker</span>
-                </span>
+    <table class="zf-tpt-table">
+      <thead>
+        <tr>
+          <th>Brokerage</th>
+          <th>Best For</th>
+          <th>Core Focus</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="zf-tpt-broker">
+              <span class="zf-tpt-logo zf-tpt-logo-cs">CS</span>
+              <div>
+                <div class="zf-tpt-name">Charles Schwab</div>
+                <div class="zf-tpt-sub">Full-Service Broker</div>
               </div>
-            </td>
-            <td><span class="zf-tpt-pill zf-pill-gold">All-Around</span></td>
-            <td>Stocks, ETFs &amp; IRAs</td>
-            <td class="zf-tpt-fee"><strong>Check Live Fees</strong><span>Provider terms apply</span></td>
-            <td><a href="/comparisons/" class="zf-tpt-btn" rel="nofollow sponsored noopener">Compare &rarr;</a></td>
-          </tr>
+            </div>
+          </td>
+          <td data-label="Best For">
+            <span class="zf-tpt-pill zf-tpt-pill-gold">All-Around</span>
+          </td>
+          <td data-label="Core Focus">
+            <div class="zf-tpt-focus">
+              Stocks, ETFs &amp; IRAs
+              <small>Research &amp; retirement tools</small>
+            </div>
+          </td>
+          <td>
+            <a href="/comparisons/" class="zf-tpt-btn zf-tpt-btn-accent" rel="nofollow sponsored noopener">View Details &rarr;</a>
+          </td>
+        </tr>
 
-          <tr>
-            <td>
-              <div class="zf-tpt-broker">
-                <span class="zf-tpt-logo" style="background:#05A863;">F</span>
-                <span>
-                  <span class="zf-tpt-name">Fidelity Investments</span>
-                  <span class="zf-tpt-type">Brokerage &amp; Retirement</span>
-                </span>
+        <tr>
+          <td>
+            <div class="zf-tpt-broker">
+              <span class="zf-tpt-logo zf-tpt-logo-f">F</span>
+              <div>
+                <div class="zf-tpt-name">Fidelity Investments</div>
+                <div class="zf-tpt-sub">Brokerage &amp; Retirement</div>
               </div>
-            </td>
-            <td><span class="zf-tpt-pill zf-pill-green">Beginners</span></td>
-            <td>Index Funds &amp; Research</td>
-            <td class="zf-tpt-fee"><strong>Check Live Fees</strong><span>Provider terms apply</span></td>
-            <td><a href="/comparisons/" class="zf-tpt-btn" rel="nofollow sponsored noopener">Compare &rarr;</a></td>
-          </tr>
+            </div>
+          </td>
+          <td data-label="Best For">
+            <span class="zf-tpt-pill zf-tpt-pill-green">Beginners</span>
+          </td>
+          <td data-label="Core Focus">
+            <div class="zf-tpt-focus">
+              Index Funds &amp; Research
+              <small>Strong investor education</small>
+            </div>
+          </td>
+          <td>
+            <a href="/comparisons/" class="zf-tpt-btn" rel="nofollow sponsored noopener">View Details &rarr;</a>
+          </td>
+        </tr>
 
-          <tr>
-            <td>
-              <div class="zf-tpt-broker">
-                <span class="zf-tpt-logo" style="background:#072B44;">V</span>
-                <span>
-                  <span class="zf-tpt-name">Vanguard</span>
-                  <span class="zf-tpt-type">Passive Investing</span>
-                </span>
+        <tr>
+          <td>
+            <div class="zf-tpt-broker">
+              <span class="zf-tpt-logo zf-tpt-logo-v">V</span>
+              <div>
+                <div class="zf-tpt-name">Vanguard</div>
+                <div class="zf-tpt-sub">Passive Investing</div>
               </div>
-            </td>
-            <td><span class="zf-tpt-pill zf-pill-blue">Long-Term ETFs</span></td>
-            <td>Low-Cost Index Funds</td>
-            <td class="zf-tpt-fee"><strong>Check Live Fees</strong><span>Provider terms apply</span></td>
-            <td><a href="/comparisons/" class="zf-tpt-btn" rel="nofollow sponsored noopener">Compare &rarr;</a></td>
-          </tr>
+            </div>
+          </td>
+          <td data-label="Best For">
+            <span class="zf-tpt-pill zf-tpt-pill-blue">Long-Term ETFs</span>
+          </td>
+          <td data-label="Core Focus">
+            <div class="zf-tpt-focus">
+              Low-Cost Index ETFs
+              <small>Buy-and-hold wealth building</small>
+            </div>
+          </td>
+          <td>
+            <a href="/comparisons/" class="zf-tpt-btn" rel="nofollow sponsored noopener">View Details &rarr;</a>
+          </td>
+        </tr>
 
-          <tr>
-            <td>
-              <div class="zf-tpt-broker">
-                <span class="zf-tpt-logo" style="background:#1E293B;">RH</span>
-                <span>
-                  <span class="zf-tpt-name">Robinhood</span>
-                  <span class="zf-tpt-type">Mobile Brokerage</span>
-                </span>
+        <tr>
+          <td>
+            <div class="zf-tpt-broker">
+              <span class="zf-tpt-logo zf-tpt-logo-rh">RH</span>
+              <div>
+                <div class="zf-tpt-name">Robinhood</div>
+                <div class="zf-tpt-sub">Mobile Investing App</div>
               </div>
-            </td>
-            <td><span class="zf-tpt-pill zf-pill-slate">Mobile First</span></td>
-            <td>Stocks, ETFs &amp; Crypto</td>
-            <td class="zf-tpt-fee"><strong>Check Live Fees</strong><span>Provider terms apply</span></td>
-            <td><a href="/comparisons/" class="zf-tpt-btn" rel="nofollow sponsored noopener">Compare &rarr;</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="zf-tpt-foot">
-      Educational overview only — not personalized investment advice. Always verify current commissions, account minimums, and regulatory disclosures directly with each platform.
-    </div>
+            </div>
+          </td>
+          <td data-label="Best For">
+            <span class="zf-tpt-pill zf-tpt-pill-slate">Mobile-First</span>
+          </td>
+          <td data-label="Core Focus">
+            <div class="zf-tpt-focus">
+              Stocks, ETFs &amp; Crypto
+              <small>Simple mobile interface</small>
+            </div>
+          </td>
+          <td>
+            <a href="/comparisons/" class="zf-tpt-btn" rel="nofollow sponsored noopener">View Details &rarr;</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
+
+  <p class="zf-tpt-foot">
+    Educational overview — verify current fees, account minimums, and terms directly on each provider's site.
+  </p>
 </section>
