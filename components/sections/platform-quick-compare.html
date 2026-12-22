@@ -1,143 +1,324 @@
-<section class="zf-cov-grid-wrap" aria-label="Editorial Coverage Pillars">
-  <div class="zf-cov-grid-head">
-    <h2>How We Frame Wealth, Markets &amp; Planning</h2>
-    <p>Structured research pillars built around risk, fees, and long-term compounding.</p>
-  </div>
-
-  <div class="zf-cov-3cols">
-    <!-- Box 1 -->
-    <div class="zf-cov-card">
-      <h3>Investing &amp; Income</h3>
-      <ul class="zf-cov-list">
-        <li><span class="zf-tick" aria-hidden="true">✓</span>Core stock &amp; ETF allocation</li>
-        <li><span class="zf-tick" aria-hidden="true">✓</span>Dividend durability checks</li>
-        <li><span class="zf-tick" aria-hidden="true">✓</span>DRIP compounding cycles</li>
-        <li><span class="zf-tick" aria-hidden="true">✓</span>REIT cash flow vs. leverage</li>
-        <li><span class="zf-tick" aria-hidden="true">✓</span>Portfolio rebalancing rules</li>
-      </ul>
-    </div>
-
-    <!-- Box 2 -->
-    <div class="zf-cov-card">
-      <h3>Markets &amp; Macro</h3>
-      <ul class="zf-cov-list">
-        <li><span class="zf-tick" aria-hidden="true">✓</span>Index breadth &amp; valuation</li>
-        <li><span class="zf-tick" aria-hidden="true">✓</span>Treasury yields &amp; rate shifts</li>
-        <li><span class="zf-tick" aria-hidden="true">✓</span>Gold hedging &amp; liquidity</li>
-        <li><span class="zf-tick" aria-hidden="true">✓</span>Crypto volatility &amp; custody</li>
-        <li><span class="zf-tick" aria-hidden="true">✓</span>Real return after inflation</li>
-      </ul>
-    </div>
-
-    <!-- Box 3 -->
-    <div class="zf-cov-card">
-      <h3>Planning &amp; Execution</h3>
-      <ul class="zf-cov-list">
-        <li><span class="zf-tick" aria-hidden="true">✓</span>Staged cash deployment</li>
-        <li><span class="zf-tick" aria-hidden="true">✓</span>Fee &amp; expense ratio audits</li>
-        <li><span class="zf-tick" aria-hidden="true">✓</span>After-tax yield modeling</li>
-        <li><span class="zf-tick" aria-hidden="true">✓</span>Emergency runway sizing</li>
-        <li><span class="zf-tick" aria-hidden="true">✓</span>Disciplined contributions</li>
-      </ul>
-    </div>
-  </div>
-</section>
+<!-- ==========================================================================
+     ZevoraFinance.com — How We Frame Wealth, Markets & Planning
+     File: /components/sections/platform-quick-compare.html
+     Responsive: 3-col Desktop | 2+1 Wide Tablet | 1-col Mobile
+     ========================================================================== -->
 
 <style>
-  .zf-cov-grid-wrap {
-    margin-top: 12px;
-    padding: 18px 20px;
-    border-radius: 14px;
-    background: #ffffff;
-    border: 1px solid #d5e6ec;
-    box-shadow: 0 6px 18px rgba(7, 43, 68, 0.04);
+  .zf-pqc-section {
+    padding: 24px 0 18px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
-  .zf-cov-grid-head {
+  .zf-pqc-card-wrap {
+    background: #FFFFFF;
+    border: 1px solid #D9E6EE;
+    border-radius: 16px;
+    padding: 22px 20px 20px;
+    box-shadow: 0 6px 22px rgba(7, 43, 68, 0.05);
+    box-sizing: border-box;
+  }
+
+  .zf-pqc-head {
     text-align: center;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
   }
 
-  .zf-cov-grid-head h2 {
-    margin: 0 0 4px;
-    font-size: 19px;
+  .zf-pqc-title {
+    margin: 0 0 6px;
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 1.3rem;
     font-weight: 800;
-    color: #072b44;
+    color: #072B44;
+    letter-spacing: -0.02em;
     line-height: 1.25;
   }
 
-  .zf-cov-grid-head p {
+  .zf-pqc-sub {
     margin: 0;
-    font-size: 12.8px;
-    color: #526778;
+    font-size: 0.87rem;
+    color: #5B7083;
+    line-height: 1.45;
   }
 
-  .zf-cov-3cols {
+  .zf-pqc-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
+    align-items: stretch;
   }
 
-  .zf-cov-card {
-    background: #f4f9fa;
-    border: 1px solid #d7e7ec;
-    border-top: 3px solid #05a863;
-    border-radius: 12px;
-    padding: 13px 14px;
+  .zf-pqc-pillar {
+    display: flex;
+    flex-direction: column;
+    background: #F6FAFC;
+    border: 1px solid #DCE8F0;
+    border-top: 3px solid #05A863;
+    border-radius: 13px;
+    padding: 16px 16px 15px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    box-sizing: border-box;
   }
 
-  .zf-cov-card h3 {
-    margin: 0 0 10px;
-    padding-bottom: 7px;
-    border-bottom: 1px solid #dcebf0;
-    font-size: 14px;
+  .zf-pqc-pillar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(7, 43, 68, 0.08);
+  }
+
+  .zf-pqc-pillar--markets {
+    border-top-color: #0284C7;
+  }
+
+  .zf-pqc-pillar--planning {
+    border-top-color: #D97706;
+  }
+
+  .zf-pqc-pillar-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-bottom: 10px;
+    margin-bottom: 11px;
+    border-bottom: 1px solid #E2ECF3;
+  }
+
+  .zf-pqc-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #E6F7F0;
+    color: #059669;
+  }
+
+  .zf-pqc-pillar--markets .zf-pqc-icon {
+    background: #E0F2FE;
+    color: #0284C7;
+  }
+
+  .zf-pqc-pillar--planning .zf-pqc-icon {
+    background: #FEF3C7;
+    color: #D97706;
+  }
+
+  .zf-pqc-pillar-title {
+    margin: 0;
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 0.96rem;
     font-weight: 800;
-    color: #072b44;
-    text-align: center;
+    color: #072B44;
+    line-height: 1.25;
   }
 
-  .zf-cov-list {
+  .zf-pqc-list {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
   }
 
-  .zf-cov-list li {
+  .zf-pqc-list li {
     display: flex;
     align-items: flex-start;
-    gap: 7px;
-    font-size: 12.8px;
+    gap: 8px;
+    font-size: 0.84rem;
     font-weight: 600;
-    color: #163247;
+    color: #1E3345;
     line-height: 1.35;
+    margin: 0;
   }
 
-  .zf-tick {
-    flex-shrink: 0;
-    width: 16px;
-    height: 16px;
+  .zf-pqc-check {
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
-    background: #05a863;
-    color: #ffffff;
-    font-size: 10px;
-    font-weight: 800;
-    display: inline-grid;
-    place-items: center;
+    background: #05A863;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     margin-top: 1px;
   }
 
-  @media (max-width: 860px) {
-    .zf-cov-3cols {
-      grid-template-columns: 1fr;
+  .zf-pqc-pillar--markets .zf-pqc-check {
+    background: #0284C7;
+  }
+
+  .zf-pqc-pillar--planning .zf-pqc-check {
+    background: #D97706;
+  }
+
+  /* ---- Tablet Layout (2 columns top + 1 full-width 2-col list bottom) ---- */
+  @media (max-width: 960px) and (min-width: 640px) {
+    .zf-pqc-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .zf-pqc-pillar--planning {
+      grid-column: 1 / -1;
+    }
+
+    .zf-pqc-pillar--planning .zf-pqc-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
     }
   }
 
-  @media (max-width: 540px) {
-    .zf-cov-grid-wrap {
+  /* ---- Mobile Layout ---- */
+  @media (max-width: 639px) {
+    .zf-pqc-card-wrap {
+      padding: 18px 14px 16px;
+      border-radius: 14px;
+    }
+
+    .zf-pqc-head {
+      margin-bottom: 14px;
+    }
+
+    .zf-pqc-title {
+      font-size: 1.12rem;
+    }
+
+    .zf-pqc-sub {
+      font-size: 0.81rem;
+    }
+
+    .zf-pqc-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .zf-pqc-pillar {
       padding: 14px;
+    }
+
+    .zf-pqc-list li {
+      font-size: 0.82rem;
     }
   }
 </style>
+
+<section class="zf-pqc-section" aria-label="How We Frame Wealth, Markets and Planning">
+  <div class="zf-pqc-card-wrap">
+    <div class="zf-pqc-head">
+      <h2 class="zf-pqc-title">How We Frame Wealth, Markets &amp; Planning</h2>
+      <p class="zf-pqc-sub">
+        Structured research pillars built around risk, fees, and long-term compounding.
+      </p>
+    </div>
+
+    <div class="zf-pqc-grid">
+      <!-- Pillar 1: Investing & Income -->
+      <article class="zf-pqc-pillar zf-pqc-pillar--investing">
+        <div class="zf-pqc-pillar-head">
+          <span class="zf-pqc-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+              <polyline points="16 7 22 7 22 13"></polyline>
+            </svg>
+          </span>
+          <h3 class="zf-pqc-pillar-title">Investing &amp; Income</h3>
+        </div>
+        <ul class="zf-pqc-list">
+          <li>
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>Core stock &amp; ETF allocation</span>
+          </li>
+          <li>
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>Dividend durability checks</span>
+          </li>
+          <li>
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>DRIP compounding cycles</span>
+          </li>
+          <li>
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>REIT cash flow vs. leverage</span>
+          </li>
+          <li>
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>Portfolio rebalancing rules</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Pillar 2: Markets & Macro -->
+      <article class="zf-pqc-pillar zf-pqc-pillar--markets">
+        <div class="zf-pqc-pillar-head">
+          <span class="zf-pqc-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20"></path>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </span>
+          <h3 class="zf-pqc-pillar-title">Markets &amp; Macro</h3>
+        </div>
+        <ul class="zf-pqc-list">
+          <li>
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>Index breadth &amp; valuation</span>
+          </li>
+          <li>
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>Treasury yields &amp; rate shifts</span>
+          </li>
+          <li>
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>Gold hedging &amp; liquidity</span>
+          </li>
+          <li>
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>Crypto volatility &amp; custody</span>
+          </li>
+          <li>
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>Real return after inflation</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Pillar 3: Planning & Execution -->
+      <article class="zf-pqc-pillar zf-pqc-pillar--planning">
+        <div class="zf-pqc-pillar-head">
+          <span class="zf-pqc-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </span>
+          <h3 class="zf-pqc-pillar-title">Planning &amp; Execution</h3>
+        </div>
+        <ul class="zf-pqc-list">
+          <li>
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>Staged cash deployment</span>
+          </li>
+          <li>
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>Fee &amp; expense ratio audits</span>
+          </li>
+          <li>
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>After-tax yield modeling</span>
+          </li>
+          <li>
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>Emergency runway sizing</span>
+          </li>
+          <li>
+            <span class="zf-pqc-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>Disciplined contributions</span>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
