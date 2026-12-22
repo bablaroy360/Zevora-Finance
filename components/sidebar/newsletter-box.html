@@ -1,13 +1,16 @@
-<!-- ZevoraFinance Sidebar Component: Compact Newsletter Box -->
+<!-- ZevoraFinance Sidebar Component: Compact Newsletter Box (Unsplash Avatars) -->
 <style>
   .zf-nl-card {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #0E4D74 0%, #0D6B84 55%, #097969 100%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    width: 100%;
+    max-width: 316px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #072F4B 0%, #094D63 55%, #065A4D 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 14px;
-    padding: 16px 16px 14px;
-    box-shadow: 0 10px 24px rgba(7, 43, 68, 0.16);
+    padding: 15px 15px 13px;
+    box-shadow: 0 10px 26px rgba(4, 27, 45, 0.24);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     color: #FFFFFF;
     box-sizing: border-box;
@@ -16,12 +19,12 @@
   .zf-nl-card::after {
     content: "";
     position: absolute;
-    top: -40px;
-    right: -40px;
+    top: -42px;
+    right: -42px;
     width: 120px;
     height: 120px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(245, 197, 66, 0.22) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(245, 197, 66, 0.18) 0%, transparent 70%);
     pointer-events: none;
   }
 
@@ -37,20 +40,20 @@
   .zf-nl-title {
     margin: 0;
     font-family: 'Manrope', 'Inter', sans-serif;
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 800;
-    line-height: 1.25;
+    line-height: 1.24;
     color: #FFFFFF;
     letter-spacing: -0.015em;
   }
 
   .zf-nl-icon {
     flex-shrink: 0;
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -60,30 +63,30 @@
   .zf-nl-desc {
     position: relative;
     z-index: 1;
-    margin: 6px 0 12px;
-    font-size: 12.5px;
-    line-height: 1.42;
-    color: rgba(255, 255, 255, 0.88);
+    margin: 6px 0 11px;
+    font-size: 12.2px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.85);
   }
 
   .zf-nl-form {
     position: relative;
     z-index: 1;
     display: flex;
-    gap: 7px;
+    gap: 6px;
     align-items: stretch;
   }
 
   .zf-nl-input {
     flex: 1 1 auto;
     min-width: 0;
-    height: 38px;
-    padding: 0 11px;
-    border-radius: 9px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
     background: #FFFFFF;
     color: #072B44;
-    font-size: 13px;
+    font-size: 12.5px;
     outline: none;
     transition: box-shadow 0.2s ease;
     box-sizing: border-box;
@@ -94,22 +97,22 @@
   }
 
   .zf-nl-input:focus {
-    box-shadow: 0 0 0 3px rgba(34, 229, 143, 0.32);
+    box-shadow: 0 0 0 3px rgba(34, 229, 143, 0.3);
   }
 
   .zf-nl-btn {
     flex-shrink: 0;
-    height: 38px;
-    padding: 0 14px;
+    height: 36px;
+    padding: 0 12px;
     border: none;
-    border-radius: 9px;
+    border-radius: 8px;
     background: linear-gradient(135deg, #16C77E 0%, #059669 100%);
     color: #FFFFFF;
     font-family: 'Manrope', 'Inter', sans-serif;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.32);
+    box-shadow: 0 4px 10px rgba(5, 150, 105, 0.35);
     transition: transform 0.16s ease, filter 0.16s ease;
   }
 
@@ -128,7 +131,7 @@
     background: rgba(16, 185, 129, 0.24);
     border: 1px solid rgba(52, 211, 153, 0.45);
     color: #ECFDF5;
-    font-size: 12px;
+    font-size: 11.8px;
     font-weight: 600;
   }
 
@@ -138,9 +141,9 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    margin-top: 11px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   .zf-nl-avatars {
@@ -150,14 +153,14 @@
   }
 
   .zf-nl-avatar {
-    width: 28px;
-    height: 28px;
+    width: 27px;
+    height: 27px;
     border-radius: 50%;
     border: 2px solid #FFFFFF;
     object-fit: cover;
     object-position: center top;
-    background: #0D6B84;
-    box-shadow: 0 2px 6px rgba(4, 27, 45, 0.28);
+    background: #094D63;
+    box-shadow: 0 2px 6px rgba(4, 27, 45, 0.32);
     display: block;
     box-sizing: border-box;
   }
@@ -174,18 +177,21 @@
 
   .zf-nl-proof-count {
     font-family: 'Manrope', 'Inter', sans-serif;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 800;
     color: #FFFFFF;
   }
 
   .zf-nl-proof-sub {
-    font-size: 11px;
-    color: rgba(255, 255, 255, 0.78);
+    font-size: 10.8px;
+    color: rgba(255, 255, 255, 0.76);
     margin-top: 1px;
   }
 
-  @media (max-width: 380px) {
+  @media (max-width: 360px) {
+    .zf-nl-card {
+      max-width: 100%;
+    }
     .zf-nl-form {
       flex-direction: column;
     }
@@ -199,7 +205,7 @@
   <div class="zf-nl-top">
     <h3 class="zf-nl-title">Smart Investing Made Simple</h3>
     <div class="zf-nl-icon" aria-hidden="true">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2" y="4" width="20" height="16" rx="3"></rect>
         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
       </svg>
@@ -230,9 +236,24 @@
 
   <div class="zf-nl-proof">
     <div class="zf-nl-avatars">
-      <img src="/images/sub-avatar-1.jpg" alt="Subscriber" class="zf-nl-avatar" loading="lazy" />
-      <img src="/images/sub-avatar-2.jpg" alt="Subscriber" class="zf-nl-avatar" loading="lazy" />
-      <img src="/images/sub-avatar-3.jpg" alt="Subscriber" class="zf-nl-avatar" loading="lazy" />
+      <img
+        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=96&h=96&fit=crop&auto=format&q=80"
+        alt="Subscriber"
+        class="zf-nl-avatar"
+        loading="lazy"
+      />
+      <img
+        src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&h=96&fit=crop&auto=format&q=80"
+        alt="Subscriber"
+        class="zf-nl-avatar"
+        loading="lazy"
+      />
+      <img
+        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=96&h=96&fit=crop&auto=format&q=80"
+        alt="Subscriber"
+        class="zf-nl-avatar"
+        loading="lazy"
+      />
     </div>
     <div class="zf-nl-proof-text">
       <span class="zf-nl-proof-count">50K+ subscribers</span>
