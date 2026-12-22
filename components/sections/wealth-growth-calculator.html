@@ -1,7 +1,7 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — Wealth Growth Calculator Suite (Scrollable Full Report)
+     ZevoraFinance.com — Wealth Growth Calculator Suite (Final Polished Edition)
      File: /components/sections/wealth-growth-calculator.html
-     Includes: Wealth Growth | ROI Return | Fixed Deposit / CD + Tax + Full PDF
+     Includes: Wealth Growth | ROI Return | Fixed Deposit / CD + Tax + Clean PDF
      ========================================================================== -->
 
 <style>
@@ -347,7 +347,7 @@
     .zf-wgc-note { font-size: 0.72rem; padding: 7px 9px; }
   }
 
-  /* ---- Popup Modal: ENTIRE Popup Scrolls Together (NO Fixed Header, NO Flex Collapse!) ---- */
+  /* ---- Popup Modal: 14px Smooth Corners + Full Scroll (NO Fixed Header) ---- */
   .zf-wgc-modal-backdrop {
     display: none;
     position: fixed;
@@ -372,7 +372,7 @@
     margin: 0 auto;
     background: #FFFFFF;
     border: 1px solid #C8DCE7;
-    border-radius: 10px;
+    border-radius: 14px;
     overflow: hidden;
     box-shadow: 0 22px 56px rgba(4, 20, 34, 0.44);
     box-sizing: border-box;
@@ -399,7 +399,7 @@
   .zf-wgc-modal-logo {
     width: 32px;
     height: 32px;
-    border-radius: 7px;
+    border-radius: 8px;
     background: #05A863;
     display: inline-flex;
     align-items: center;
@@ -432,7 +432,7 @@
   .zf-wgc-mbtn {
     height: 32px;
     padding: 0 12px;
-    border-radius: 6px;
+    border-radius: 7px;
     border: none;
     font-family: 'Manrope', 'Inter', sans-serif;
     font-size: 0.76rem;
@@ -455,11 +455,10 @@
     border: 1px solid rgba(255, 255, 255, 0.25);
     color: #FFFFFF;
     font-size: 1.05rem;
-    border-radius: 6px;
+    border-radius: 7px;
     cursor: pointer;
   }
 
-  /* Block layout guarantees ZERO flex-collapse of Year 1-N table */
   .zf-wgc-modal-body {
     display: block;
     padding: 16px 18px 14px;
@@ -475,7 +474,7 @@
 
   .zf-wgc-mkpi {
     border: 1px solid #DCE8F0;
-    border-radius: 7px;
+    border-radius: 8px;
     padding: 9px 11px;
     background: #FFFFFF;
   }
@@ -500,7 +499,7 @@
 
   .zf-wgc-mcard {
     border: 1px solid #DCE8F0;
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 12px 14px;
     background: #FFFFFF;
     margin-bottom: 12px;
@@ -530,13 +529,12 @@
     width: 100%;
     overflow-x: auto;
     border: 1px solid #DCE8F0;
-    border-radius: 8px;
+    border-radius: 9px;
     margin-bottom: 12px;
   }
 
   .zf-wgc-table {
     width: 100%;
-    min-width: 440px;
     border-collapse: collapse;
     font-size: 0.78rem;
     font-variant-numeric: tabular-nums;
@@ -547,9 +545,10 @@
     background: #072B44;
     color: #FFFFFF;
     text-align: right;
-    padding: 8px 10px;
+    padding: 8px 9px;
     font-family: 'Manrope', 'Inter', sans-serif;
     font-weight: 700;
+    white-space: nowrap;
   }
 
   .zf-wgc-table th:first-child,
@@ -557,9 +556,10 @@
 
   .zf-wgc-table td {
     text-align: right;
-    padding: 6px 10px;
+    padding: 6px 9px;
     border-bottom: 1px solid #EBF2F6;
     color: #1E3345;
+    white-space: nowrap;
   }
 
   .zf-wgc-table tr:nth-child(even) td { background: #F8FBFD; }
@@ -570,7 +570,7 @@
     margin: 0;
     border: 1px solid #DCE8F0;
     border-left: 3px solid #072B44;
-    border-radius: 7px;
+    border-radius: 8px;
     background: #F8FBFD;
     padding: 9px 12px;
     font-size: 0.74rem;
@@ -586,20 +586,24 @@
     .zf-wgc-modal { max-width: 600px; }
   }
 
-  /* ---- Mobile Popup ---- */
+  /* ---- Mobile Popup: ALL 5 Table Columns Fit Cleanly Without Cutoff ---- */
   @media (max-width: 640px) {
-    .zf-wgc-modal-backdrop { padding: 18px 20px; }
-    .zf-wgc-modal { max-width: 390px; }
+    .zf-wgc-modal-backdrop { padding: 16px 16px; }
+    .zf-wgc-modal { max-width: 410px; border-radius: 14px; }
     .zf-wgc-modal-head { flex-direction: column; align-items: flex-start; padding: 12px 44px 11px 12px; gap: 9px; }
-    .zf-wgc-modal-title { font-size: 0.86rem; }
+    .zf-wgc-modal-title { font-size: 0.85rem; }
     .zf-wgc-mbtn-close { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; }
     .zf-wgc-modal-actions { width: 100%; }
     .zf-wgc-mbtn-pdf, .zf-wgc-mbtn-print { flex: 1; justify-content: center; height: 34px; font-size: 0.74rem; padding: 0 8px; }
-    .zf-wgc-modal-body { padding: 12px; }
+    .zf-wgc-modal-body { padding: 11px; }
     .zf-wgc-mkpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
     .zf-wgc-mkpi { padding: 7px 9px; }
     .zf-wgc-mkpi-val { font-size: 0.92rem; }
     .zf-wgc-mcard, .zf-wgc-table-scroll { margin-bottom: 10px; }
+    .zf-wgc-table { font-size: 10.5px; }
+    .zf-wgc-table th { padding: 6px 4px; font-size: 10px; }
+    .zf-wgc-table td { padding: 5px 4px; }
+    .zf-wgc-disclaimer { font-size: 0.71rem; padding: 8px 10px; }
   }
 </style>
 
@@ -882,7 +886,7 @@
         '<div class="zf-wgc-mcard"><h4>After-Tax Composition</h4>' + buildDonutSvg(d) +
           '<p class="zf-wgc-chart-note">' + getShortChartNote(d) + '</p>' +
         '</div>' +
-        '<div class="zf-wgc-table-scroll"><table class="zf-wgc-table"><thead><tr><th>Year</th><th>Opening</th><th>Added</th><th>Gross Interest</th><th>Ending (Gross)</th></tr></thead><tbody>' +
+        '<div class="zf-wgc-table-scroll"><table class="zf-wgc-table"><thead><tr><th>Year</th><th>Opening</th><th>Added</th><th>Interest</th><th>Ending</th></tr></thead><tbody>' +
           buildTableRows(d.rows) +
         '</tbody></table></div>' +
         '<div class="zf-wgc-disclaimer"><strong>Financial Disclaimer:</strong> ZevoraFinance provides educational calculations for general informational purposes only. These projections are illustrative estimates based on your inputs—not guaranteed investment returns or personalized financial, tax, or legal advice.</div>';
@@ -905,34 +909,36 @@
       if (!win) { window.print(); return; }
       var html = '<!doctype html><html><head><meta charset="utf-8"><title>ZevoraFinance Report</title>' +
         '<style>' +
-          '@page{size:A4;margin:8mm 10mm;}' +
+          '@page{size:A4;margin:16mm 15mm 15mm 15mm;}' +
           '*{box-sizing:border-box;}' +
-          'body{font-family:Arial,Helvetica,sans-serif;color:#0F2940;margin:0;padding:0;font-size:10.5px;line-height:1.35;}' +
-          '.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #05A863;padding-bottom:6px;margin-bottom:8px;}' +
-          '.brand{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:800;color:#072B44;}' +
-          '.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:8px;}' +
-          '.k{border:1px solid #D5E4EC;border-radius:7px;padding:6px 8px;} .k.d{background:#072B44;color:#fff;border-color:#072B44;}' +
-          '.kl{font-size:8.8px;color:#5B7083;} .k.d .kl{color:#CBD5E1;} .kv{font-size:13.5px;font-weight:800;margin-top:1px;}' +
-          '.box{border:1px solid #DCE8F0;border-radius:7px;padding:8px 10px;margin-bottom:8px;break-inside:avoid;}' +
-          '.cnote{margin:7px 0 0;padding:6px 8px;background:#F4F9FC;border-left:3px solid #05A863;border-radius:4px;font-size:9px;color:#334B5E;}' +
-          'table{width:100%;border-collapse:collapse;font-size:9.5px;margin:0 0 8px;}' +
-          'th{background:#072B44;color:#fff;padding:4.5px 6px;text-align:right;}' +
+          'body{font-family:Arial,Helvetica,sans-serif;color:#0F2940;margin:0;padding:6px 2px 0;font-size:10.5px;line-height:1.38;}' +
+          '.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #05A863;padding-bottom:8px;margin-bottom:12px;}' +
+          '.brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#072B44;}' +
+          '.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:11px;break-inside:avoid;}' +
+          '.k{border:1px solid #D5E4EC;border-radius:7px;padding:7px 9px;} .k.d{background:#072B44;color:#fff;border-color:#072B44;}' +
+          '.kl{font-size:9px;color:#5B7083;} .k.d .kl{color:#CBD5E1;} .kv{font-size:14px;font-weight:800;margin-top:2px;}' +
+          '.box{border:1px solid #DCE8F0;border-radius:7px;padding:10px 12px;margin-bottom:11px;break-inside:avoid;}' +
+          '.cnote{margin:8px 0 0;padding:6px 9px;background:#F4F9FC;border-left:3px solid #05A863;border-radius:4px;font-size:9.2px;color:#334B5E;}' +
+          'table{width:100%;border-collapse:collapse;font-size:9.8px;margin:0 0 10px;}' +
+          'thead{display:table-header-group;}' +
+          'tr{break-inside:avoid;}' +
+          'th{background:#072B44;color:#fff;padding:5.5px 7px;text-align:right;}' +
           'th:first-child,td:first-child{text-align:left;}' +
-          'td{padding:3.5px 6px;border-bottom:1px solid #E5EEF3;text-align:right;}' +
+          'td{padding:4px 7px;border-bottom:1px solid #E5EEF3;text-align:right;}' +
           'tr:nth-child(even) td{background:#F8FBFD;}.pos{color:#059669;font-weight:700;}' +
-          '.disc{margin:0;border:1px solid #DCE8F0;border-left:3px solid #072B44;background:#F8FBFD;padding:6px 9px;border-radius:5px;font-size:8.8px;color:#415A6E;line-height:1.4;break-inside:avoid;}' +
+          '.disc{margin:0;border:1px solid #DCE8F0;border-left:3px solid #072B44;background:#F8FBFD;padding:8px 10px;border-radius:5px;font-size:9px;color:#415A6E;line-height:1.45;break-inside:avoid;}' +
           '.disc strong{color:#072B44;}' +
         '</style></head><body>' +
-        '<div class="hdr"><div class="brand"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect width="21" height="21" rx="5" fill="#05A863"/><path d="M5 15V10M10.5 15V6.5M16 15V4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>ZevoraFinance — ' + cfg.title.replace(' Calculator', '') + ' Report</div><div style="font-size:9px;color:#5B7083;">' + today + ' · Year 1–' + d.years + '</div></div>' +
+        '<div class="hdr"><div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect width="22" height="22" rx="5" fill="#05A863"/><path d="M5 15V10M10.5 15V6.5M16 15V4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>ZevoraFinance — ' + cfg.title.replace(' Calculator', '') + ' Report</div><div style="font-size:9.5px;color:#5B7083;">' + today + ' · Year 1–' + d.years + '</div></div>' +
         '<div class="kpis">' +
           '<div class="k"><div class="kl">Total Invested</div><div class="kv">' + fmt(d.totalInvested) + '</div></div>' +
           '<div class="k"><div class="kl">Gross Growth</div><div class="kv" style="color:#059669;">' + fmt(d.grossProfit) + '</div></div>' +
           '<div class="k"><div class="kl">Est. Tax (' + d.taxRate + '%)</div><div class="kv" style="color:#DC2626;">' + fmt(d.taxDrag) + '</div></div>' +
           '<div class="k d"><div class="kl">After-Tax Value</div><div class="kv" style="color:#22E58F;">' + fmt(d.afterTax) + '</div></div>' +
         '</div>' +
-        '<div class="box"><strong style="font-size:10px;">Projected Balance Growth</strong><svg viewBox="0 0 600 105" width="100%" height="92" style="margin-top:4px;">' + buildAreaSvg(d.rows, d.init, 600, 105) + '</svg></div>' +
-        '<div class="box"><strong style="font-size:10px;">After-Tax Composition</strong><div style="margin-top:4px;">' + buildDonutSvg(d) + '</div><p class="cnote">' + getShortChartNote(d) + '</p></div>' +
-        '<table><thead><tr><th>Year</th><th>Opening</th><th>Added</th><th>Gross Interest</th><th>Ending (Gross)</th></tr></thead><tbody>' + buildTableRows(d.rows) + '</tbody></table>' +
+        '<div class="box"><strong style="font-size:10.5px;">Projected Balance Growth</strong><svg viewBox="0 0 600 105" width="100%" height="92" style="margin-top:5px;">' + buildAreaSvg(d.rows, d.init, 600, 105) + '</svg></div>' +
+        '<div class="box"><strong style="font-size:10.5px;">After-Tax Composition</strong><div style="margin-top:5px;">' + buildDonutSvg(d) + '</div><p class="cnote">' + getShortChartNote(d) + '</p></div>' +
+        '<table><thead><tr><th>Year</th><th>Opening</th><th>Added</th><th>Interest</th><th>Ending</th></tr></thead><tbody>' + buildTableRows(d.rows) + '</tbody></table>' +
         '<div class="disc"><strong>Financial Disclaimer:</strong> ZevoraFinance provides educational calculations for general informational purposes only. These projections are illustrative estimates based on your inputs—not guaranteed investment returns or personalized financial, tax, or legal advice.</div>' +
         '</body></html>';
       win.document.open();
