@@ -1,0 +1,481 @@
+<!-- ==========================================================================
+     ZevoraFinance.com — Full-Width Auto-Sliding Square Article Carousel
+     File: /components/sections/article-carousel.html
+     Placement: Below FAQ section, above Footer
+     Features: 15 square cards | Auto-slide every 5.5s | Hover pause | Manual arrows
+     ========================================================================== -->
+
+<style>
+  .zf-ac-section {
+    width: 100%;
+    padding: 30px 0 36px;
+    background: linear-gradient(180deg, #F6FAFC 0%, #EEF5F8 100%);
+    border-top: 1px solid #DCE7EC;
+    margin-top: 28px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .zf-ac-inner {
+    max-width: var(--container-max, 1340px);
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  .zf-ac-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .zf-ac-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .zf-ac-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #05A863;
+  }
+
+  .zf-ac-head h2 {
+    margin: 0;
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #072B44;
+    letter-spacing: -0.015em;
+  }
+
+  .zf-ac-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .zf-ac-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #C8DCE7;
+    background: #FFFFFF;
+    color: #072B44;
+    font-size: 1rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(7, 43, 68, 0.06);
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  }
+
+  .zf-ac-arrow:hover {
+    background: #072B44;
+    border-color: #072B44;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+
+  .zf-ac-all {
+    margin-left: 6px;
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #05A863;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .zf-ac-all:hover {
+    text-decoration: underline;
+  }
+
+  .zf-ac-viewport {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding: 4px 0 8px;
+  }
+
+  .zf-ac-track {
+    display: flex;
+    gap: 14px;
+    transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: transform;
+  }
+
+  /* Desktop: 5 square cards across */
+  .zf-ac-card {
+    flex: 0 0 calc((100% - 56px) / 5);
+    aspect-ratio: 1 / 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px 14px 14px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #FFFFFF;
+    overflow: hidden;
+    background: linear-gradient(155deg, #072B44 0%, #0E5470 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 6px 18px rgba(7, 43, 68, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+  }
+
+  .zf-ac-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.16), transparent 55%);
+    pointer-events: none;
+  }
+
+  .zf-ac-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(7, 43, 68, 0.22);
+  }
+
+  /* Distinct rich FinTech card tones */
+  .zf-ac-bg-navy    { background: linear-gradient(155deg, #072B44 0%, #0E4F73 100%); }
+  .zf-ac-bg-emerald { background: linear-gradient(155deg, #064E3B 0%, #059669 100%); }
+  .zf-ac-bg-teal    { background: linear-gradient(155deg, #0C4A6E 0%, #0D9488 100%); }
+  .zf-ac-bg-gold    { background: linear-gradient(155deg, #422006 0%, #B45309 100%); }
+  .zf-ac-bg-slate   { background: linear-gradient(155deg, #0F172A 0%, #334155 100%); }
+  .zf-ac-bg-ocean   { background: linear-gradient(155deg, #041B2D 0%, #0284C7 100%); }
+
+  .zf-ac-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .zf-ac-pill {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 0.63rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+  }
+
+  .zf-ac-read {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.78);
+    white-space: nowrap;
+  }
+
+  .zf-ac-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .zf-ac-title {
+    margin: 0;
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 0.94rem;
+    font-weight: 800;
+    line-height: 1.28;
+    color: #FFFFFF;
+  }
+
+  .zf-ac-link-hint {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #6EE7B7;
+  }
+
+  /* Tablet: 3 square cards across */
+  @media (max-width: 1080px) {
+    .zf-ac-card {
+      flex: 0 0 calc((100% - 28px) / 3);
+    }
+    .zf-ac-title {
+      font-size: 0.9rem;
+    }
+  }
+
+  /* Mobile: 2 compact square cards across */
+  @media (max-width: 639px) {
+    .zf-ac-section {
+      padding: 22px 0 26px;
+    }
+    .zf-ac-inner {
+      padding: 0 14px;
+    }
+    .zf-ac-head h2 {
+      font-size: 1.05rem;
+    }
+    .zf-ac-all {
+      display: none;
+    }
+    .zf-ac-arrow {
+      width: 30px;
+      height: 30px;
+      font-size: 0.9rem;
+    }
+    .zf-ac-track {
+      gap: 10px;
+    }
+    .zf-ac-card {
+      flex: 0 0 calc((100% - 10px) / 2);
+      padding: 12px 11px;
+      border-radius: 12px;
+    }
+    .zf-ac-title {
+      font-size: 0.82rem;
+      line-height: 1.24;
+    }
+    .zf-ac-pill {
+      font-size: 0.58rem;
+      padding: 2px 6px;
+    }
+    .zf-ac-read {
+      font-size: 0.62rem;
+    }
+    .zf-ac-link-hint {
+      font-size: 0.66rem;
+    }
+  }
+</style>
+
+<section class="zf-ac-section" id="zf-article-carousel" aria-label="Featured Articles Carousel">
+  <div class="zf-ac-inner">
+    <div class="zf-ac-head">
+      <div class="zf-ac-title-group">
+        <span class="zf-ac-eyebrow">Keep Exploring</span>
+        <h2>More Guides &amp; Market Insights</h2>
+      </div>
+      <div class="zf-ac-controls">
+        <button type="button" class="zf-ac-arrow" id="zf-ac-prev" aria-label="Previous articles">&larr;</button>
+        <button type="button" class="zf-ac-arrow" id="zf-ac-next" aria-label="Next articles">&rarr;</button>
+        <a href="/guides/" class="zf-ac-all">All Guides &rarr;</a>
+      </div>
+    </div>
+
+    <div class="zf-ac-viewport" id="zf-ac-viewport">
+      <div class="zf-ac-track" id="zf-ac-track">
+        <!-- 1 -->
+        <a href="/investing/stock-investing/" class="zf-ac-card zf-ac-bg-navy">
+          <div class="zf-ac-top"><span class="zf-ac-pill">Stocks</span><span class="zf-ac-read">7 min</span></div>
+          <div class="zf-ac-bottom">
+            <h3 class="zf-ac-title">Stock Investing Fundamentals for Long-Term Wealth</h3>
+            <span class="zf-ac-link-hint">Read Guide &rarr;</span>
+          </div>
+        </a>
+        <!-- 2 -->
+        <a href="/investing/dividend-passive-income/" class="zf-ac-card zf-ac-bg-emerald">
+          <div class="zf-ac-top"><span class="zf-ac-pill">Dividends</span><span class="zf-ac-read">8 min</span></div>
+          <div class="zf-ac-bottom">
+            <h3 class="zf-ac-title">DRIP Compounding &amp; Dividend Payout Checks</h3>
+            <span class="zf-ac-link-hint">Read Guide &rarr;</span>
+          </div>
+        </a>
+        <!-- 3 -->
+        <a href="/investing/real-estate-investing/" class="zf-ac-card zf-ac-bg-teal">
+          <div class="zf-ac-top"><span class="zf-ac-pill">Real Estate</span><span class="zf-ac-read">9 min</span></div>
+          <div class="zf-ac-bottom">
+            <h3 class="zf-ac-title">REIT Cash Flow vs Rental Property Leverage</h3>
+            <span class="zf-ac-link-hint">Read Guide &rarr;</span>
+          </div>
+        </a>
+        <!-- 4 -->
+        <a href="/markets/gold-commodities/" class="zf-ac-card zf-ac-bg-gold">
+          <div class="zf-ac-top"><span class="zf-ac-pill">Gold</span><span class="zf-ac-read">6 min</span></div>
+          <div class="zf-ac-bottom">
+            <h3 class="zf-ac-title">Gold &amp; Commodities as an Inflation Hedge</h3>
+            <span class="zf-ac-link-hint">Explore &rarr;</span>
+          </div>
+        </a>
+        <!-- 5 -->
+        <a href="/investing/portfolio-allocation/" class="zf-ac-card zf-ac-bg-ocean">
+          <div class="zf-ac-top"><span class="zf-ac-pill">Allocation</span><span class="zf-ac-read">10 min</span></div>
+          <div class="zf-ac-bottom">
+            <h3 class="zf-ac-title">How to Balance Stocks, Bonds &amp; Cash</h3>
+            <span class="zf-ac-link-hint">Read Guide &rarr;</span>
+          </div>
+        </a>
+        <!-- 6 -->
+        <a href="/comparisons/stocks-vs-real-estate/" class="zf-ac-card zf-ac-bg-slate">
+          <div class="zf-ac-top"><span class="zf-ac-pill">Compare</span><span class="zf-ac-read">8 min</span></div>
+          <div class="zf-ac-bottom">
+            <h3 class="zf-ac-title">Stocks vs Real Estate: Liquidity &amp; Return</h3>
+            <span class="zf-ac-link-hint">Compare &rarr;</span>
+          </div>
+        </a>
+        <!-- 7 -->
+        <a href="/investing/crypto-investing/" class="zf-ac-card zf-ac-bg-navy">
+          <div class="zf-ac-top"><span class="zf-ac-pill">Crypto</span><span class="zf-ac-read">7 min</span></div>
+          <div class="zf-ac-bottom">
+            <h3 class="zf-ac-title">Crypto Custody, Volatility &amp; Risk Sizing</h3>
+            <span class="zf-ac-link-hint">Read Guide &rarr;</span>
+          </div>
+        </a>
+        <!-- 8 -->
+        <a href="/markets/stocks-indices/" class="zf-ac-card zf-ac-bg-emerald">
+          <div class="zf-ac-top"><span class="zf-ac-pill">Indices</span><span class="zf-ac-read">6 min</span></div>
+          <div class="zf-ac-bottom">
+            <h3 class="zf-ac-title">S&amp;P 500, Nasdaq &amp; Global Index Breadth</h3>
+            <span class="zf-ac-link-hint">Explore &rarr;</span>
+          </div>
+        </a>
+        <!-- 9 -->
+        <a href="/comparisons/gold-vs-bitcoin/" class="zf-ac-card zf-ac-bg-gold">
+          <div class="zf-ac-top"><span class="zf-ac-pill">Compare</span><span class="zf-ac-read">9 min</span></div>
+          <div class="zf-ac-bottom">
+            <h3 class="zf-ac-title">Gold vs Bitcoin: Store of Value Trade-Offs</h3>
+            <span class="zf-ac-link-hint">Compare &rarr;</span>
+          </div>
+        </a>
+        <!-- 10 -->
+        <a href="/markets/forex-macro-trends/" class="zf-ac-card zf-ac-bg-teal">
+          <div class="zf-ac-top"><span class="zf-ac-pill">Macro</span><span class="zf-ac-read">7 min</span></div>
+          <div class="zf-ac-bottom">
+            <h3 class="zf-ac-title">Interest Rates, FX &amp; Central Bank Signals</h3>
+            <span class="zf-ac-link-hint">Explore &rarr;</span>
+          </div>
+        </a>
+        <!-- 11 -->
+        <a href="/comparisons/investing-vs-trading/" class="zf-ac-card zf-ac-bg-ocean">
+          <div class="zf-ac-top"><span class="zf-ac-pill">Compare</span><span class="zf-ac-read">6 min</span></div>
+          <div class="zf-ac-bottom">
+            <h3 class="zf-ac-title">Investing vs Trading: Fees, Tax &amp; Horizon</h3>
+            <span class="zf-ac-link-hint">Compare &rarr;</span>
+          </div>
+        </a>
+        <!-- 12 -->
+        <a href="/comparisons/credit-cards-vs-debit-cards/" class="zf-ac-card zf-ac-bg-slate">
+          <div class="zf-ac-top"><span class="zf-ac-pill">Banking</span><span class="zf-ac-read">5 min</span></div>
+          <div class="zf-ac-bottom">
+            <h3 class="zf-ac-title">Credit Cards vs Debit Cards: Protection Guide</h3>
+            <span class="zf-ac-link-hint">Compare &rarr;</span>
+          </div>
+        </a>
+        <!-- 13 -->
+        <a href="/markets/crypto-market/" class="zf-ac-card zf-ac-bg-navy">
+          <div class="zf-ac-top"><span class="zf-ac-pill">Markets</span><span class="zf-ac-read">6 min</span></div>
+          <div class="zf-ac-bottom">
+            <h3 class="zf-ac-title">Crypto Liquidity Cycles &amp; Dominance</h3>
+            <span class="zf-ac-link-hint">Explore &rarr;</span>
+          </div>
+        </a>
+        <!-- 14 -->
+        <a href="/calculators/" class="zf-ac-card zf-ac-bg-emerald">
+          <div class="zf-ac-top"><span class="zf-ac-pill">Tools</span><span class="zf-ac-read">Interactive</span></div>
+          <div class="zf-ac-bottom">
+            <h3 class="zf-ac-title">Run Compound, ROI &amp; Tax Projections</h3>
+            <span class="zf-ac-link-hint">Open Tools &rarr;</span>
+          </div>
+        </a>
+        <!-- 15 -->
+        <a href="/guides/" class="zf-ac-card zf-ac-bg-teal">
+          <div class="zf-ac-top"><span class="zf-ac-pill">Library</span><span class="zf-ac-read">All Guides</span></div>
+          <div class="zf-ac-bottom">
+            <h3 class="zf-ac-title">Complete Beginner-to-Pro Wealth Library</h3>
+            <span class="zf-ac-link-hint">Browse All &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var track = document.getElementById('zf-ac-track');
+    var viewport = document.getElementById('zf-ac-viewport');
+    var prevBtn = document.getElementById('zf-ac-prev');
+    var nextBtn = document.getElementById('zf-ac-next');
+    if (!track || !viewport) return;
+
+    var index = 0;
+    var timer = null;
+    var INTERVAL = 5500; // 5.5 seconds auto-slide (right -> left)
+
+    function getVisibleCount() {
+      if (window.innerWidth <= 639) return 2;
+      if (window.innerWidth <= 1080) return 3;
+      return 5;
+    }
+
+    function getMaxIndex() {
+      var total = track.children.length;
+      return Math.max(0, total - getVisibleCount());
+    }
+
+    function slideTo(i) {
+      var maxIdx = getMaxIndex();
+      if (i > maxIdx) index = 0;
+      else if (i < 0) index = maxIdx;
+      else index = i;
+
+      var card = track.children[0];
+      if (!card) return;
+      var style = window.getComputedStyle(track);
+      var gap = parseFloat(style.gap) || 14;
+      var step = card.getBoundingClientRect().width + gap;
+      track.style.transform = 'translateX(-' + (index * step) + 'px)';
+    }
+
+    function startAuto() {
+      stopAuto();
+      timer = setInterval(function () {
+        slideTo(index + 1);
+      }, INTERVAL);
+    }
+
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        slideTo(index - 1);
+        startAuto();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        slideTo(index + 1);
+        startAuto();
+      });
+    }
+
+    viewport.addEventListener('mouseenter', stopAuto);
+    viewport.addEventListener('mouseleave', startAuto);
+    viewport.addEventListener('touchstart', stopAuto, { passive: true });
+    viewport.addEventListener('touchend', startAuto, { passive: true });
+
+    window.addEventListener('resize', function () {
+      slideTo(index);
+    });
+
+    startAuto();
+  })();
+</script>
