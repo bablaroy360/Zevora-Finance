@@ -1,85 +1,286 @@
-<!-- ==========================================================================
-     ZevoraFinance.com — Sidebar Card: Newsletter Box
-     File: /components/sidebar/newsletter-box.html
-     ========================================================================== -->
-
+<!-- ZevoraFinance Sidebar Component: Newsletter Subscribe Box -->
 <style>
-  .zf-sb-news {
-    background: linear-gradient(145deg, #072B44 0%, #0A3E59 100%);
-    color: #FFFFFF;
-    border-radius: 16px;
-    padding: 20px 18px;
-    box-shadow: 0 6px 18px rgba(4, 27, 45, 0.14);
+  .zf-nl-card {
     position: relative;
     overflow: hidden;
+    background: linear-gradient(155deg, #EFF7FD 0%, #E3F0FA 55%, #E7F7F0 100%);
+    border: 1px solid #C8DFEE;
+    border-radius: 16px;
+    padding: 22px 20px 20px;
+    box-shadow: 0 10px 26px rgba(7, 43, 68, 0.06);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    box-sizing: border-box;
   }
-  .zf-sb-news-top {
+
+  .zf-nl-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #05A863 0%, #0EA5E9 55%, #072B44 100%);
+  }
+
+  .zf-nl-top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .zf-nl-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #047857;
+    background: rgba(5, 168, 99, 0.12);
+    border: 1px solid rgba(5, 168, 99, 0.22);
+    padding: 3px 9px;
+    border-radius: 999px;
     margin-bottom: 8px;
   }
-  .zf-sb-news h3 {
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    color: #FFFFFF;
-    font-size: 1.15rem;
-    font-weight: 800;
-    line-height: 1.22;
+
+  .zf-nl-title {
     margin: 0;
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #072B44;
+    letter-spacing: -0.02em;
   }
-  .zf-sb-news p {
-    font-size: 0.82rem;
-    color: #CBE0EC;
-    margin: 0 0 14px;
-    line-height: 1.48;
-  }
-  .zf-sb-news-form {
+
+  .zf-nl-icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid #C8DFEE;
+    box-shadow: 0 4px 12px rgba(7, 43, 68, 0.07);
     display: flex;
-    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    color: #05A863;
   }
-  .zf-sb-news-form input {
-    flex: 1;
+
+  .zf-nl-desc {
+    margin: 0 0 15px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #415A6E;
+  }
+
+  .zf-nl-form {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .zf-nl-input {
+    flex: 1 1 auto;
     min-width: 0;
-    height: 38px !important;
-    min-height: 38px !important;
-    padding: 0 12px !important;
-    border-radius: 8px !important;
-    border: none !important;
-    font-size: 0.8rem !important;
-    background: #FFFFFF !important;
-    color: #072B44 !important;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #BFD5E5;
+    background: #FFFFFF;
+    color: #072B44;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
   }
-  .zf-sb-news-form button {
-    height: 38px;
-    padding: 0 13px;
+
+  .zf-nl-input::placeholder {
+    color: #7A93A6;
+  }
+
+  .zf-nl-input:focus {
+    border-color: #05A863;
+    box-shadow: 0 0 0 3px rgba(5, 168, 99, 0.16);
+  }
+
+  .zf-nl-btn {
+    flex-shrink: 0;
+    height: 42px;
+    padding: 0 16px;
     border: none;
-    border-radius: 8px;
-    background: var(--color-emerald, #05A863);
+    border-radius: 10px;
+    background: linear-gradient(135deg, #05A863 0%, #0E9F6E 100%);
     color: #FFFFFF;
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.8rem;
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 150ms ease;
+    box-shadow: 0 4px 12px rgba(5, 168, 99, 0.25);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
   }
-  .zf-sb-news-form button:hover {
-    background: var(--color-emerald-hover, #048F54);
+
+  .zf-nl-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+    box-shadow: 0 6px 16px rgba(5, 168, 99, 0.32);
+  }
+
+  .zf-nl-btn:active {
+    transform: translateY(0);
+  }
+
+  .zf-nl-msg {
+    display: none;
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(5, 168, 99, 0.12);
+    border: 1px solid rgba(5, 168, 99, 0.26);
+    color: #065F46;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .zf-nl-proof {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(7, 43, 68, 0.1);
+  }
+
+  .zf-nl-avatars {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .zf-nl-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(7, 43, 68, 0.14);
+    color: #FFFFFF;
+    box-sizing: border-box;
+  }
+
+  .zf-nl-avatar + .zf-nl-avatar {
+    margin-left: -9px;
+  }
+
+  .zf-nl-av-1 {
+    background: linear-gradient(135deg, #072B44, #14547E);
+    z-index: 3;
+  }
+
+  .zf-nl-av-2 {
+    background: linear-gradient(135deg, #05A863, #12C478);
+    z-index: 2;
+  }
+
+  .zf-nl-av-3 {
+    background: linear-gradient(135deg, #D97706, #F5B014);
+    z-index: 1;
+  }
+
+  .zf-nl-proof-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .zf-nl-proof-count {
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: #072B44;
+  }
+
+  .zf-nl-proof-sub {
+    font-size: 11.5px;
+    color: #526B7E;
+    margin-top: 1px;
+  }
+
+  @media (max-width: 380px) {
+    .zf-nl-form {
+      flex-direction: column;
+    }
+    .zf-nl-btn {
+      width: 100%;
+    }
   }
 </style>
 
-<div class="zf-sb-news">
-  <div class="zf-sb-news-top">
-    <h3>Smart Investing<br>Made Simple</h3>
-    <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
-      <rect x="4" y="10" width="34" height="24" rx="5" fill="#F5B014" fill-opacity="0.22" stroke="#F5B014" stroke-width="1.8"/>
-      <path d="M6 13L21 24L36 13" stroke="#12C478" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+<section class="zf-nl-card" aria-label="Newsletter Subscription">
+  <div class="zf-nl-top">
+    <div>
+      <span class="zf-nl-badge">Weekly Briefing</span>
+      <h3 class="zf-nl-title">Smart Investing Made Simple</h3>
+    </div>
+    <div class="zf-nl-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+      </svg>
+    </div>
   </div>
-  <p>Get expert tips, tools, and investing strategies delivered to your inbox.</p>
-  <form class="zf-sb-news-form" onsubmit="event.preventDefault(); var b = this.querySelector('button'); b.textContent='Joined!'; b.disabled=true;">
-    <input type="email" required placeholder="Your email address" aria-label="Email address">
-    <button type="submit">Subscribe</button>
+
+  <p class="zf-nl-desc">
+    Get expert tips, tools, and investing strategies delivered to your inbox every week.
+  </p>
+
+  <form
+    class="zf-nl-form"
+    onsubmit="event.preventDefault(); var m=this.parentElement.querySelector('.zf-nl-msg'); m.style.display='block'; this.reset();"
+  >
+    <input
+      type="email"
+      class="zf-nl-input"
+      placeholder="Your email address"
+      aria-label="Email address"
+      required
+    />
+    <button type="submit" class="zf-nl-btn">Subscribe</button>
   </form>
-</div>
+
+  <div class="zf-nl-msg" role="status">
+    Thanks for subscribing! Check your inbox soon.
+  </div>
+
+  <div class="zf-nl-proof">
+    <div class="zf-nl-avatars" aria-hidden="true">
+      <span class="zf-nl-avatar zf-nl-av-1">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5"></path>
+        </svg>
+      </span>
+      <span class="zf-nl-avatar zf-nl-av-2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5"></path>
+        </svg>
+      </span>
+      <span class="zf-nl-avatar zf-nl-av-3">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5"></path>
+        </svg>
+      </span>
+    </div>
+    <div class="zf-nl-proof-text">
+      <span class="zf-nl-proof-count">50K+ subscribers</span>
+      <span class="zf-nl-proof-sub">Free weekly insights · Unsubscribe anytime</span>
+    </div>
+  </div>
+</section>
