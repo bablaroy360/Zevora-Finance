@@ -29,6 +29,7 @@
     margin: 20px 0;
     box-shadow: 0 8px 24px rgba(4, 21, 36, 0.16);
     border-left: 4px solid #F5C542;
+    box-sizing: border-box;
   }
   .zf-div-inner {
     max-width: 600px;
@@ -113,17 +114,60 @@
     filter: brightness(1.08);
     transform: translateY(-1px);
   }
+
+  /* ---- Mobile ONLY: Slimmer height + brighter clear gold coin image ---- */
   @media (max-width: 720px) {
     .zf-div-banner {
-      padding: 24px 20px;
+      min-height: 0;
+      padding: 18px 16px;
+      background-position: 82% center;
       background-image:
         linear-gradient(
-          180deg,
-          rgba(4, 21, 36, 0.90) 0%,
-          rgba(7, 36, 58, 0.78) 70%,
-          rgba(4, 21, 36, 0.92) 100%
+          95deg,
+          rgba(4, 21, 36, 0.68) 0%,
+          rgba(7, 36, 58, 0.36) 55%,
+          rgba(4, 21, 36, 0.14) 100%
         ),
         url('/images/banner-dividend.jpg');
+    }
+    .zf-div-eyebrow {
+      font-size: 0.62rem;
+      margin-bottom: 4px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+    .zf-div-banner h2 {
+      font-size: 1.24rem;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+    .zf-div-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px 10px;
+      margin-bottom: 10px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+    }
+    .zf-div-stat strong {
+      font-size: 0.96rem;
+    }
+    .zf-div-stat span {
+      font-size: 0.64rem;
+      line-height: 1.2;
+      color: #F1F7FA;
+    }
+    .zf-div-pills {
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .zf-div-pill {
+      padding: 3px 8px;
+      font-size: 0.65rem;
+      background: rgba(4, 21, 36, 0.38);
+    }
+    .zf-div-btn {
+      height: 36px;
+      padding: 0 16px;
+      font-size: 0.8rem;
     }
   }
 </style>
