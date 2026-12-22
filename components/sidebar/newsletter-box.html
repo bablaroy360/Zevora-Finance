@@ -4,13 +4,13 @@
     position: relative;
     overflow: hidden;
     width: 100%;
-    max-width: 326px;
-    margin: 0 auto;
+    max-width: 100%;
+    margin: 0;
     background: linear-gradient(135deg, #072F4B 0%, #094D63 55%, #065A4D 100%);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 14px;
-    padding: 15px 15px 13px;
-    box-shadow: 0 10px 26px rgba(4, 27, 45, 0.24);
+    padding: 16px 18px 14px;
+    box-shadow: 0 10px 26px rgba(4, 27, 45, 0.22);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     color: #FFFFFF;
     box-sizing: border-box;
@@ -21,8 +21,8 @@
     position: absolute;
     top: -42px;
     right: -42px;
-    width: 120px;
-    height: 120px;
+    width: 130px;
+    height: 130px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(245, 197, 66, 0.18) 0%, transparent 70%);
     pointer-events: none;
@@ -40,7 +40,7 @@
   .zf-nl-title {
     margin: 0;
     font-family: 'Manrope', 'Inter', sans-serif;
-    font-size: 16.5px;
+    font-size: 17px;
     font-weight: 800;
     line-height: 1.24;
     color: #FFFFFF;
@@ -63,60 +63,70 @@
   .zf-nl-desc {
     position: relative;
     z-index: 1;
-    margin: 6px 0 11px;
-    font-size: 12.2px;
-    line-height: 1.4;
-    color: rgba(255, 255, 255, 0.85);
+    margin: 6px 0 12px;
+    font-size: 12.5px;
+    line-height: 1.42;
+    color: rgba(255, 255, 255, 0.86);
   }
 
   .zf-nl-form {
     position: relative;
     z-index: 1;
     display: flex;
-    gap: 6px;
-    align-items: stretch;
+    gap: 8px;
+    align-items: center;
   }
 
-  .zf-nl-input {
-    flex: 1 1 auto;
-    min-width: 0;
-    height: 36px;
-    padding: 0 10px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    background: #FFFFFF;
-    color: #072B44;
-    font-size: 12.5px;
-    outline: none;
+  .zf-nl-card .zf-nl-input {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 12px !important;
+    margin: 0 !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    background: #FFFFFF !important;
+    color: #072B44 !important;
+    font-size: 12.5px !important;
+    line-height: 38px !important;
+    outline: none !important;
+    box-shadow: none !important;
     transition: box-shadow 0.2s ease;
-    box-sizing: border-box;
+    box-sizing: border-box !important;
   }
 
-  .zf-nl-input::placeholder {
+  .zf-nl-card .zf-nl-input::placeholder {
     color: #70889C;
   }
 
-  .zf-nl-input:focus {
-    box-shadow: 0 0 0 3px rgba(34, 229, 143, 0.3);
+  .zf-nl-card .zf-nl-input:focus {
+    box-shadow: 0 0 0 3px rgba(34, 229, 143, 0.3) !important;
   }
 
-  .zf-nl-btn {
-    flex-shrink: 0;
-    height: 36px;
-    padding: 0 12px;
-    border: none;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #16C77E 0%, #059669 100%);
-    color: #FFFFFF;
-    font-family: 'Manrope', 'Inter', sans-serif;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(5, 150, 105, 0.35);
+  .zf-nl-card .zf-nl-btn {
+    flex-shrink: 0 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 15px !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    background: linear-gradient(135deg, #16C77E 0%, #059669 100%) !important;
+    color: #FFFFFF !important;
+    font-family: 'Manrope', 'Inter', sans-serif !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 38px !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 10px rgba(5, 150, 105, 0.35) !important;
     transition: transform 0.16s ease, filter 0.16s ease;
+    box-sizing: border-box !important;
   }
 
-  .zf-nl-btn:hover {
+  .zf-nl-card .zf-nl-btn:hover {
     transform: translateY(-1px);
     filter: brightness(1.06);
   }
@@ -140,9 +150,9 @@
     z-index: 1;
     display: flex;
     align-items: center;
-    gap: 9px;
-    margin-top: 10px;
-    padding-top: 9px;
+    gap: 10px;
+    margin-top: 11px;
+    padding-top: 10px;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
   }
 
@@ -153,8 +163,8 @@
   }
 
   .zf-nl-avatar {
-    width: 27px;
-    height: 27px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     border: 2px solid #FFFFFF;
     object-fit: cover;
@@ -172,31 +182,29 @@
   .zf-nl-proof-text {
     display: flex;
     flex-direction: column;
-    line-height: 1.2;
+    line-height: 1.22;
   }
 
   .zf-nl-proof-count {
     font-family: 'Manrope', 'Inter', sans-serif;
-    font-size: 12px;
+    font-size: 12.2px;
     font-weight: 800;
     color: #FFFFFF;
   }
 
   .zf-nl-proof-sub {
-    font-size: 10.8px;
-    color: rgba(255, 255, 255, 0.76);
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.78);
     margin-top: 1px;
   }
 
   @media (max-width: 360px) {
-    .zf-nl-card {
-      max-width: 100%;
-    }
     .zf-nl-form {
       flex-direction: column;
+      align-items: stretch;
     }
-    .zf-nl-btn {
-      width: 100%;
+    .zf-nl-card .zf-nl-btn {
+      width: 100% !important;
     }
   }
 </style>
@@ -236,9 +244,9 @@
 
   <div class="zf-nl-proof">
     <div class="zf-nl-avatars">
-      <img src="/images/sub-avatar-1.jpg" alt="" width="27" height="27" class="zf-nl-avatar" />
-      <img src="/images/sub-avatar-2.jpg" alt="" width="27" height="27" class="zf-nl-avatar" />
-      <img src="/images/sub-avatar-3.jpg" alt="" width="27" height="27" class="zf-nl-avatar" />
+      <img src="/images/sub-avatar-1.jpg" alt="" width="28" height="28" class="zf-nl-avatar" />
+      <img src="/images/sub-avatar-2.jpg" alt="" width="28" height="28" class="zf-nl-avatar" />
+      <img src="/images/sub-avatar-3.jpg" alt="" width="28" height="28" class="zf-nl-avatar" />
     </div>
     <div class="zf-nl-proof-text">
       <span class="zf-nl-proof-count">50K+ subscribers</span>
