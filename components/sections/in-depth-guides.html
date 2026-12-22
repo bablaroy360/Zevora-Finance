@@ -1,5 +1,5 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — In-Depth Investment Guides (3-Card Editorial Grid)
+     ZevoraFinance.com — In-Depth Investment Guides (3-Card Desktop/Mobile · 4-Card Tablet)
      File: /components/sections/in-depth-guides.html
      ========================================================================== -->
 
@@ -54,6 +54,10 @@
     transform: translateY(-3px);
     border-color: var(--color-emerald, #05A863);
     box-shadow: 0 8px 22px rgba(4, 27, 45, 0.09);
+  }
+  /* 4th card hidden on desktop & mobile */
+  .zf-idg-card.zf-idg-tablet-only {
+    display: none;
   }
   .zf-idg-media {
     position: relative;
@@ -135,11 +139,21 @@
     justify-content: center;
   }
 
-  @media (max-width: 960px) {
-    .zf-idg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Tablet: 2x2 grid with 4 cards */
+  @media (max-width: 960px) and (min-width: 561px) {
+    .zf-idg-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .zf-idg-card.zf-idg-tablet-only {
+      display: flex;
+    }
   }
+
+  /* Mobile: 1 column, 3 cards */
   @media (max-width: 560px) {
-    .zf-idg-grid { grid-template-columns: 1fr; }
+    .zf-idg-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 
@@ -191,6 +205,22 @@
         <div class="zf-idg-meta">
           <span class="zf-idg-author"><span class="zf-idg-avatar">Z</span>Zevora Editorial</span>
           <span>9 min read</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- 4th Card (Shown on Tablet 2x2 Grid Only) -->
+    <a href="/investing/real-estate-investing/" class="zf-idg-card zf-idg-tablet-only">
+      <div class="zf-idg-media" style="background:linear-gradient(135deg,#072B44 0%,#05A863 100%);">
+        <img src="/images/guide-real-estate.jpg" alt="REITs and Rental Property Cash Flow Guide" onerror="this.style.display='none'">
+        <span class="zf-idg-pill">Real Estate</span>
+      </div>
+      <div class="zf-idg-body">
+        <h3>REITs &amp; Rental Property Cash Flow Guide</h3>
+        <p class="zf-idg-summary">Compare REIT dividends, leverage risks, and long-term property income against stock portfolios.</p>
+        <div class="zf-idg-meta">
+          <span class="zf-idg-author"><span class="zf-idg-avatar">Z</span>Zevora Editorial</span>
+          <span>8 min read</span>
         </div>
       </div>
     </a>
