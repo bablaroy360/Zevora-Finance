@@ -1,7 +1,7 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — Wealth Growth Calculator Suite (Direct PDF + Readable)
+     ZevoraFinance.com — Wealth Growth Calculator Suite (Final Zero-Blank PDF)
      File: /components/sections/wealth-growth-calculator.html
-     Includes: Wealth Growth | ROI Return | Fixed Deposit / CD + Direct PDF
+     Includes: Wealth Growth | ROI Return | Fixed Deposit / CD + Clean PDF/Print
      ========================================================================== -->
 
 <style>
@@ -444,11 +444,6 @@
     white-space: nowrap;
   }
 
-  .zf-wgc-mbtn:disabled {
-    opacity: 0.7;
-    cursor: wait;
-  }
-
   .zf-wgc-mbtn-pdf { background: #05A863; color: #FFFFFF; }
   .zf-wgc-mbtn-print { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25); color: #FFFFFF; }
   .zf-wgc-mbtn-close {
@@ -724,7 +719,7 @@
       </div>
 
       <div class="zf-wgc-modal-actions">
-        <button type="button" class="zf-wgc-mbtn zf-wgc-mbtn-pdf" id="wgc-download-pdf">&#8595; Download PDF</button>
+        <button type="button" class="zf-wgc-mbtn zf-wgc-mbtn-pdf" id="wgc-download-pdf">&#8595; Save as PDF</button>
         <button type="button" class="zf-wgc-mbtn zf-wgc-mbtn-print" id="wgc-print-report">&#128424; Print</button>
       </div>
 
@@ -872,9 +867,8 @@
       }).join('');
     }
 
-    function buildReportInnerHtml(d, cfg, today, isPdf) {
-      var pad = isPdf ? '0' : '';
-      return '<div style="font-family:Arial,Helvetica,sans-serif;color:#0F2940;padding:' + pad + ';-webkit-print-color-adjust:exact;print-color-adjust:exact;">' +
+    function buildPrintHtml(d, cfg, today) {
+      return '<div style="font-family:Arial,Helvetica,sans-serif;color:#0F2940;-webkit-print-color-adjust:exact;print-color-adjust:exact;">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #05A863;padding-bottom:10px;margin-bottom:14px;">' +
           '<div style="display:flex;align-items:center;gap:9px;font-size:18px;font-weight:800;color:#072B44;">' +
             '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#05A863"/><path d="M6 17V12M12 17V7.5M18 17V4.5" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></svg>' +
@@ -963,7 +957,7 @@
       document.body.style.overflow = '';
     }
 
-    /* Hidden iframe print — NO new browser tab! */
+    /* Hidden iframe vector PDF/Print — 100% zero-blank on PC & Mobile, NO new tab! */
     function printInPlace() {
       var d = compute();
       var cfg = defaults[mode];
@@ -983,89 +977,15 @@
       var doc = iframe.contentWindow.document;
       doc.open();
       doc.write(
-        '<!doctype html><html><head><meta charset="utf-8"><title>ZevoraFinance Report</title>' +
+        '<!doctype html><html><head><meta charset="utf-8"><title>ZevoraFinance-' + mode.toUpperCase() + '-Report-' + d.years + 'Y</title>' +
         '<style>@page{size:A4;margin:13mm 13mm 13mm 13mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{margin:0;padding:0;}</style>' +
-        '</head><body>' + buildReportInnerHtml(d, cfg, today, true) + '</body></html>'
+        '</head><body>' + buildPrintHtml(d, cfg, today) + '</body></html>'
       );
       doc.close();
       setTimeout(function () {
         iframe.contentWindow.focus();
         iframe.contentWindow.print();
       }, 250);
-    }
-
-    /* Direct PDF Download in the SAME tab (lazy-loads html2pdf.js only on click) */
-    function loadHtml2Pdf(cb) {
-      if (window.html2pdf) { cb(true); return; }
-      var s = document.createElement('script');
-      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js';
-      s.onload = function () { cb(true); };
-      s.onerror = function () { cb(false); };
-      document.head.appendChild(s);
-    }
-
-    function downloadDirectPdf() {
-      var origLabel = pdfBtn.innerHTML;
-      pdfBtn.disabled = true;
-      pdfBtn.textContent = 'Generating...';
-
-      loadHtml2Pdf(function (ok) {
-        if (!ok || !window.html2pdf) {
-          pdfBtn.disabled = false;
-          pdfBtn.innerHTML = origLabel;
-          printInPlace();
-          return;
-        }
-        var d = compute();
-        var cfg = defaults[mode];
-        var today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-
-        // Attach to document.body so html2canvas renders charts & tables cleanly
-        var oldWrap = document.getElementById('zf-pdf-render-tmp');
-        if (oldWrap) oldWrap.remove();
-
-        var container = document.createElement('div');
-        container.id = 'zf-pdf-render-tmp';
-        container.style.position = 'fixed';
-        container.style.left = '0';
-        container.style.top = '0';
-        container.style.width = '720px';
-        container.style.padding = '12px 14px';
-        container.style.background = '#FFFFFF';
-        container.style.zIndex = '-9999';
-        container.style.pointerEvents = 'none';
-        container.innerHTML = buildReportInnerHtml(d, cfg, today, true);
-        document.body.appendChild(container);
-
-        var fileName = 'ZevoraFinance-' + mode.toUpperCase() + '-Report-' + d.years + 'Y.pdf';
-
-        setTimeout(function () {
-          window.html2pdf().set({
-            margin: [10, 10, 10, 10],
-            filename: fileName,
-            image: { type: 'jpeg', quality: 0.96 },
-            html2canvas: {
-              scale: 2,
-              useCORS: true,
-              backgroundColor: '#FFFFFF',
-              scrollX: 0,
-              scrollY: 0,
-              windowWidth: 760
-            },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
-          }).from(container).save().then(function () {
-            container.remove();
-            pdfBtn.disabled = false;
-            pdfBtn.innerHTML = origLabel;
-          }).catch(function () {
-            container.remove();
-            pdfBtn.disabled = false;
-            pdfBtn.innerHTML = origLabel;
-            printInPlace();
-          });
-        }, 120);
-      });
     }
 
     document.querySelectorAll('#zf-wgc .zf-wgc-tab').forEach(function (btn) {
@@ -1107,7 +1027,7 @@
 
     $('wgc-open-report').addEventListener('click', openReport);
     $('wgc-close-modal').addEventListener('click', closeReport);
-    pdfBtn.addEventListener('click', downloadDirectPdf);
+    pdfBtn.addEventListener('click', printInPlace);
     $('wgc-print-report').addEventListener('click', printInPlace);
     backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeReport(); });
 
