@@ -1,5 +1,5 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — Global Footer (Dark Navy #081A2B · 4 Columns)
+     ZevoraFinance.com — Global Footer (Dark Navy #081A2B · Mobile 2-Column Grid)
      ========================================================================== -->
 
 <style>
@@ -63,6 +63,8 @@
     color: #FFFFFF;
     margin: 0 0 14px 0;
     letter-spacing: 0.01em;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .zf-footer-links {
@@ -79,6 +81,7 @@
     color: #94A3B8;
     text-decoration: none;
     transition: color 150ms ease, padding-left 150ms ease;
+    display: inline-block;
   }
 
   .zf-footer-links a:hover {
@@ -107,8 +110,8 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 12px;
-    padding-top: 16px;
+    gap: 10px;
+    padding-top: 14px;
     font-size: 0.84rem;
     color: #94A3B8;
   }
@@ -125,19 +128,49 @@
   @media (max-width: 1024px) {
     .zf-footer-top {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 24px;
     }
     .zf-footer-about {
       grid-column: 1 / -1;
+    }
+    .zf-footer-desc {
+      max-width: 520px;
     }
   }
 
   @media (max-width: 560px) {
     .zf-footer-inner {
-      padding: 40px 16px 24px;
+      padding: 36px 18px 22px;
     }
     .zf-footer-top {
-      grid-template-columns: 1fr;
-      gap: 24px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 16px;
+      padding-bottom: 26px;
+    }
+    .zf-footer-about {
+      grid-column: 1 / -1;
+    }
+    .zf-footer-col h4 {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .zf-footer-links {
+      gap: 8px;
+    }
+    .zf-footer-links a {
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+    .zf-footer-disclaimer {
+      margin: 20px 0 14px;
+      padding: 12px 14px;
+      font-size: 0.76rem;
+    }
+    .zf-footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 0.78rem;
     }
   }
 </style>
