@@ -83,4 +83,59 @@
     font-size: 12.5px;
     font-weight: 800;
   }
+
+  /* ---- Tablet: Compact sleek banner height ---- */
+  @media (max-width: 1024px) {
+    .zf-promo-overlay-card {
+      aspect-ratio: auto;
+      height: 230px;
+    }
+
+    .zf-promo-overlay-content {
+      padding: 18px 22px;
+      background: linear-gradient(
+        90deg,
+        rgba(10, 22, 46, 0.88) 0%,
+        rgba(19, 49, 92, 0.56) 58%,
+        rgba(16, 37, 66, 0.14) 100%
+      );
+    }
+
+    .zf-promo-overlay-card .zf-promo-lines {
+      max-width: 78%;
+    }
+  }
+
+  /* ---- Mobile: Compact height + clean image ---- */
+  @media (max-width: 600px) {
+    .zf-promo-overlay-card {
+      height: 210px;
+    }
+
+    .zf-promo-overlay-content {
+      padding: 14px 16px;
+      background: linear-gradient(
+        180deg,
+        rgba(16, 37, 66, 0.06) 0%,
+        rgba(19, 49, 92, 0.62) 56%,
+        rgba(10, 22, 46, 0.90) 100%
+      );
+    }
+
+    .zf-promo-overlay-card h3 {
+      font-size: 17px !important;
+      margin-bottom: 4px !important;
+    }
+
+    .zf-promo-overlay-card .zf-promo-lines {
+      max-width: 100%;
+      font-size: 11.5px !important;
+      margin-bottom: 10px !important;
+    }
+
+    .zf-promo-overlay-card .zf-promo-btn {
+      padding: 7px 13px;
+      font-size: 12px;
+    }
+  }
 </style>
