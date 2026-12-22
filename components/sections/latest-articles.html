@@ -1,185 +1,265 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — Latest Investment Articles (3-Card Grid)
+     ZevoraFinance.com — Latest Investment Articles
      File: /components/sections/latest-articles.html
+     Responsive: 3-col Desktop | 2x2 Tablet (4 cards) | 1-col Mobile (3 cards)
      ========================================================================== -->
 
 <style>
-  .zf-news-section {
-    padding: 22px 0 12px;
+  .zf-la-section {
+    padding: 20px 0 14px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
-  .zf-news-head {
+
+  .zf-la-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
-    margin-bottom: 16px;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
   }
-  .zf-news-head-left {
-    display: flex;
+
+  .zf-la-head-left {
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    flex: 1;
-    min-width: 0;
+    gap: 9px;
   }
-  .zf-news-head h2 {
+
+  .zf-la-head h2 {
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 1.25rem;
+    font-size: 1.18rem;
     font-weight: 800;
     color: var(--color-navy, #072B44);
     margin: 0;
-    white-space: nowrap;
+    letter-spacing: -0.015em;
   }
-  .zf-news-line {
-    flex: 1;
-    height: 1.5px;
-    background: linear-gradient(90deg, var(--color-emerald, #05A863) 0%, #DCE7EC 100%);
-    opacity: 0.6;
-  }
-  .zf-news-all {
+
+  .zf-la-all {
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 700;
     color: var(--color-emerald, #05A863);
     text-decoration: none;
     white-space: nowrap;
   }
-  .zf-news-all:hover { text-decoration: underline; }
 
-  .zf-news-grid {
+  .zf-la-all:hover {
+    text-decoration: underline;
+  }
+
+  .zf-la-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
-  .zf-news-card {
+
+  .zf-la-card {
     display: flex;
     flex-direction: column;
     background-color: #FFFFFF;
     border: 1px solid var(--color-border, #DCE7EC);
-    border-radius: 14px;
+    border-radius: 15px;
     overflow: hidden;
     text-decoration: none;
     box-shadow: 0 3px 10px rgba(4, 27, 45, 0.04);
     transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
   }
-  .zf-news-card:hover {
+
+  .zf-la-card:hover {
     transform: translateY(-3px);
     border-color: var(--color-emerald, #05A863);
     box-shadow: 0 8px 22px rgba(4, 27, 45, 0.09);
   }
-  .zf-news-media {
+
+  /* 4th card hidden on desktop & mobile */
+  .zf-la-card.zf-la-tablet-only {
+    display: none;
+  }
+
+  .zf-la-media {
     position: relative;
-    height: 140px;
-    background: linear-gradient(135deg, #072B44 0%, #05A863 100%);
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #072B44 0%, #059669 100%);
     overflow: hidden;
   }
-  .zf-news-media img {
+
+  .zf-la-media--realestate {
+    background: linear-gradient(135deg, #041B2D 0%, #0E6BA8 100%);
+  }
+
+  .zf-la-media--crypto {
+    background: linear-gradient(135deg, #0F2940 0%, #C6A66B 100%);
+  }
+
+  .zf-la-media--dividends {
+    background: linear-gradient(135deg, #072B44 0%, #0EA5E9 100%);
+  }
+
+  .zf-la-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .zf-news-cat {
+
+  .zf-la-pill {
     position: absolute;
-    left: 10px;
-    bottom: 10px;
-    padding: 3px 10px;
+    left: 12px;
+    bottom: 12px;
+    padding: 4px 10px;
     border-radius: 9999px;
-    background-color: var(--color-emerald, #05A863);
+    background: #05A863;
     color: #FFFFFF;
     font-family: var(--font-heading, 'Manrope', sans-serif);
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(4, 27, 45, 0.2);
   }
-  .zf-news-body {
+
+  .zf-la-pill--realestate {
+    background: #027A9E;
+  }
+
+  .zf-la-pill--crypto {
+    background: #C98A00;
+  }
+
+  .zf-la-pill--dividends {
+    background: #0E4D74;
+  }
+
+  .zf-la-body {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 14px 15px 14px;
+    padding: 15px 16px 13px;
   }
-  .zf-news-body h3 {
+
+  .zf-la-body h3 {
     font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.96rem;
+    font-size: 0.98rem;
     font-weight: 800;
     color: var(--color-navy, #072B44);
     line-height: 1.32;
+    margin: 0 0 7px;
+  }
+
+  .zf-la-card:hover .zf-la-body h3 {
+    color: var(--color-emerald, #05A863);
+  }
+
+  .zf-la-desc {
+    font-size: 0.81rem;
+    color: var(--color-text-muted, #5B7083);
+    line-height: 1.46;
     margin: 0 0 12px;
     flex: 1;
   }
-  .zf-news-card:hover .zf-news-body h3 {
-    color: var(--color-emerald, #05A863);
-  }
-  .zf-news-meta {
+
+  .zf-la-meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 0.74rem;
-    color: var(--color-text-muted, #5B7083);
     padding-top: 10px;
     border-top: 1px solid #EEF3F6;
+    font-size: 0.74rem;
+    color: var(--color-text-muted, #5B7083);
   }
 
-  @media (max-width: 820px) {
-    .zf-news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .zf-news-line { display: none; }
+  /* Tablet: 2x2 grid with 4 cards */
+  @media (max-width: 960px) and (min-width: 561px) {
+    .zf-la-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .zf-la-card.zf-la-tablet-only {
+      display: flex;
+    }
   }
-  @media (max-width: 540px) {
-    .zf-news-grid { grid-template-columns: 1fr; }
+
+  /* Mobile: 1 column, 3 cards */
+  @media (max-width: 560px) {
+    .zf-la-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 
-<section class="zf-news-section" aria-label="Latest Investment Articles">
-  <div class="zf-news-head">
-    <div class="zf-news-head-left">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#072B44" stroke-width="2.2" aria-hidden="true">
-        <path d="M4 4h14v16H4z"/><path d="M18 8h2v12h-2"/><path d="M8 8h6M8 12h6M8 16h4"/>
+<section class="zf-la-section" aria-label="Latest Investment Articles">
+  <div class="zf-la-head">
+    <div class="zf-la-head-left">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#072B44" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+        <path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>
       </svg>
       <h2>Latest Investment Articles</h2>
-      <span class="zf-news-line" aria-hidden="true"></span>
     </div>
-    <a href="/financial-news/" class="zf-news-all">View All Articles &rarr;</a>
+    <a href="/guides/" class="zf-la-all">View All Articles &rarr;</a>
   </div>
 
-  <div class="zf-news-grid">
-    <a href="/investing/stock-investing/" class="zf-news-card">
-      <div class="zf-news-media">
-        <img src="/images/article-investing.jpg" alt="7 Smart Investment Strategies" onerror="this.style.display='none'">
-        <span class="zf-news-cat">Investing</span>
+  <div class="zf-la-grid">
+    <!-- Article 1 -->
+    <a href="/investing/stock-investing/" class="zf-la-card">
+      <div class="zf-la-media">
+        <img src="/images/article-investing.jpg" alt="7 Smart Investment Strategies for Long-Term Growth" onerror="this.style.display='none'">
+        <span class="zf-la-pill">Investing</span>
       </div>
-      <div class="zf-news-body">
+      <div class="zf-la-body">
         <h3>7 Smart Investment Strategies for Long-Term Growth</h3>
-        <div class="zf-news-meta">
+        <p class="zf-la-desc">Explore diversification, low-cost index funds, and disciplined habits to compound wealth steadily over decades.</p>
+        <div class="zf-la-meta">
           <span>Dec 14, 2026</span>
           <span>8 min read</span>
         </div>
       </div>
     </a>
 
-    <a href="/investing/real-estate-investing/" class="zf-news-card">
-      <div class="zf-news-media" style="background:linear-gradient(135deg,#041B2D 0%,#0C6B8A 100%);">
-        <img src="/images/article-real-estate.jpg" alt="Real Estate Investment Tips" onerror="this.style.display='none'">
-        <span class="zf-news-cat" style="background:#0C6B8A;">Real Estate</span>
+    <!-- Article 2 -->
+    <a href="/investing/real-estate-investing/" class="zf-la-card">
+      <div class="zf-la-media zf-la-media--realestate">
+        <img src="/images/article-real-estate.jpg" alt="Real Estate Investment Tips for 2026" onerror="this.style.display='none'">
+        <span class="zf-la-pill zf-la-pill--realestate">Real Estate</span>
       </div>
-      <div class="zf-news-body">
+      <div class="zf-la-body">
         <h3>Real Estate Investment Tips for 2026</h3>
-        <div class="zf-news-meta">
+        <p class="zf-la-desc">Weigh rental yields, mortgage rates, and REIT alternatives before allocating capital into property markets.</p>
+        <div class="zf-la-meta">
           <span>Dec 13, 2026</span>
           <span>10 min read</span>
         </div>
       </div>
     </a>
 
-    <a href="/investing/crypto-investing/" class="zf-news-card">
-      <div class="zf-news-media" style="background:linear-gradient(135deg,#072B44 0%,#C6A66B 100%);">
-        <img src="/images/article-crypto.jpg" alt="Crypto Investment Trends" onerror="this.style.display='none'">
-        <span class="zf-news-cat" style="background:#B7791F;">Crypto</span>
+    <!-- Article 3 -->
+    <a href="/investing/crypto-investing/" class="zf-la-card">
+      <div class="zf-la-media zf-la-media--crypto">
+        <img src="/images/article-crypto.jpg" alt="Crypto Investment: Key Trends to Watch" onerror="this.style.display='none'">
+        <span class="zf-la-pill zf-la-pill--crypto">Crypto</span>
       </div>
-      <div class="zf-news-body">
+      <div class="zf-la-body">
         <h3>Crypto Investment: Key Trends to Watch</h3>
-        <div class="zf-news-meta">
+        <p class="zf-la-desc">Understand custody risks, market liquidity, and sensible position sizing when evaluating digital assets.</p>
+        <div class="zf-la-meta">
           <span>Dec 12, 2026</span>
           <span>9 min read</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 4 (Tablet 2x2 Grid Only) -->
+    <a href="/investing/dividend-passive-income/" class="zf-la-card zf-la-tablet-only">
+      <div class="zf-la-media zf-la-media--dividends">
+        <img src="/images/article-dividends.jpg" alt="Building Reliable Dividend Income in 2026" onerror="this.style.display='none'">
+        <span class="zf-la-pill zf-la-pill--dividends">Dividends</span>
+      </div>
+      <div class="zf-la-body">
+        <h3>Building Reliable Dividend Income in 2026</h3>
+        <p class="zf-la-desc">Evaluate payout ratios, yield sustainability, and reinvestment strategies for steady long-term cash flow.</p>
+        <div class="zf-la-meta">
+          <span>Dec 11, 2026</span>
+          <span>7 min read</span>
         </div>
       </div>
     </a>
