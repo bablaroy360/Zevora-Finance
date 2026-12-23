@@ -1,14 +1,14 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — Master Portfolio Allocation Banner (Slim 21:9)
+     ZevoraFinance.com — Master Portfolio Allocation & Investing Tools Banner (Slim 21:9)
      File: /components/sections/portfolio-tools-banner.html
      Image: /images/banner-portfolio.jpg
      ========================================================================== -->
 
 <style>
-  .zf-ptb-banner {
+  .zf-pf-banner {
     position: relative;
     width: 100%;
-    min-height: 220px;
+    min-height: 225px;
     border-radius: 16px;
     overflow: hidden;
     background-color: #061C2E;
@@ -16,8 +16,8 @@
       linear-gradient(
         92deg,
         rgba(4, 21, 36, 0.90) 0%,
-        rgba(7, 36, 58, 0.60) 48%,
-        rgba(7, 36, 58, 0.00) 78%
+        rgba(7, 43, 68, 0.62) 48%,
+        rgba(7, 43, 68, 0.00) 78%
       ),
       url('/images/banner-portfolio.jpg');
     background-size: cover;
@@ -28,14 +28,15 @@
     padding: 30px 32px;
     margin: 20px 0;
     box-shadow: 0 8px 24px rgba(4, 21, 36, 0.16);
-    border-left: 4px solid #D4AF37;
+    border-left: 4px solid #F5B014;
+    box-sizing: border-box;
   }
-  .zf-ptb-inner {
+  .zf-pf-inner {
     max-width: 580px;
     position: relative;
     z-index: 2;
   }
-  .zf-ptb-banner h2 {
+  .zf-pf-banner h2 {
     font-family: var(--font-heading, 'Manrope', sans-serif);
     font-size: clamp(1.38rem, 2.3vw, 1.92rem);
     font-weight: 800;
@@ -44,7 +45,7 @@
     margin: 0 0 12px;
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.34);
   }
-  .zf-ptb-list {
+  .zf-pf-list {
     list-style: none;
     margin: 0 0 16px;
     padding: 0;
@@ -52,20 +53,20 @@
     flex-direction: column;
     gap: 5px;
     font-size: 0.86rem;
-    color: #DCEAF2;
+    color: #E2EEF5;
   }
-  .zf-ptb-list li {
+  .zf-pf-list li {
     display: flex;
     align-items: center;
     gap: 8px;
     margin: 0;
   }
-  .zf-ptb-list li::before {
+  .zf-pf-list li::before {
     content: '✓';
     color: #22E58F;
     font-weight: 800;
   }
-  .zf-ptb-btn {
+  .zf-pf-btn {
     display: inline-flex;
     align-items: center;
     gap: 7px;
@@ -81,33 +82,51 @@
     box-shadow: 0 5px 16px rgba(0, 0, 0, 0.22);
     transition: filter 150ms ease, transform 150ms ease;
   }
-  .zf-ptb-btn:hover {
+  .zf-pf-btn:hover {
     filter: brightness(1.08);
     transform: translateY(-1px);
   }
+
+  /* ---- Mobile ONLY: Lighter overlay so glowing rings image is crisp & bright ---- */
   @media (max-width: 720px) {
-    .zf-ptb-banner {
-      padding: 24px 20px;
+    .zf-pf-banner {
+      min-height: 0;
+      padding: 20px 18px;
+      background-position: 80% center;
       background-image:
         linear-gradient(
-          180deg,
-          rgba(4, 21, 36, 0.90) 0%,
-          rgba(7, 36, 58, 0.78) 70%,
-          rgba(4, 21, 36, 0.92) 100%
+          95deg,
+          rgba(4, 21, 36, 0.60) 0%,
+          rgba(7, 43, 68, 0.30) 56%,
+          rgba(4, 21, 36, 0.10) 100%
         ),
         url('/images/banner-portfolio.jpg');
+    }
+    .zf-pf-banner h2 {
+      font-size: 1.24rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+    .zf-pf-list {
+      font-size: 0.8rem;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.68);
+      margin-bottom: 14px;
+    }
+    .zf-pf-btn {
+      height: 36px;
+      padding: 0 16px;
+      font-size: 0.8rem;
     }
   }
 </style>
 
-<section class="zf-ptb-banner" aria-label="Master Portfolio Allocation and Investing Tools">
-  <div class="zf-ptb-inner">
+<section class="zf-pf-banner" aria-label="Master Portfolio Allocation and Investing Tools">
+  <div class="zf-pf-inner">
     <h2>Master Portfolio Allocation &amp; Investing Tools</h2>
-    <ul class="zf-ptb-list">
+    <ul class="zf-pf-list">
       <li>Balanced Equity, Bond, Gold &amp; Cash Mixes</li>
       <li>Risk Tolerance &amp; Rebalancing Frameworks</li>
       <li>Interactive Compounding &amp; Return Calculators</li>
     </ul>
-    <a href="/investing/portfolio-allocation/" class="zf-ptb-btn">Explore Allocation Guide &rarr;</a>
+    <a href="/investing/portfolio-allocation/" class="zf-pf-btn">Explore Allocation Guide &rarr;</a>
   </div>
 </section>
