@@ -1,5 +1,5 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — Investing Hub Hero (Unique 2K Emerald Glass Edition)
+     ZevoraFinance.com — Investing Hub Hero (Clean Tablet/Mobile + 1-Line Mobile Pills)
      File: /components/heroes/hero-investing.html
      Image: /images/hero-investing.jpg
      ========================================================================== -->
@@ -7,67 +7,71 @@
 <style>
   .zf-inv-hero {
     position: relative;
-    width: 100%;
-    min-height: 390px;
-    background-color: #0B2A38;
-    background-image:
-      linear-gradient(
-        92deg,
-        rgba(8, 30, 42, 0.80) 0%,
-        rgba(11, 42, 56, 0.45) 42%,
-        rgba(11, 42, 56, 0.00) 68%
-      ),
-      url('/images/hero-investing.jpg');
-    background-size: cover;
-    background-position: right center;
-    background-repeat: no-repeat;
-    display: flex;
-    align-items: center;
     overflow: hidden;
-    border-bottom: 3px solid var(--color-emerald, #05A863);
+    border-radius: 16px;
+    background: #072B44;
+    box-shadow: 0 12px 32px rgba(4, 27, 45, 0.14);
+    border-bottom: 3px solid #05A863;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    box-sizing: border-box;
+  }
+
+  .zf-inv-hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(4, 27, 45, 0.90) 0%,
+        rgba(7, 43, 68, 0.72) 44%,
+        rgba(7, 43, 68, 0.16) 68%,
+        rgba(7, 43, 68, 0.0) 100%
+      ),
+      url('/images/hero-investing.jpg') right center / cover no-repeat;
+    z-index: 1;
   }
 
   .zf-inv-hero-inner {
+    position: relative;
+    z-index: 2;
     width: 100%;
     max-width: 1340px;
     margin: 0 auto;
-    padding: 48px 24px;
-    position: relative;
-    z-index: 2;
+    padding: 50px 34px 44px;
+    box-sizing: border-box;
   }
 
   .zf-inv-hero-content {
-    max-width: 680px;
+    max-width: 610px;
+    color: #FFFFFF;
   }
 
   .zf-inv-badge {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 5px 14px;
-    border-radius: 9999px;
-    background: rgba(5, 168, 99, 0.24);
-    border: 1px solid rgba(34, 229, 143, 0.50);
-    color: #69F7B8;
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.72rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(5, 168, 99, 0.28);
+    border: 1px solid rgba(34, 229, 143, 0.5);
+    color: #A7F3D0;
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     margin-bottom: 14px;
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
   }
 
   .zf-inv-title {
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: clamp(2rem, 3.8vw, 3.05rem);
+    margin: 0 0 12px;
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: clamp(1.9rem, 3.3vw, 2.75rem);
     font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
     color: #FFFFFF;
-    margin: 0 0 14px;
-    text-shadow: 0 2px 16px rgba(4, 21, 36, 0.35);
+    text-shadow: 0 2px 14px rgba(4, 20, 34, 0.55);
   }
 
   .zf-inv-title span {
@@ -75,110 +79,209 @@
   }
 
   .zf-inv-desc {
-    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
-    line-height: 1.6;
-    color: #E8F3F8;
-    margin: 0 0 22px;
-    max-width: 600px;
-    text-shadow: 0 1px 10px rgba(4, 21, 36, 0.30);
+    margin: 0 0 20px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.94);
+    max-width: 560px;
+    text-shadow: 0 1px 8px rgba(4, 20, 34, 0.6);
+  }
+
+  .zf-inv-desc strong {
+    color: #FFFFFF;
+    font-weight: 700;
   }
 
   .zf-inv-ctas {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
+    flex-wrap: wrap;
     margin-bottom: 20px;
   }
 
   .zf-inv-btn-primary {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    height: 44px;
+    justify-content: center;
+    height: 43px;
     padding: 0 22px;
     border-radius: 10px;
-    background-color: var(--color-emerald, #05A863);
+    background: linear-gradient(135deg, #05A863 0%, #10B981 100%);
     color: #FFFFFF !important;
-    font-family: var(--font-heading, 'Manrope', sans-serif);
+    font-family: 'Manrope', 'Inter', sans-serif;
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: 800;
     text-decoration: none;
-    box-shadow: 0 6px 18px rgba(5, 168, 99, 0.30);
-    transition: background-color 150ms ease, transform 150ms ease;
+    box-shadow: 0 6px 18px rgba(5, 168, 99, 0.34);
+    transition: transform 0.16s ease, filter 0.16s ease;
   }
 
   .zf-inv-btn-primary:hover {
-    background-color: var(--color-emerald-hover, #048F54);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    filter: brightness(1.05);
   }
 
-  .zf-inv-btn-outline {
+  .zf-inv-btn-secondary {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    height: 44px;
+    justify-content: center;
+    height: 43px;
     padding: 0 20px;
     border-radius: 10px;
-    background: rgba(8, 30, 42, 0.45);
-    border: 1.5px solid rgba(255, 255, 255, 0.38);
+    background: rgba(4, 27, 45, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.4);
     color: #FFFFFF !important;
-    font-family: var(--font-heading, 'Manrope', sans-serif);
-    font-size: 0.9rem;
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-size: 0.88rem;
     font-weight: 700;
     text-decoration: none;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    transition: background-color 150ms ease, border-color 150ms ease;
+    backdrop-filter: blur(4px);
+    transition: background 0.16s ease;
   }
 
-  .zf-inv-btn-outline:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: #FFFFFF;
+  .zf-inv-btn-secondary:hover {
+    background: rgba(4, 27, 45, 0.68);
   }
 
   .zf-inv-pills {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
     gap: 8px;
   }
 
   .zf-inv-pill {
-    padding: 5px 12px;
-    border-radius: 9999px;
-    background: rgba(8, 30, 42, 0.50);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #E2F1F8 !important;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(4, 27, 45, 0.46);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #F0F9FF !important;
     font-size: 0.78rem;
     font-weight: 600;
     text-decoration: none;
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    transition: border-color 140ms ease, background-color 140ms ease;
+    backdrop-filter: blur(4px);
+    transition: background 0.15s ease, border-color 0.15s ease;
   }
 
   .zf-inv-pill:hover {
-    border-color: #22E58F;
-    background: rgba(5, 168, 99, 0.28);
+    background: rgba(5, 168, 99, 0.35);
+    border-color: rgba(34, 229, 143, 0.6);
   }
 
-  @media (max-width: 900px) {
-    .zf-inv-hero {
-      min-height: 360px;
-      background-image:
+  /* ---- Tablet: MUCH Lighter Overlay for Clean Emerald/Gold Bars ---- */
+  @media (max-width: 960px) {
+    .zf-inv-hero-bg {
+      background:
+        linear-gradient(
+          92deg,
+          rgba(4, 27, 45, 0.62) 0%,
+          rgba(7, 43, 68, 0.34) 56%,
+          rgba(7, 43, 68, 0.08) 100%
+        ),
+        url('/images/hero-investing.jpg') 78% center / cover no-repeat;
+    }
+
+    .zf-inv-hero-inner {
+      padding: 34px 24px 30px;
+    }
+
+    .zf-inv-content {
+      max-width: 100%;
+    }
+
+    .zf-inv-title {
+      font-size: clamp(1.6rem, 4.8vw, 2.2rem);
+    }
+
+    .zf-inv-desc {
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .zf-inv-ctas {
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+  }
+
+  /* ---- Mobile: Compact + Clean Image + Hide Portfolio Allocation for 1-Line Pills ---- */
+  @media (max-width: 600px) {
+    .zf-inv-hero-bg {
+      background:
         linear-gradient(
           180deg,
-          rgba(8, 30, 42, 0.84) 0%,
-          rgba(11, 42, 56, 0.74) 65%,
-          rgba(8, 30, 42, 0.90) 100%
+          rgba(4, 27, 45, 0.56) 0%,
+          rgba(7, 43, 68, 0.28) 52%,
+          rgba(4, 27, 45, 0.48) 100%
         ),
-        url('/images/hero-investing.jpg');
-      background-position: 78% center;
+        url('/images/hero-investing.jpg') 76% center / cover no-repeat;
     }
-    .zf-inv-hero-inner { padding: 38px 18px; }
+
+    .zf-inv-hero-inner {
+      padding: 24px 16px 22px;
+    }
+
+    .zf-inv-badge {
+      font-size: 10px;
+      margin-bottom: 10px;
+    }
+
+    .zf-inv-title {
+      font-size: 1.55rem;
+      margin-bottom: 9px;
+    }
+
+    .zf-inv-desc {
+      font-size: 0.84rem;
+      line-height: 1.46;
+      margin-bottom: 14px;
+    }
+
+    .zf-inv-ctas {
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+
+    .zf-inv-btn-primary,
+    .zf-inv-btn-secondary {
+      flex: 1 1 auto;
+      height: 38px;
+      padding: 0 11px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .zf-inv-pills {
+      flex-wrap: nowrap;
+      gap: 5px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .zf-inv-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .zf-inv-pill {
+      padding: 5px 9px;
+      font-size: 0.7rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .zf-inv-pill.zf-inv-pill-hide-mobile {
+      display: none;
+    }
   }
 </style>
 
 <section class="zf-inv-hero" aria-label="Investing Hub Hero">
+  <div class="zf-inv-hero-bg" aria-hidden="true"></div>
+
   <div class="zf-inv-hero-inner">
     <div class="zf-inv-hero-content">
       <span class="zf-inv-badge">Investing Hub &amp; Research</span>
@@ -193,15 +296,15 @@
 
       <div class="zf-inv-ctas">
         <a href="/investing/stock-investing/" class="zf-inv-btn-primary">Start With Stocks &rarr;</a>
-        <a href="/calculators/" class="zf-inv-btn-outline">Investment Calculators</a>
+        <a href="/calculators/" class="zf-inv-btn-secondary">Investment Calculators</a>
       </div>
 
-      <div class="zf-inv-pills" aria-label="Investing Sub-Categories">
+      <div class="zf-inv-pills">
         <a href="/investing/stock-investing/" class="zf-inv-pill">Stock Investing</a>
         <a href="/investing/real-estate-investing/" class="zf-inv-pill">Real Estate</a>
         <a href="/investing/dividend-passive-income/" class="zf-inv-pill">Dividends</a>
         <a href="/investing/crypto-investing/" class="zf-inv-pill">Crypto</a>
-        <a href="/investing/portfolio-allocation/" class="zf-inv-pill">Portfolio Allocation</a>
+        <a href="/investing/portfolio-allocation/" class="zf-inv-pill zf-inv-pill-hide-mobile">Portfolio Allocation</a>
       </div>
     </div>
   </div>
