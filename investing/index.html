@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Investing Guides, Strategies &amp; Asset Allocation | ZevoraFinance</title>
+  <title>Investing Guides, Strategies & Asset Allocation | ZevoraFinance</title>
   <meta name="description" content="Research-backed investing guides covering stocks, ETFs, real estate REITs, dividend passive income, crypto investing, portfolio allocation, and top broker comparisons." />
   <link rel="canonical" href="https://zevorafinance.com/investing/" />
 
   <!-- Open Graph / Social Meta -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Investing Guides, Strategies &amp; Asset Allocation | ZevoraFinance" />
-  <meta property="og:description" content="Institutional-grade investing guides, model portfolios, video briefings, and unbiased platform comparisons to build long-term wealth." />
+  <meta property="og:title" content="Investing Guides, Strategies & Asset Allocation | ZevoraFinance" />
+  <meta property="og:description" content="Institutional-grade investing guides, model portfolios, video briefings, and unbiased broker comparisons." />
   <meta property="og:url" content="https://zevorafinance.com/investing/" />
   <meta property="og:site_name" content="ZevoraFinance" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -18,14 +18,14 @@
   <!-- Google Fonts: Manrope & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Core Stylesheets -->
   <link rel="stylesheet" href="/css/variables.css" />
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/layout.css" />
 
-  <!-- SEO Structured Data: Breadcrumb + CollectionPage + FAQPage -->
+  <!-- SEO Structured Data: Breadcrumb + CollectionPage -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -43,1403 +43,129 @@
         "url": "https://zevorafinance.com/investing/",
         "description": "Hub page for stock investing, real estate investing, crypto investing, dividend passive income, and portfolio allocation guides.",
         "isPartOf": { "@type": "WebSite", "name": "ZevoraFinance", "url": "https://zevorafinance.com/" }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How much money do I need to start investing?",
-            "acceptedAnswer": { "@type": "Answer", "text": "You can start investing with as little as $10 to $100 using commission-free brokerages that support fractional shares and low-cost index ETFs." }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the difference between stocks and ETFs?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A stock represents ownership in a single company, while an ETF holds a diversified basket of dozens or hundreds of stocks or bonds inside one tradable fund." }
-          },
-          {
-            "@type": "Question",
-            "name": "How does compounding interest work over 20+ years?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Compounding reinvests your earnings (dividends and capital gains) so future returns are generated on both your original principal and accumulated growth." }
-          },
-          {
-            "@type": "Question",
-            "name": "How often should I rebalance my investment portfolio?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Most long-term investors review and rebalance once or twice per year, or whenever an asset class drifts more than 5% away from its target weight." }
-          }
-        ]
       }
     ]
   }
   </script>
-
-  <style>
-    /* Investing Hub Page — Scoped Styles (Homepage Palette) */
-    :root {
-      --zf-navy: #072B44;
-      --zf-navy-dark: #041B2D;
-      --zf-emerald: #05A863;
-      --zf-emerald-deep: #055A4B;
-      --zf-gold: #F5B014;
-      --zf-sky: #0EA5E9;
-      --zf-mint-bg: #F3F7F9;
-      --zf-border: #DDE7EC;
-      --zf-muted: #516578;
-    }
-
-    .inv-hero-wrap { margin-top: 1.25rem; }
-    .inv-ticker-wrap { margin-top: 0.85rem; margin-bottom: 0.25rem; }
-    .inv-band { padding: 2.35rem 0; }
-    .inv-band--compact { padding: 1.5rem 0; }
-    .inv-band--tint { background: var(--zf-mint-bg); }
-    .inv-banner-wrap { padding: 1.5rem 0; }
-    .inv-main-stack, .inv-sidebar-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-      min-width: 0;
-    }
-    .inv-sidebar-stack { align-self: start; }
-
-    /* Section Header */
-    .inv-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-      flex-wrap: wrap;
-    }
-    .inv-eyebrow {
-      display: inline-block;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--zf-emerald);
-      margin-bottom: 0.3rem;
-    }
-    .inv-title {
-      margin: 0;
-      font-family: 'Manrope', sans-serif;
-      font-size: clamp(1.3rem, 2.2vw, 1.7rem);
-      font-weight: 800;
-      color: var(--zf-navy);
-      line-height: 1.25;
-    }
-    .inv-more-link {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--zf-navy);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .inv-more-link:hover { color: var(--zf-emerald); }
-
-    /* 1. Sub-Category Hub Strip (5 Cards) */
-    .inv-subcats__grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 1rem;
-    }
-    .inv-subcat {
-      display: flex;
-      flex-direction: column;
-      background: #FFFFFF;
-      border: 1px solid var(--zf-border);
-      border-radius: 14px;
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: 0 2px 10px rgba(7, 43, 68, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .inv-subcat:hover {
-      transform: translateY(-4px);
-      border-color: var(--zf-emerald);
-      box-shadow: 0 12px 24px rgba(7, 43, 68, 0.1);
-    }
-    .inv-subcat__top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.9rem 1rem;
-      color: #FFFFFF;
-    }
-    .inv-subcat--stocks .inv-subcat__top { background: linear-gradient(135deg, #072B44, #0EA5E9); }
-    .inv-subcat--realestate .inv-subcat__top { background: linear-gradient(135deg, #055A4B, #05A863); }
-    .inv-subcat--crypto .inv-subcat__top { background: linear-gradient(135deg, #041B2D, #1D4ED8); }
-    .inv-subcat--dividends .inv-subcat__top { background: linear-gradient(135deg, #041B2D, #C69214); }
-    .inv-subcat--allocation .inv-subcat__top { background: linear-gradient(135deg, #072B44, #0F766E); }
-    .inv-subcat__icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .inv-subcat__count {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.25rem 0.55rem;
-      border-radius: 999px;
-      background: rgba(4, 27, 45, 0.35);
-    }
-    .inv-subcat__body {
-      padding: 0.95rem 1rem 1rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .inv-subcat__title {
-      margin: 0 0 0.3rem;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--zf-navy);
-    }
-    .inv-subcat__desc {
-      margin: 0 0 0.75rem;
-      font-size: 0.81rem;
-      line-height: 1.45;
-      color: var(--zf-muted);
-      flex: 1;
-    }
-    .inv-subcat__cta {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--zf-emerald);
-    }
-
-    /* 2. Featured Blueprints Magazine Grid (1 Lead + 4 Stacked) */
-    .inv-feat-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 1.25rem;
-    }
-    .inv-feat-lead {
-      display: flex;
-      flex-direction: column;
-      background: #FFFFFF;
-      border: 1px solid var(--zf-border);
-      border-radius: 16px;
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: 0 4px 16px rgba(7, 43, 68, 0.05);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .inv-feat-lead:hover { transform: translateY(-3px); border-color: var(--zf-emerald); }
-    .inv-feat-lead__media {
-      position: relative;
-      min-height: 245px;
-      background: linear-gradient(135deg, #041B2D 0%, #072B44 55%, #055A4B 100%);
-      display: flex;
-      align-items: flex-end;
-      padding: 1.25rem;
-      color: #FFFFFF;
-    }
-    .inv-badge {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.28rem 0.6rem;
-      border-radius: 999px;
-      background: var(--zf-gold);
-      color: #041B2D;
-    }
-    .inv-badge--emerald { background: #E2F5EE; color: #055A4B; }
-    .inv-badge--sky { background: #E0F2FE; color: #075985; }
-    .inv-badge--navy { background: var(--zf-navy); color: #FFFFFF; }
-    .inv-feat-lead__body { padding: 1.35rem; }
-    .inv-feat-lead__title {
-      margin: 0 0 0.55rem;
-      font-family: 'Manrope', sans-serif;
-      font-size: clamp(1.2rem, 2vw, 1.55rem);
-      font-weight: 800;
-      color: var(--zf-navy);
-      line-height: 1.28;
-    }
-    .inv-feat-lead__excerpt {
-      margin: 0 0 0.9rem;
-      font-size: 0.92rem;
-      line-height: 1.58;
-      color: var(--zf-muted);
-    }
-    .inv-meta {
-      font-size: 0.78rem;
-      color: #64748B;
-      font-weight: 500;
-    }
-    .inv-feat-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-    .inv-feat-item {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      background: #FFFFFF;
-      border: 1px solid var(--zf-border);
-      border-radius: 13px;
-      padding: 0.85rem;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .inv-feat-item:hover { transform: translateX(3px); border-color: var(--zf-emerald); }
-    .inv-thumb {
-      flex-shrink: 0;
-      width: 84px;
-      height: 68px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-      font-family: 'Manrope', sans-serif;
-      font-weight: 800;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-    }
-    .inv-thumb--1 { background: linear-gradient(135deg, #055A4B, #05A863); }
-    .inv-thumb--2 { background: linear-gradient(135deg, #072B44, #0EA5E9); }
-    .inv-thumb--3 { background: linear-gradient(135deg, #041B2D, #C69214); }
-    .inv-thumb--4 { background: linear-gradient(135deg, #0D254C, #0F766E); }
-    .inv-feat-item__title {
-      margin: 0 0 0.25rem;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--zf-navy);
-      line-height: 1.32;
-    }
-
-    /* 3. Top Recommended Platforms Table */
-    .inv-table-card {
-      background: #FFFFFF;
-      border: 1px solid var(--zf-border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 4px 16px rgba(7, 43, 68, 0.04);
-    }
-    .inv-table-wrap { overflow-x: auto; }
-    .inv-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 680px;
-      font-family: 'Inter', sans-serif;
-    }
-    .inv-table th {
-      background: var(--zf-navy);
-      color: #FFFFFF;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      text-align: left;
-      padding: 0.9rem 1rem;
-    }
-    .inv-table td {
-      padding: 0.95rem 1rem;
-      border-bottom: 1px solid #EAF0F4;
-      font-size: 0.88rem;
-      color: #1F3345;
-      vertical-align: middle;
-    }
-    .inv-table tr:last-child td { border-bottom: none; }
-    .inv-table tr:hover td { background: #F8FBFD; }
-    .inv-platform-name {
-      font-family: 'Manrope', sans-serif;
-      font-weight: 800;
-      color: var(--zf-navy);
-      display: block;
-    }
-    .inv-platform-note {
-      font-size: 0.75rem;
-      color: var(--zf-muted);
-    }
-    .inv-rating {
-      font-weight: 700;
-      color: #B45309;
-      white-space: nowrap;
-    }
-    .inv-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      padding: 0.55rem 0.95rem;
-      border-radius: 9px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
-    .inv-btn:hover { transform: translateY(-1px); opacity: 0.94; }
-    .inv-btn--emerald { background: var(--zf-emerald); color: #FFFFFF; }
-    .inv-btn--gold { background: var(--zf-gold); color: #041B2D; }
-    .inv-btn--sky { background: var(--zf-sky); color: #FFFFFF; }
-    .inv-btn--navy { background: var(--zf-navy); color: #FFFFFF; }
-    .inv-disclosure-note {
-      padding: 0.7rem 1rem;
-      background: #F8FBFD;
-      border-top: 1px solid #EAF0F4;
-      font-size: 0.76rem;
-      color: var(--zf-muted);
-    }
-    .inv-disclosure-note a { color: var(--zf-navy); font-weight: 600; }
-
-    /* 4. Essential Guides 3x2 Grid */
-    .inv-guides-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-    }
-    .inv-guide-card {
-      display: flex;
-      flex-direction: column;
-      background: #FFFFFF;
-      border: 1px solid var(--zf-border);
-      border-radius: 14px;
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .inv-guide-card:hover { transform: translateY(-3px); border-color: var(--zf-emerald); }
-    .inv-guide-card__top {
-      height: 112px;
-      padding: 0.85rem;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      color: #FFFFFF;
-    }
-    .inv-guide-card__body {
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .inv-guide-card__title {
-      margin: 0 0 0.45rem;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--zf-navy);
-      line-height: 1.35;
-    }
-    .inv-guide-card__desc {
-      margin: 0 0 0.8rem;
-      font-size: 0.82rem;
-      line-height: 1.5;
-      color: var(--zf-muted);
-      flex: 1;
-    }
-
-    /* 5. Sample Portfolio Allocation Card */
-    .inv-alloc-card {
-      background: #FFFFFF;
-      border: 1px solid var(--zf-border);
-      border-radius: 16px;
-      padding: 1.35rem;
-    }
-    .inv-alloc-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .inv-alloc-box {
-      background: #F8FBFD;
-      border: 1px solid #E4EDF2;
-      border-radius: 12px;
-      padding: 1rem;
-    }
-    .inv-alloc-box h3 {
-      margin: 0 0 0.55rem;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--zf-navy);
-    }
-    .inv-bar {
-      display: flex;
-      height: 10px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 0.7rem;
-      gap: 2px;
-    }
-    .inv-bar__eq { background: var(--zf-navy); }
-    .inv-bar__bd { background: var(--zf-emerald); }
-    .inv-bar__alt { background: var(--zf-gold); }
-    .inv-alloc-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      font-size: 0.8rem;
-      color: var(--zf-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-    .inv-alloc-list li { display: flex; justify-content: space-between; font-weight: 600; }
-
-    /* 6. Full-Width Spotlight Banners */
-    .inv-banner {
-      border-radius: 18px;
-      padding: 2.25rem;
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 14px 32px rgba(4, 27, 45, 0.16);
-    }
-    .inv-banner--dividend {
-      background: linear-gradient(120deg, #041B2D 0%, #055A4B 62%, #0A7B64 100%);
-    }
-    .inv-banner--realestate {
-      background: linear-gradient(120deg, #041B2D 0%, #072B44 58%, #0E4D75 100%);
-    }
-    .inv-banner__content { max-width: 650px; position: relative; z-index: 1; }
-    .inv-banner__title {
-      margin: 0.55rem 0 0.65rem;
-      font-family: 'Manrope', sans-serif;
-      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
-      font-weight: 800;
-      color: #FFFFFF;
-      line-height: 1.24;
-    }
-    .inv-banner__desc {
-      margin: 0 0 1.2rem;
-      font-size: 0.94rem;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.88);
-    }
-    .inv-banner__pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
-    }
-    .inv-banner__pill {
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-    }
-    .inv-banner__art {
-      flex-shrink: 0;
-      width: 240px;
-      height: 155px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-
-    /* 7. Latest Investing Articles Feed */
-    .inv-feed {
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-    }
-    .inv-feed-card {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      background: #FFFFFF;
-      border: 1px solid var(--zf-border);
-      border-radius: 14px;
-      padding: 0.9rem;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .inv-feed-card:hover { transform: translateX(3px); border-color: var(--zf-emerald); }
-    .inv-feed-card__title {
-      margin: 0.3rem 0 0.35rem;
-      font-family: 'Manrope', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--zf-navy);
-      line-height: 1.35;
-    }
-    .inv-feed-card__desc {
-      margin: 0 0 0.35rem;
-      font-size: 0.84rem;
-      color: var(--zf-muted);
-      line-height: 1.5;
-    }
-
-    /* 8. Sidebar Custom Cards */
-    .inv-side-card {
-      background: #FFFFFF;
-      border: 1px solid var(--zf-border);
-      border-radius: 16px;
-      padding: 1.2rem;
-      box-shadow: 0 3px 12px rgba(7, 43, 68, 0.04);
-    }
-    .inv-side-card--dark {
-      background: linear-gradient(160deg, #041B2D 0%, #072B44 100%);
-      border-color: rgba(245, 176, 20, 0.35);
-      color: #FFFFFF;
-    }
-    .inv-side-card__title {
-      margin: 0 0 0.45rem;
-      font-family: 'Manrope', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--zf-navy);
-    }
-    .inv-side-card--dark .inv-side-card__title { color: #FFFFFF; }
-    .inv-side-card__sub {
-      margin: 0 0 0.9rem;
-      font-size: 0.82rem;
-      line-height: 1.5;
-      color: var(--zf-muted);
-    }
-    .inv-side-card--dark .inv-side-card__sub { color: rgba(255, 255, 255, 0.8); }
-    .inv-video-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 12px;
-      overflow: hidden;
-      background: linear-gradient(135deg, #041B2D, #072B44 65%, #055A4B);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      margin-bottom: 0.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .inv-video-frame iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-    .inv-video-placeholder {
-      text-align: center;
-      padding: 1rem;
-      color: #FFFFFF;
-    }
-    .inv-play-circle {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 0.5rem;
-      border-radius: 999px;
-      background: var(--zf-gold);
-      color: #041B2D;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(245, 176, 20, 0.35);
-    }
-    .inv-est-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 0.3rem;
-    }
-    .inv-est-val {
-      font-family: 'Manrope', sans-serif;
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--zf-gold);
-      margin: 0.6rem 0 0.85rem;
-    }
-
-    /* 9. Advanced Strategies 4-Card Row */
-    .inv-adv-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    /* 10. FAQ Split Section */
-    .inv-faq-split {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 1.75rem;
-      align-items: center;
-    }
-    .inv-faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-    .inv-faq-item {
-      background: #FFFFFF;
-      border: 1px solid var(--zf-border);
-      border-radius: 12px;
-      padding: 0.9rem 1.1rem;
-    }
-    .inv-faq-item summary {
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--zf-navy);
-      cursor: pointer;
-      list-style: none;
-    }
-    .inv-faq-item p {
-      margin: 0.65rem 0 0;
-      font-size: 0.87rem;
-      line-height: 1.6;
-      color: var(--zf-muted);
-    }
-    .inv-faq-visual {
-      background: linear-gradient(135deg, #E0F2FE 0%, #E2F5EE 55%, #FEF3C7 100%);
-      border: 1px solid #CFE3EA;
-      border-radius: 18px;
-      padding: 1.75rem;
-      text-align: center;
-      box-shadow: 0 8px 24px rgba(7, 43, 68, 0.06);
-    }
-    .inv-faq-visual h3 {
-      margin: 0.85rem 0 0.35rem;
-      font-family: 'Manrope', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--zf-navy);
-    }
-    .inv-faq-visual p {
-      margin: 0 0 1rem;
-      font-size: 0.85rem;
-      color: #365063;
-    }
-
-    /* Responsive */
-    @media (max-width: 1120px) {
-      .inv-subcats__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .inv-adv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 960px) {
-      .inv-feat-grid, .inv-faq-split { grid-template-columns: 1fr; }
-      .inv-guides-grid, .inv-alloc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .inv-banner { flex-direction: column; align-items: flex-start; padding: 1.6rem; }
-      .inv-banner__art { width: 100%; height: 130px; }
-    }
-    @media (max-width: 640px) {
-      .inv-band { padding: 1.65rem 0; }
-      .inv-subcats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-      .inv-subcats__grid > .inv-subcat:last-child { grid-column: 1 / -1; }
-      .inv-guides-grid, .inv-alloc-grid, .inv-adv-grid { grid-template-columns: 1fr; }
-      .inv-feed-card { flex-direction: column; align-items: flex-start; }
-      .inv-thumb { width: 100%; height: 96px; }
-    }
-  </style>
 </head>
 <body>
-
-  <!-- Shared Header & Utility Bar -->
+  <!-- 1. Slim Dark Top Utility Bar -->
   <div id="slot-top-ticker"></div>
+
+  <!-- 2. Main Sticky White Navigation Header -->
   <div id="slot-navbar"></div>
 
-  <main id="main-content">
+  <!-- 3. Investing Hero (2K) + Market Ticker -->
+  <div class="container" style="margin-top: 14px;">
+    <div id="slot-hero-investing"></div>
+    <div id="slot-market-ticker"></div>
+  </div>
 
-    <!-- Existing Investing Hero (Container-aligned) -->
-    <section class="container inv-hero-wrap" aria-label="Investing Hub Hero">
-      <div id="slot-hero"></div>
-    </section>
+  <main class="page-main">
+    <div class="container">
 
-    <!-- Scrolling Stock Price Market Ticker (Below Hero) -->
-    <section class="container inv-ticker-wrap" aria-label="Market Price Ticker">
-      <div id="slot-market-ticker"></div>
-    </section>
+      <!-- TOP FULL-WIDTH: Sub-Categories, Featured Blueprints, Platforms Table & Trust -->
+      <div id="slot-inv-subcategories"></div>
+      <div id="slot-inv-featured-blueprints"></div>
+      <div id="slot-top-platforms-table"></div>
+      <div id="slot-platform-trust-strip"></div>
 
-    <!-- 1. SUB-CATEGORY HUB STRIP (5 Static SEO Cards) -->
-    <section class="inv-band inv-band--compact" aria-labelledby="inv-subcats-heading">
-      <div class="container">
-        <div class="inv-head">
-          <div>
-            <span class="inv-eyebrow">Explore Investing Hub</span>
-            <h2 id="inv-subcats-heading" class="inv-title">Browse by Investing Category</h2>
-          </div>
-          <a href="/guides/" class="inv-more-link">All Investing Guides &rarr;</a>
+      <!-- BLOCK 1: Essential Guides + Portfolio Allocation | Sidebar A -->
+      <div class="content-sidebar-grid">
+        <div class="main-column">
+          <div id="slot-inv-essential-guides"></div>
+          <div id="slot-inv-portfolio-allocation"></div>
         </div>
-
-        <div class="inv-subcats__grid">
-          <a href="/investing/stock-investing/" class="inv-subcat inv-subcat--stocks">
-            <div class="inv-subcat__top">
-              <div class="inv-subcat__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-              </div>
-              <span class="inv-subcat__count">42 Guides</span>
-            </div>
-            <div class="inv-subcat__body">
-              <h3 class="inv-subcat__title">Stock Investing</h3>
-              <p class="inv-subcat__desc">Equities, ETFs, valuation metrics &amp; long-term wealth.</p>
-              <span class="inv-subcat__cta">Explore &rarr;</span>
-            </div>
-          </a>
-
-          <a href="/investing/real-estate-investing/" class="inv-subcat inv-subcat--realestate">
-            <div class="inv-subcat__top">
-              <div class="inv-subcat__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
-              </div>
-              <span class="inv-subcat__count">31 Guides</span>
-            </div>
-            <div class="inv-subcat__body">
-              <h3 class="inv-subcat__title">Real Estate Investing</h3>
-              <p class="inv-subcat__desc">Rental yield, REITs, crowdfunding &amp; leverage.</p>
-              <span class="inv-subcat__cta">Explore &rarr;</span>
-            </div>
-          </a>
-
-          <a href="/investing/crypto-investing/" class="inv-subcat inv-subcat--crypto">
-            <div class="inv-subcat__top">
-              <div class="inv-subcat__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 20 6.5 20 17.5 12 22 4 17.5 4 6.5 12 2"/><path d="M12 7v10"/></svg>
-              </div>
-              <span class="inv-subcat__count">24 Guides</span>
-            </div>
-            <div class="inv-subcat__body">
-              <h3 class="inv-subcat__title">Crypto Investing</h3>
-              <p class="inv-subcat__desc">Bitcoin, Ethereum, cold storage &amp; risk sizing.</p>
-              <span class="inv-subcat__cta">Explore &rarr;</span>
-            </div>
-          </a>
-
-          <a href="/investing/dividend-passive-income/" class="inv-subcat inv-subcat--dividends">
-            <div class="inv-subcat__top">
-              <div class="inv-subcat__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5a2.5 2.5 0 0 0-2.5-1.5h-1a2 2 0 0 0 0 4h1a2 2 0 0 1 0 4h-1"/></svg>
-              </div>
-              <span class="inv-subcat__count">38 Guides</span>
-            </div>
-            <div class="inv-subcat__body">
-              <h3 class="inv-subcat__title">Dividend &amp; Income</h3>
-              <p class="inv-subcat__desc">DRIP strategies, payout safety &amp; monthly cash flow.</p>
-              <span class="inv-subcat__cta">Explore &rarr;</span>
-            </div>
-          </a>
-
-          <a href="/investing/portfolio-allocation/" class="inv-subcat inv-subcat--allocation">
-            <div class="inv-subcat__top">
-              <div class="inv-subcat__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-              </div>
-              <span class="inv-subcat__count">25 Guides</span>
-            </div>
-            <div class="inv-subcat__body">
-              <h3 class="inv-subcat__title">Portfolio Allocation</h3>
-              <p class="inv-subcat__desc">60/40 models, rebalancing &amp; diversification.</p>
-              <span class="inv-subcat__cta">Explore &rarr;</span>
-            </div>
-          </a>
-        </div>
+        <aside class="sidebar-column" aria-label="Investing Primary Sidebar">
+          <div id="slot-sb-market-overview"></div>
+          <div id="slot-sb-popular-articles"></div>
+          <div id="slot-sb-trending"></div>
+          <div id="slot-sb-promo"></div>
+          <div id="slot-sb-ad-a"></div>
+        </aside>
       </div>
-    </section>
 
-    <!-- 2. FEATURED INVESTING BLUEPRINTS (1 Lead + 4 Stacked) -->
-    <section class="inv-band inv-band--tint" aria-labelledby="inv-featured-heading">
-      <div class="container">
-        <div class="inv-head">
-          <div>
-            <span class="inv-eyebrow">Editorial Picks</span>
-            <h2 id="inv-featured-heading" class="inv-title">Featured Investing Blueprints</h2>
-          </div>
-          <a href="/guides/" class="inv-more-link">View All Blueprints &rarr;</a>
+      <!-- FULL-WIDTH BANNER 1: Dividend & Passive Income Strategy -->
+      <div id="slot-banner-dividend"></div>
+
+      <!-- BLOCK 2: Latest Investing Articles | Sidebar B (Video Embed + Offers) -->
+      <div class="content-sidebar-grid">
+        <div class="main-column">
+          <div id="slot-inv-latest-articles"></div>
         </div>
-
-        <div class="inv-feat-grid">
-          <a href="/investing/portfolio-allocation/" class="inv-feat-lead">
-            <div class="inv-feat-lead__media">
-              <span class="inv-badge">Masterclass</span>
-            </div>
-            <div class="inv-feat-lead__body">
-              <h3 class="inv-feat-lead__title">The 2027 Strategic Asset Allocation Blueprint: Balancing Growth in High-Yield Environments</h3>
-              <p class="inv-feat-lead__excerpt">How long-term investors combine broad equities, real estate, bonds, and disciplined rebalancing to protect downside while compounding wealth.</p>
-              <div class="inv-meta">ZevoraFinance Research &bull; 14 min read &bull; Updated Dec 2026</div>
-            </div>
-          </a>
-
-          <div class="inv-feat-list">
-            <a href="/investing/dividend-passive-income/" class="inv-feat-item">
-              <div class="inv-thumb inv-thumb--1">DIVIDENDS</div>
-              <div>
-                <h3 class="inv-feat-item__title">Essential Dividend Aristocrats to Build Reliable Long-Term Cash Flow</h3>
-                <div class="inv-meta">Dividends &bull; 8 min read</div>
-              </div>
-            </a>
-
-            <a href="/comparisons/stocks-vs-real-estate/" class="inv-feat-item">
-              <div class="inv-thumb inv-thumb--2">RE vs STK</div>
-              <div>
-                <h3 class="inv-feat-item__title">Commercial Real Estate vs. Index Stocks: Deciding Your Core Allocation</h3>
-                <div class="inv-meta">Real Estate &bull; 11 min read</div>
-              </div>
-            </a>
-
-            <a href="/investing/stock-investing/" class="inv-feat-item">
-              <div class="inv-thumb inv-thumb--3">EQUITIES</div>
-              <div>
-                <h3 class="inv-feat-item__title">Navigating Small-Cap &amp; Value Stocks in a Changing Interest Rate Cycle</h3>
-                <div class="inv-meta">Stock Investing &bull; 9 min read</div>
-              </div>
-            </a>
-
-            <a href="/investing/crypto-investing/" class="inv-feat-item">
-              <div class="inv-thumb inv-thumb--4">CRYPTO</div>
-              <div>
-                <h3 class="inv-feat-item__title">Modern Portfolio Theory: Sizing Bitcoin &amp; Digital Assets Safely</h3>
-                <div class="inv-meta">Crypto Risk &bull; 10 min read</div>
-              </div>
-            </a>
-          </div>
-        </div>
+        <aside class="sidebar-column" aria-label="Investing Research Sidebar">
+          <div id="slot-sb-featured-video"></div>
+          <div id="slot-sb-newsletter"></div>
+          <div id="slot-sb-risk"></div>
+          <div id="slot-sb-termday"></div>
+          <div id="slot-sb-ad-b"></div>
+        </aside>
       </div>
-    </section>
 
-    <!-- 3. TOP RECOMMENDED INVESTING PLATFORMS -->
-    <section class="inv-band" aria-labelledby="inv-platforms-heading">
-      <div class="container">
-        <div class="inv-head">
-          <div>
-            <span class="inv-eyebrow">Unbiased Comparison</span>
-            <h2 id="inv-platforms-heading" class="inv-title">Top Recommended Investing Platforms 2026</h2>
-          </div>
-          <a href="/comparisons/" class="inv-more-link">Compare All Platforms &rarr;</a>
-        </div>
+      <!-- FULL-WIDTH BANNER 2: Real Estate & REITs Wealth Strategy -->
+      <div id="slot-banner-real-estate"></div>
 
-        <div class="inv-table-card">
-          <div class="inv-table-wrap">
-            <table class="inv-table">
-              <thead>
-                <tr>
-                  <th>Platform</th>
-                  <th>Best For</th>
-                  <th>Commissions &amp; Fees</th>
-                  <th>Rating</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <span class="inv-platform-name">Charles Schwab</span>
-                    <span class="inv-platform-note">Stocks, ETFs, IRAs &amp; Research</span>
-                  </td>
-                  <td><span class="inv-badge">Editor's Choice</span></td>
-                  <td>$0 Online Stocks &amp; ETFs</td>
-                  <td class="inv-rating">&#9733; 4.9 / 5</td>
-                  <td><a href="/comparisons/" class="inv-btn inv-btn--emerald">Visit Site &rarr;</a></td>
-                </tr>
-                <tr>
-                  <td>
-                    <span class="inv-platform-name">Fidelity Investments</span>
-                    <span class="inv-platform-note">Zero-Fee Index Funds &amp; Fractional</span>
-                  </td>
-                  <td><span class="inv-badge inv-badge--emerald">Best for Beginners</span></td>
-                  <td>$0 Commission / Low ER</td>
-                  <td class="inv-rating">&#9733; 4.8 / 5</td>
-                  <td><a href="/comparisons/" class="inv-btn inv-btn--emerald">Visit Site &rarr;</a></td>
-                </tr>
-                <tr>
-                  <td>
-                    <span class="inv-platform-name">Vanguard</span>
-                    <span class="inv-platform-note">Long-Term Low-Cost ETF Investing</span>
-                  </td>
-                  <td><span class="inv-badge inv-badge--sky">Low-Cost ETFs</span></td>
-                  <td>$0 Vanguard ETFs</td>
-                  <td class="inv-rating">&#9733; 4.8 / 5</td>
-                  <td><a href="/comparisons/" class="inv-btn inv-btn--navy">Visit Site &rarr;</a></td>
-                </tr>
-                <tr>
-                  <td>
-                    <span class="inv-platform-name">Interactive Brokers</span>
-                    <span class="inv-platform-note">Global Markets &amp; Active Traders</span>
-                  </td>
-                  <td><span class="inv-badge inv-badge--sky">Global Access</span></td>
-                  <td>Low Margin &amp; FX Rates</td>
-                  <td class="inv-rating">&#9733; 4.7 / 5</td>
-                  <td><a href="/comparisons/" class="inv-btn inv-btn--navy">Visit Site &rarr;</a></td>
-                </tr>
-                <tr>
-                  <td>
-                    <span class="inv-platform-name">Fundrise</span>
-                    <span class="inv-platform-note">Private Real Estate &amp; eREITs</span>
-                  </td>
-                  <td><span class="inv-badge inv-badge--emerald">Real Estate</span></td>
-                  <td>0.15% Advisory Fee</td>
-                  <td class="inv-rating">&#9733; 4.6 / 5</td>
-                  <td><a href="/investing/real-estate-investing/" class="inv-btn inv-btn--sky">Learn More &rarr;</a></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="inv-disclosure-note">
-            <strong>Affiliate Disclosure:</strong> ZevoraFinance may earn a commission from partner links at no extra cost to you. Our rankings remain independent and research-driven. <a href="/comparisons/">See our comparison methodology</a>.
-          </div>
-        </div>
-      </div>
-    </section>
+      <!-- FULL-WIDTH: Advanced Strategies & FAQ -->
+      <div id="slot-inv-advanced-strategies"></div>
+      <div id="slot-inv-faq"></div>
 
-    <!-- 4. TWO-COLUMN BLOCK A (Essential Guides + Portfolio Allocation | Sidebar A) -->
-    <section class="inv-band inv-band--tint">
-      <div class="container">
-        <div class="content-sidebar-grid">
-          <div class="inv-main-stack">
-            <div>
-              <div class="inv-head">
-                <div>
-                  <span class="inv-eyebrow">Core Curriculum</span>
-                  <h2 class="inv-title">Essential Investing Guides</h2>
-                </div>
-                <a href="/guides/" class="inv-more-link">View All &rarr;</a>
-              </div>
-
-              <div class="inv-guides-grid">
-                <a href="/investing/stock-investing/" class="inv-guide-card">
-                  <div class="inv-guide-card__top inv-thumb--2"><span class="inv-badge">Stocks</span></div>
-                  <div class="inv-guide-card__body">
-                    <h3 class="inv-guide-card__title">The Beginner's Guide to Index Funds &amp; ETFs</h3>
-                    <p class="inv-guide-card__desc">How broad market funds cut fees, reduce single-stock risk, and compound reliably.</p>
-                    <div class="inv-meta">6 min read</div>
-                  </div>
-                </a>
-
-                <a href="/investing/real-estate-investing/" class="inv-guide-card">
-                  <div class="inv-guide-card__top inv-thumb--1"><span class="inv-badge">Real Estate</span></div>
-                  <div class="inv-guide-card__body">
-                    <h3 class="inv-guide-card__title">How to Evaluate Rental Property Cash Flow</h3>
-                    <p class="inv-guide-card__desc">Cap rates, cash-on-cash return, vacancy buffers, and debt service ratios explained.</p>
-                    <div class="inv-meta">10 min read</div>
-                  </div>
-                </a>
-
-                <a href="/investing/portfolio-allocation/" class="inv-guide-card">
-                  <div class="inv-guide-card__top inv-thumb--4"><span class="inv-badge">Tax &amp; Wealth</span></div>
-                  <div class="inv-guide-card__body">
-                    <h3 class="inv-guide-card__title">Understanding Tax-Advantaged Accounts</h3>
-                    <p class="inv-guide-card__desc">Compare 401(k), Traditional IRA, and Roth IRA rules to keep more of your gains.</p>
-                    <div class="inv-meta">8 min read</div>
-                  </div>
-                </a>
-
-                <a href="/calculators/" class="inv-guide-card">
-                  <div class="inv-guide-card__top inv-thumb--3"><span class="inv-badge">Foundations</span></div>
-                  <div class="inv-guide-card__body">
-                    <h3 class="inv-guide-card__title">Deep Dive into Compound Interest Mechanics</h3>
-                    <p class="inv-guide-card__desc">Why time in the market and monthly contributions matter more than timing dips.</p>
-                    <div class="inv-meta">7 min read</div>
-                  </div>
-                </a>
-
-                <a href="/investing/dividend-passive-income/" class="inv-guide-card">
-                  <div class="inv-guide-card__top inv-thumb--2"><span class="inv-badge">Bonds &amp; Income</span></div>
-                  <div class="inv-guide-card__body">
-                    <h3 class="inv-guide-card__title">Fixed Income &amp; Bond Ladders for Stability</h3>
-                    <p class="inv-guide-card__desc">Balance stock volatility using Treasuries, investment-grade bonds, and CDs.</p>
-                    <div class="inv-meta">11 min read</div>
-                  </div>
-                </a>
-
-                <a href="/investing/stock-investing/" class="inv-guide-card">
-                  <div class="inv-guide-card__top inv-thumb--1"><span class="inv-badge">Analysis</span></div>
-                  <div class="inv-guide-card__body">
-                    <h3 class="inv-guide-card__title">How to Read an Annual Company Balance Sheet</h3>
-                    <p class="inv-guide-card__desc">Quick checks for debt levels, free cash flow, and durable profit margins.</p>
-                    <div class="inv-meta">12 min read</div>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-            <div class="inv-alloc-card">
-              <div class="inv-head" style="margin-bottom: 0.4rem;">
-                <div>
-                  <span class="inv-eyebrow">Model Blueprints</span>
-                  <h2 class="inv-title" style="font-size: 1.25rem;">Sample Portfolio Allocation Models</h2>
-                </div>
-                <a href="/investing/portfolio-allocation/" class="inv-more-link">Full Guide &rarr;</a>
-              </div>
-              <div class="inv-alloc-grid">
-                <div class="inv-alloc-box">
-                  <h3>Conservative</h3>
-                  <div class="inv-bar">
-                    <span class="inv-bar__eq" style="width: 35%;"></span>
-                    <span class="inv-bar__bd" style="width: 50%;"></span>
-                    <span class="inv-bar__alt" style="width: 15%;"></span>
-                  </div>
-                  <ul class="inv-alloc-list">
-                    <li><span>Equities / ETFs</span><span>35%</span></li>
-                    <li><span>Bonds &amp; Cash</span><span>50%</span></li>
-                    <li><span>Gold / REITs</span><span>15%</span></li>
-                  </ul>
-                </div>
-
-                <div class="inv-alloc-box">
-                  <h3>Balanced (60/40)</h3>
-                  <div class="inv-bar">
-                    <span class="inv-bar__eq" style="width: 60%;"></span>
-                    <span class="inv-bar__bd" style="width: 30%;"></span>
-                    <span class="inv-bar__alt" style="width: 10%;"></span>
-                  </div>
-                  <ul class="inv-alloc-list">
-                    <li><span>Equities / ETFs</span><span>60%</span></li>
-                    <li><span>Bonds &amp; Cash</span><span>30%</span></li>
-                    <li><span>Gold / REITs</span><span>10%</span></li>
-                  </ul>
-                </div>
-
-                <div class="inv-alloc-box">
-                  <h3>Growth Focused</h3>
-                  <div class="inv-bar">
-                    <span class="inv-bar__eq" style="width: 80%;"></span>
-                    <span class="inv-bar__bd" style="width: 10%;"></span>
-                    <span class="inv-bar__alt" style="width: 10%;"></span>
-                  </div>
-                  <ul class="inv-alloc-list">
-                    <li><span>Equities / ETFs</span><span>80%</span></li>
-                    <li><span>Bonds &amp; Cash</span><span>10%</span></li>
-                    <li><span>REITs / Crypto</span><span>10%</span></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <aside class="inv-sidebar-stack" aria-label="Investing Sidebar A">
-            <div class="inv-side-card inv-side-card--dark">
-              <span class="inv-badge" style="margin-bottom: 0.65rem;">Quick Estimator</span>
-              <h3 class="inv-side-card__title">20-Year Growth Preview</h3>
-              <p class="inv-side-card__sub">Example: $500/month invested at an illustrative 8% annual return.</p>
-              <div class="inv-est-row"><span>Total Contributed</span><strong>$120,000</strong></div>
-              <div class="inv-est-row"><span>Estimated Growth</span><strong>+$174,510</strong></div>
-              <div class="inv-est-val">$294,510</div>
-              <a href="/calculators/" class="inv-btn inv-btn--sky" style="width: 100%;">Open Full Calculator &rarr;</a>
-            </div>
-
-            <div id="slot-sidebar-popular-articles"></div>
-            <div id="slot-sidebar-trending-topics"></div>
-            <div id="slot-sidebar-promo-banner"></div>
-            <div id="slot-sidebar-ad-a"></div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. FULL-WIDTH SPOTLIGHT BANNER 1 -->
-    <section class="inv-banner-wrap">
-      <div class="container">
-        <div class="inv-banner inv-banner--dividend">
-          <div class="inv-banner__content">
-            <span class="inv-badge">Special Guide &bull; 2026</span>
-            <h2 class="inv-banner__title">Dividend &amp; Passive Income Blueprint: Institutional Yield Strategies</h2>
-            <p class="inv-banner__desc">Build reliable recurring cash flow across blue-chip dividend stocks, REITs, high-yield ETFs, and corporate bond ladders with payout-safety checks.</p>
-            <div class="inv-banner__pills">
-              <span class="inv-banner__pill">Avg Yield Benchmarks</span>
-              <span class="inv-banner__pill">DRIP Compounding</span>
-              <span class="inv-banner__pill">Payout Ratio Filters</span>
-            </div>
-            <a href="/investing/dividend-passive-income/" class="inv-btn inv-btn--gold">Explore Dividend Blueprint &rarr;</a>
-          </div>
-          <div class="inv-banner__art" aria-hidden="true">
-            <svg width="100%" height="100%" viewBox="0 0 220 120" fill="none">
-              <path d="M12 102 L58 84 L96 89 L144 52 L176 58 L208 22" stroke="#F5B014" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M12 102 L58 84 L96 89 L144 52 L176 58 L208 22 L208 108 L12 108 Z" fill="rgba(5,168,99,0.28)"/>
-              <circle cx="144" cy="52" r="5" fill="#F5B014"/>
-              <circle cx="208" cy="22" r="6" fill="#05A863" stroke="#FFFFFF" stroke-width="2"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. TWO-COLUMN BLOCK B (Latest Articles Feed | Sidebar B with Video Embed) -->
-    <section class="inv-band">
-      <div class="container">
-        <div class="content-sidebar-grid">
-          <div class="inv-main-stack">
-            <div class="inv-head" style="margin-bottom: 0;">
-              <div>
-                <span class="inv-eyebrow">Fresh Research</span>
-                <h2 class="inv-title">Latest Investing Articles &amp; Strategies</h2>
-              </div>
-              <a href="/financial-news/" class="inv-more-link">More Updates &rarr;</a>
-            </div>
-
-            <div class="inv-feed">
-              <a href="/investing/stock-investing/" class="inv-feed-card">
-                <div class="inv-thumb inv-thumb--2">INFRA</div>
-                <div>
-                  <span class="inv-badge inv-badge--sky">Equities</span>
-                  <h3 class="inv-feed-card__title">Global Infrastructure Funds: Hedging Inflation in Long-Term Portfolios</h3>
-                  <p class="inv-feed-card__desc">How regulated utilities, energy grids, and toll-road ETFs behave when inflation stays sticky.</p>
-                  <div class="inv-meta">8 min read &bull; Updated Dec 2026</div>
-                </div>
-              </a>
-
-              <a href="/investing/stock-investing/" class="inv-feed-card">
-                <div class="inv-thumb inv-thumb--1">DCA</div>
-                <div>
-                  <span class="inv-badge inv-badge--emerald">Strategy</span>
-                  <h3 class="inv-feed-card__title">Dollar-Cost Averaging vs. Lump Sum in Volatile Markets</h3>
-                  <p class="inv-feed-card__desc">Historical probabilities, downside stress reduction, and behavioral discipline compared.</p>
-                  <div class="inv-meta">9 min read &bull; Updated Dec 2026</div>
-                </div>
-              </a>
-
-              <a href="/investing/real-estate-investing/" class="inv-feed-card">
-                <div class="inv-thumb inv-thumb--3">REITs</div>
-                <div>
-                  <span class="inv-badge">Real Estate</span>
-                  <h3 class="inv-feed-card__title">Is Real Estate Syndication Worth the Lockup for Passive Investors?</h3>
-                  <p class="inv-feed-card__desc">Compare liquidity, sponsor fees, tax depreciation, and minimum investment thresholds.</p>
-                  <div class="inv-meta">11 min read &bull; Updated Dec 2026</div>
-                </div>
-              </a>
-
-              <a href="/comparisons/gold-vs-bitcoin/" class="inv-feed-card">
-                <div class="inv-thumb inv-thumb--4">BTC</div>
-                <div>
-                  <span class="inv-badge inv-badge--navy">Digital Assets</span>
-                  <h3 class="inv-feed-card__title">The Role of Bitcoin &amp; Gold Inside a Diversified Core Portfolio</h3>
-                  <p class="inv-feed-card__desc">How a modest 2%–5% alternative slice impacts portfolio volatility and risk-adjusted return.</p>
-                  <div class="inv-meta">10 min read &bull; Updated Dec 2026</div>
-                </div>
-              </a>
-
-              <a href="/investing/dividend-passive-income/" class="inv-feed-card">
-                <div class="inv-thumb inv-thumb--1">BONDS</div>
-                <div>
-                  <span class="inv-badge inv-badge--emerald">Fixed Income</span>
-                  <h3 class="inv-feed-card__title">Municipal Bonds vs. Treasury Bills: After-Tax Yield Breakdown</h3>
-                  <p class="inv-feed-card__desc">Calculate tax-equivalent yields across federal and state brackets before locking duration.</p>
-                  <div class="inv-meta">7 min read &bull; Updated Dec 2026</div>
-                </div>
-              </a>
-
-              <a href="/comparisons/investing-vs-trading/" class="inv-feed-card">
-                <div class="inv-thumb inv-thumb--2">STYLE</div>
-                <div>
-                  <span class="inv-badge inv-badge--sky">Comparison</span>
-                  <h3 class="inv-feed-card__title">Growth Stocks vs. Value Stocks: Historical Market Cycle Performance</h3>
-                  <p class="inv-feed-card__desc">When low-valuation cash generators outperform high-multiple growth leaders.</p>
-                  <div class="inv-meta">9 min read &bull; Updated Dec 2026</div>
-                </div>
-              </a>
-            </div>
-          </div>
-
-          <aside class="inv-sidebar-stack" aria-label="Investing Sidebar B">
-            <div class="inv-side-card inv-side-card--dark">
-              <span class="inv-badge" style="margin-bottom: 0.65rem;">Video Briefing</span>
-              <h3 class="inv-side-card__title">Watch: Investing Explained</h3>
-              <div class="inv-video-frame">
-                <!--
-                  YOUTUBE EMBED (Replace YOUR_VIDEO_ID and uncomment):
-                  <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="ZevoraFinance Investing Briefing" loading="lazy" allowfullscreen></iframe>
-                -->
-                <div class="inv-video-placeholder">
-                  <div class="inv-play-circle" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                  </div>
-                  <div style="font-size: 0.8rem; font-weight: 600;">Add YouTube Embed Here</div>
-                </div>
-              </div>
-              <p class="inv-side-card__sub" style="margin-bottom: 0;">Short visual breakdowns of stocks, REITs, dividends, and asset allocation strategies.</p>
-            </div>
-
-            <div class="inv-side-card inv-side-card--dark">
-              <span class="inv-badge inv-badge--sky" style="margin-bottom: 0.6rem;">Partner Highlight</span>
-              <h3 class="inv-side-card__title">Compare $0 Commission Brokers</h3>
-              <p class="inv-side-card__sub">Side-by-side fees, account minimums, research tools, and IRA options for 2026.</p>
-              <a href="/comparisons/" class="inv-btn inv-btn--emerald" style="width: 100%;">Compare Brokers &rarr;</a>
-            </div>
-
-            <div id="slot-sidebar-newsletter-box"></div>
-            <div id="slot-sidebar-risk-tip"></div>
-            <div id="slot-sidebar-ad-b"></div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. FULL-WIDTH SPOTLIGHT BANNER 2 -->
-    <section class="inv-banner-wrap inv-band--tint">
-      <div class="container">
-        <div class="inv-banner inv-banner--realestate">
-          <div class="inv-banner__content">
-            <span class="inv-badge inv-badge--sky">Playbook &bull; Real Assets</span>
-            <h2 class="inv-banner__title">Real Estate &amp; REITs Investing Playbook: Build Generational Wealth</h2>
-            <p class="inv-banner__desc">Compare direct rental properties, publicly traded REITs, and fractional crowdfunding platforms—with clear guidance on financing, taxes, and risk.</p>
-            <div class="inv-banner__pills">
-              <span class="inv-banner__pill">Rental Yield Models</span>
-              <span class="inv-banner__pill">Public vs. Private REITs</span>
-              <span class="inv-banner__pill">Tax Depreciation</span>
-            </div>
-            <a href="/investing/real-estate-investing/" class="inv-btn inv-btn--gold">Open Real Estate Guide &rarr;</a>
-          </div>
-          <div class="inv-banner__art" aria-hidden="true">
-            <svg width="100%" height="100%" viewBox="0 0 220 120" fill="none">
-              <rect x="28" y="48" width="40" height="60" rx="4" fill="rgba(14,165,233,0.45)" stroke="#38BDF8" stroke-width="2"/>
-              <rect x="82" y="22" width="54" height="86" rx="4" fill="rgba(5,168,99,0.4)" stroke="#FFFFFF" stroke-width="2"/>
-              <rect x="150" y="38" width="42" height="70" rx="4" fill="rgba(245,176,20,0.4)" stroke="#F5B014" stroke-width="2"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. ADVANCED STRATEGIES ROW (4 Cards) -->
-    <section class="inv-band" aria-labelledby="inv-adv-heading">
-      <div class="container">
-        <div class="inv-head">
-          <div>
-            <span class="inv-eyebrow">Level Up</span>
-            <h2 id="inv-adv-heading" class="inv-title">Advanced Investing Strategies</h2>
-          </div>
-          <a href="/guides/" class="inv-more-link">More Strategy Guides &rarr;</a>
-        </div>
-
-        <div class="inv-adv-grid">
-          <a href="/investing/stock-investing/" class="inv-guide-card">
-            <div class="inv-guide-card__top inv-thumb--2"><span class="inv-badge">Indexing</span></div>
-            <div class="inv-guide-card__body">
-              <h3 class="inv-guide-card__title">Index Fund Mastery: Core-Satellite Architecture</h3>
-              <div class="inv-meta">9 min read</div>
-            </div>
-          </a>
-
-          <a href="/investing/portfolio-allocation/" class="inv-guide-card">
-            <div class="inv-guide-card__top inv-thumb--3"><span class="inv-badge">Taxes</span></div>
-            <div class="inv-guide-card__body">
-              <h3 class="inv-guide-card__title">Tax-Loss Harvesting &amp; Capital Gains Offsets</h3>
-              <div class="inv-meta">12 min read</div>
-            </div>
-          </a>
-
-          <a href="/investing/crypto-investing/" class="inv-guide-card">
-            <div class="inv-guide-card__top inv-thumb--4"><span class="inv-badge">Crypto</span></div>
-            <div class="inv-guide-card__body">
-              <h3 class="inv-guide-card__title">Crypto Risk Sizing &amp; Cold Custody Rules</h3>
-              <div class="inv-meta">8 min read</div>
-            </div>
-          </a>
-
-          <a href="/investing/dividend-passive-income/" class="inv-guide-card">
-            <div class="inv-guide-card__top inv-thumb--1"><span class="inv-badge">Bonds</span></div>
-            <div class="inv-guide-card__body">
-              <h3 class="inv-guide-card__title">Global Bond Ladders for Rising Rate Cycles</h3>
-              <div class="inv-meta">10 min read</div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. FAQ SPLIT SECTION -->
-    <section class="inv-band inv-band--tint" aria-labelledby="inv-faq-heading">
-      <div class="container">
-        <div class="inv-faq-split">
-          <div>
-            <div class="inv-head" style="margin-bottom: 1rem;">
-              <div>
-                <span class="inv-eyebrow">Quick Answers</span>
-                <h2 id="inv-faq-heading" class="inv-title">Frequently Asked Investing Questions</h2>
-              </div>
-            </div>
-
-            <div class="inv-faq-list">
-              <details class="inv-faq-item" open>
-                <summary>How much money do I need to start investing?</summary>
-                <p>You can start investing with as little as $10 to $100 using commission-free brokerages that support fractional shares and low-cost index ETFs.</p>
-              </details>
-              <details class="inv-faq-item">
-                <summary>What is the difference between stocks and ETFs?</summary>
-                <p>A stock represents ownership in a single company, while an ETF holds a diversified basket of dozens or hundreds of stocks or bonds inside one tradable fund.</p>
-              </details>
-              <details class="inv-faq-item">
-                <summary>How does compounding interest work over 20+ years?</summary>
-                <p>Compounding reinvests your earnings (dividends and capital gains) so future returns are generated on both your original principal and accumulated growth.</p>
-              </details>
-              <details class="inv-faq-item">
-                <summary>How often should I rebalance my investment portfolio?</summary>
-                <p>Most long-term investors review and rebalance once or twice per year, or whenever an asset class drifts more than 5% away from its target weight.</p>
-              </details>
-            </div>
-          </div>
-
-          <div class="inv-faq-visual">
-            <svg width="100%" height="170" viewBox="0 0 320 170" fill="none" aria-hidden="true">
-              <rect x="44" y="102" width="38" height="50" rx="8" fill="#0EA5E9"/>
-              <rect x="100" y="78" width="38" height="74" rx="8" fill="#05A863"/>
-              <rect x="156" y="54" width="38" height="98" rx="8" fill="#072B44"/>
-              <rect x="212" y="28" width="38" height="124" rx="8" fill="#F5B014"/>
-              <path d="M36 96 L118 68 L175 44 L268 18" stroke="#055A4B" stroke-width="5" stroke-linecap="round"/>
-              <polygon points="262,8 282,15 268,31" fill="#055A4B"/>
-            </svg>
-            <h3>Plan Smarter Before You Invest</h3>
-            <p>Test compounding growth, dividend yield, and portfolio returns with our free calculators.</p>
-            <a href="/calculators/" class="inv-btn inv-btn--emerald">Explore Calculators &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Shared Trust Banner Strip -->
-    <section class="inv-band inv-band--compact">
-      <div class="container">
-        <div id="slot-trust-strip"></div>
-      </div>
-    </section>
-
+    </div>
   </main>
 
-  <!-- Shared Footer -->
+  <!-- FULL-WIDTH AUTO-SLIDING ARTICLE CAROUSEL -->
+  <div id="slot-article-carousel"></div>
+
+  <!-- Global Footer -->
   <div id="slot-footer"></div>
 
-  <!-- Core Scripts -->
+  <!-- Component Loader & App Scripts -->
   <script src="/js/loader.js"></script>
+  <script src="/js/articles-renderer.js"></script>
   <script src="/js/app.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      if (window.ZevoraLoader && typeof ZevoraLoader.loadComponents === 'function') {
-        ZevoraLoader.loadComponents([
-          { selector: '#slot-top-ticker', path: '/components/top-ticker.html' },
-          { selector: '#slot-navbar', path: '/components/navbar.html' },
-          { selector: '#slot-hero', path: '/components/heroes/hero-investing.html' },
-          { selector: '#slot-market-ticker', path: '/components/market-ticker.html' },
-          { selector: '#slot-sidebar-popular-articles', path: '/components/sidebar/popular-articles.html' },
-          { selector: '#slot-sidebar-trending-topics', path: '/components/sidebar/trending-topics.html' },
-          { selector: '#slot-sidebar-promo-banner', path: '/components/sidebar/promo-banner.html' },
-          { selector: '#slot-sidebar-ad-a', path: '/components/sidebar/ad-slot.html' },
-          { selector: '#slot-sidebar-newsletter-box', path: '/components/sidebar/newsletter-box.html' },
-          { selector: '#slot-sidebar-risk-tip', path: '/components/sidebar/risk-tip.html' },
-          { selector: '#slot-sidebar-ad-b', path: '/components/sidebar/ad-slot.html' },
-          { selector: '#slot-trust-strip', path: '/components/sections/platform-trust-strip.html' },
-          { selector: '#slot-footer', path: '/components/footer.html' }
-        ]);
-      }
+    document.addEventListener("DOMContentLoaded", function () {
+      ZevoraLoader.loadComponents([
+        /* Top Bar, Navbar, Hero & Market Ticker */
+        { selector: "#slot-top-ticker", path: "/components/top-ticker.html" },
+        { selector: "#slot-navbar", path: "/components/navbar.html" },
+        { selector: "#slot-hero-investing", path: "/components/heroes/hero-investing.html" },
+        { selector: "#slot-market-ticker", path: "/components/market-ticker.html" },
+
+        /* Top Full-Width: Sub-Categories, Featured Blueprints & Platforms Table */
+        { selector: "#slot-inv-subcategories", path: "/investing/sections/subcategories.html" },
+        { selector: "#slot-inv-featured-blueprints", path: "/investing/sections/featured-blueprints.html" },
+        { selector: "#slot-top-platforms-table", path: "/components/sections/top-platforms-table.html" },
+        { selector: "#slot-platform-trust-strip", path: "/components/sections/platform-trust-strip.html" },
+
+        /* Block 1 */
+        { selector: "#slot-inv-essential-guides", path: "/investing/sections/essential-guides.html" },
+        { selector: "#slot-inv-portfolio-allocation", path: "/investing/sections/portfolio-allocation.html" },
+        { selector: "#slot-sb-market-overview", path: "/components/sidebar/market-overview.html" },
+        { selector: "#slot-sb-popular-articles", path: "/components/sidebar/popular-articles.html" },
+        { selector: "#slot-sb-trending", path: "/components/sidebar/trending-topics.html" },
+        { selector: "#slot-sb-promo", path: "/components/sidebar/promo-banner.html" },
+        { selector: "#slot-sb-ad-a", path: "/components/sidebar/ad-slot.html" },
+
+        /* Banner 1 */
+        { selector: "#slot-banner-dividend", path: "/components/sections/dividend-blueprint-banner.html" },
+
+        /* Block 2 (Includes Sidebar Video Embed) */
+        { selector: "#slot-inv-latest-articles", path: "/investing/sections/latest-articles.html" },
+        { selector: "#slot-sb-featured-video", path: "/investing/sidebar/featured-video.html" },
+        { selector: "#slot-sb-newsletter", path: "/components/sidebar/newsletter-box.html" },
+        { selector: "#slot-sb-risk", path: "/components/sidebar/risk-tip.html" },
+        { selector: "#slot-sb-termday", path: "/components/sidebar/term-of-the-day.html" },
+        { selector: "#slot-sb-ad-b", path: "/components/sidebar/ad-slot.html" },
+
+        /* Banner 2, Advanced Strategies & FAQ */
+        { selector: "#slot-banner-real-estate", path: "/components/sections/real-estate-banner.html" },
+        { selector: "#slot-inv-advanced-strategies", path: "/investing/sections/advanced-strategies.html" },
+        { selector: "#slot-inv-faq", path: "/investing/sections/faq.html" },
+
+        /* Auto-Sliding Article Carousel & Global Footer */
+        { selector: "#slot-article-carousel", path: "/components/sections/article-carousel.html" },
+        { selector: "#slot-footer", path: "/components/footer.html" }
+      ]);
     });
   </script>
 </body>
