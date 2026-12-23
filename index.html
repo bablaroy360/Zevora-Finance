@@ -3,11 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZevoraFinance — Build Wealth. Invest With Confidence.</title>
+  <title>Investing Guides, Strategies &amp; Asset Allocation | ZevoraFinance</title>
   <meta
     name="description"
-    content="Explore stocks, ETFs, real estate, dividend investing, financial calculators, market intelligence, and unbiased platform comparisons on ZevoraFinance."
+    content="Explore stock investing, ETFs, real estate REITs, crypto investing, dividend passive income, portfolio allocation models, and unbiased platform comparisons on ZevoraFinance."
   />
+  <link rel="canonical" href="https://zevorafinance.com/investing/" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Investing Guides, Strategies &amp; Asset Allocation | ZevoraFinance" />
+  <meta property="og:description" content="Institutional-grade investing guides, model portfolios, video briefings, and unbiased broker comparisons." />
+  <meta property="og:url" content="https://zevorafinance.com/investing/" />
+  <meta property="og:site_name" content="ZevoraFinance" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Google Fonts: Manrope (Headings) & Inter (Body / Financial Numbers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,6 +30,28 @@
   <link rel="stylesheet" href="/css/variables.css" />
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/layout.css" />
+
+  <!-- BreadcrumbList Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://zevorafinance.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Investing",
+        "item": "https://zevorafinance.com/investing/"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- 1. Slim Dark Top Utility Bar -->
@@ -29,73 +60,59 @@
   <!-- 2. Main Sticky White Navigation Header -->
   <div id="slot-navbar"></div>
 
-  <!-- 3. Home Hero (2K) + Market Ticker + Safe Benchmarks Strip -->
+  <!-- 3. Investing Hero (2K) + Market Ticker -->
   <div class="container" style="margin-top: 14px;">
-    <div id="slot-hero-home"></div>
+    <div id="slot-hero-investing"></div>
     <div id="slot-market-ticker"></div>
-    <div id="slot-benchmarks-strip"></div>
   </div>
 
   <main class="page-main">
     <div class="container">
 
-      <!-- BLOCK 1: Featured + Categories + Platforms Table + Trust Strip | Sidebar -->
+      <!-- TOP FULL-WIDTH: Sub-Categories + Featured Blueprints + Top Platforms Table -->
+      <div id="slot-inv-subcategories"></div>
+      <div id="slot-inv-featured-blueprints"></div>
+      <div id="slot-top-platforms-table"></div>
+      <div id="slot-platform-trust-strip"></div>
+
+      <!-- BLOCK 1: Essential Guides + Portfolio Allocation | Sidebar A -->
       <div class="content-sidebar-grid">
         <div class="main-column">
-          <div id="slot-featured-guide"></div>
-          <div id="slot-categories"></div>
-          <div id="slot-top-platforms-table"></div>
-          <div id="slot-platform-trust-strip"></div>
-          <div id="slot-platform-quick-compare"></div>
+          <div id="slot-inv-essential-guides"></div>
+          <div id="slot-inv-portfolio-allocation"></div>
         </div>
-        <aside class="sidebar-column" aria-label="Primary Sidebar">
+        <aside class="sidebar-column" aria-label="Investing Primary Sidebar">
           <div id="slot-sb-market-overview"></div>
-          <div id="slot-sb-sentiment"></div>
           <div id="slot-sb-popular-articles"></div>
-          <div id="slot-sb-quick-links"></div>
+          <div id="slot-sb-trending"></div>
+          <div id="slot-sb-promo"></div>
+          <div id="slot-sb-ad-a"></div>
         </aside>
       </div>
 
       <!-- FULL-WIDTH BANNER 1: Dividend & Passive Income Strategy -->
       <div id="slot-banner-dividend"></div>
 
-      <!-- BLOCK 2: In-Depth Guides + Latest Articles + Interactive Calculator | Sidebar -->
+      <!-- BLOCK 2: Latest Investing Articles | Sidebar B (Video Embed + Offers) -->
       <div class="content-sidebar-grid">
         <div class="main-column">
-          <div id="slot-in-depth-guides"></div>
-          <div id="slot-latest-articles"></div>
-          <div id="slot-wealth-calculator"></div>
+          <div id="slot-inv-latest-articles"></div>
         </div>
-        <aside class="sidebar-column" aria-label="Research Sidebar">
+        <aside class="sidebar-column" aria-label="Investing Research Sidebar">
+          <div id="slot-sb-featured-video"></div>
           <div id="slot-sb-newsletter"></div>
-          <div id="slot-sb-ad"></div>
-          <div id="slot-sb-trending"></div>
-          <div id="slot-sb-promo"></div>
+          <div id="slot-sb-risk"></div>
+          <div id="slot-sb-termday"></div>
+          <div id="slot-sb-ad-b"></div>
         </aside>
       </div>
 
       <!-- FULL-WIDTH BANNER 2: Real Estate & REITs Wealth Strategy -->
       <div id="slot-banner-real-estate"></div>
 
-      <!-- BLOCK 3: Comparisons + Market Cards + Video Briefings | Sidebar -->
-      <div class="content-sidebar-grid">
-        <div class="main-column">
-          <div id="slot-comparisons"></div>
-          <div id="slot-market-subcards"></div>
-          <div id="slot-video-briefings"></div>
-        </div>
-        <aside class="sidebar-column" aria-label="Insights Sidebar">
-          <div id="slot-sb-risk"></div>
-          <div id="slot-sb-termday"></div>
-          <div id="slot-sb-calendar"></div>
-        </aside>
-      </div>
-
-      <!-- FULL-WIDTH BANNER 3: Master Portfolio Allocation -->
-      <div id="slot-banner-portfolio"></div>
-
-      <!-- FULL-WIDTH FAQ SPLIT SECTION -->
-      <div id="slot-faq"></div>
+      <!-- FULL-WIDTH: Advanced Strategies & FAQ -->
+      <div id="slot-inv-advanced-strategies"></div>
+      <div id="slot-inv-faq"></div>
 
     </div>
   </main>
@@ -113,84 +130,48 @@
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       ZevoraLoader.loadComponents([
-        /* Top Bar, Navbar, Hero, Ticker & Benchmarks Strip */
+        /* Top Bar, Navbar, Hero & Market Ticker */
         { selector: "#slot-top-ticker", path: "/components/top-ticker.html" },
         { selector: "#slot-navbar", path: "/components/navbar.html" },
-        { selector: "#slot-hero-home", path: "/components/heroes/hero-home.html" },
+        { selector: "#slot-hero-investing", path: "/components/heroes/hero-investing.html" },
         { selector: "#slot-market-ticker", path: "/components/market-ticker.html" },
-        { selector: "#slot-benchmarks-strip", path: "/components/sections/benchmarks-strip.html" },
-        { selector: "#slot-platform-quick-compare", path: "/components/sections/platform-quick-compare.html" },
 
-        /* Block 1 */
-        { selector: "#slot-featured-guide", path: "/components/sections/featured-guide.html" },
-        { selector: "#slot-categories", path: "/components/sections/categories.html" },
+        /* Top Full-Width: Sub-Categories, Featured Blueprints & Platforms Table */
+        { selector: "#slot-inv-subcategories", path: "/investing/sections/subcategories.html" },
+        { selector: "#slot-inv-featured-blueprints", path: "/investing/sections/featured-blueprints.html" },
         { selector: "#slot-top-platforms-table", path: "/components/sections/top-platforms-table.html" },
         { selector: "#slot-platform-trust-strip", path: "/components/sections/platform-trust-strip.html" },
+
+        /* Block 1 */
+        { selector: "#slot-inv-essential-guides", path: "/investing/sections/essential-guides.html" },
+        { selector: "#slot-inv-portfolio-allocation", path: "/investing/sections/portfolio-allocation.html" },
         { selector: "#slot-sb-market-overview", path: "/components/sidebar/market-overview.html" },
-        { selector: "#slot-sb-sentiment", path: "/components/markets/sentiment-gauge.html" },
         { selector: "#slot-sb-popular-articles", path: "/components/sidebar/popular-articles.html" },
-        { selector: "#slot-sb-quick-links", path: "/components/sidebar/quick-links.html" },
+        { selector: "#slot-sb-trending", path: "/components/sidebar/trending-topics.html" },
+        { selector: "#slot-sb-promo", path: "/components/sidebar/promo-banner.html" },
+        { selector: "#slot-sb-ad-a", path: "/components/sidebar/ad-slot.html" },
 
         /* Banner 1 */
         { selector: "#slot-banner-dividend", path: "/components/sections/dividend-blueprint-banner.html" },
 
-        /* Block 2 */
-        { selector: "#slot-in-depth-guides", path: "/components/sections/in-depth-guides.html" },
-        { selector: "#slot-latest-articles", path: "/components/sections/latest-articles.html" },
-        { selector: "#slot-wealth-calculator", path: "/components/sections/wealth-growth-calculator.html" },
-        { selector: "#slot-sb-ad", path: "/components/sidebar/ad-slot.html" },
-        { selector: "#slot-sb-promo", path: "/components/sidebar/promo-banner.html" },
-        { selector: "#slot-sb-trending", path: "/components/sidebar/trending-topics.html" },
+        /* Block 2 (Includes Sidebar Video Embed) */
+        { selector: "#slot-inv-latest-articles", path: "/investing/sections/latest-articles.html" },
+        { selector: "#slot-sb-featured-video", path: "/investing/sidebar/featured-video.html" },
         { selector: "#slot-sb-newsletter", path: "/components/sidebar/newsletter-box.html" },
-
-        /* Banner 2 */
-        { selector: "#slot-banner-real-estate", path: "/components/sections/real-estate-banner.html" },
-
-        /* Block 3 */
-        { selector: "#slot-comparisons", path: "/components/sections/comparisons.html" },
-        { selector: "#slot-market-subcards", path: "/components/markets/sub-cards.html" },
-        { selector: "#slot-video-briefings", path: "/components/sections/video-briefings.html" },
         { selector: "#slot-sb-risk", path: "/components/sidebar/risk-tip.html" },
         { selector: "#slot-sb-termday", path: "/components/sidebar/term-of-the-day.html" },
-        { selector: "#slot-sb-calendar", path: "/components/sidebar/economic-calendar.html" },
+        { selector: "#slot-sb-ad-b", path: "/components/sidebar/ad-slot.html" },
 
-        /* Banner 3 & FAQ */
-        { selector: "#slot-banner-portfolio", path: "/components/sections/portfolio-tools-banner.html" },
-        { selector: "#slot-faq", path: "/components/sections/faq.html" },
+        /* Banner 2, Advanced Strategies & FAQ */
+        { selector: "#slot-banner-real-estate", path: "/components/sections/real-estate-banner.html" },
+        { selector: "#slot-inv-advanced-strategies", path: "/investing/sections/advanced-strategies.html" },
+        { selector: "#slot-inv-faq", path: "/investing/sections/faq.html" },
 
-        /* Auto-Sliding Article Carousel */
+        /* Auto-Sliding Article Carousel & Global Footer */
         { selector: "#slot-article-carousel", path: "/components/sections/article-carousel.html" },
-
-        /* Footer */
         { selector: "#slot-footer", path: "/components/footer.html" }
       ]);
     });
-  </script>
-<!-- Move Real Estate banner below Compare Before You Invest on Tablet & Mobile only -->
-  <script>
-    (function () {
-      var banner = document.getElementById('slot-banner-real-estate');
-      var compare = document.getElementById('slot-comparisons');
-      if (!banner || !compare) return;
-
-      var originalParent = banner.parentNode;
-      var originalNext = banner.nextSibling;
-
-      function placeRealEstateBanner() {
-        if (window.innerWidth <= 1024) {
-          if (compare.parentNode && banner.previousElementSibling !== compare) {
-            compare.parentNode.insertBefore(banner, compare.nextSibling);
-          }
-        } else {
-          if (banner.parentNode !== originalParent) {
-            originalParent.insertBefore(banner, originalNext);
-          }
-        }
-      }
-
-      placeRealEstateBanner();
-      window.addEventListener('resize', placeRealEstateBanner);
-    })();
   </script>
 </body>
 </html>
