@@ -166,5 +166,31 @@
       ]);
     });
   </script>
+<!-- Move Real Estate banner below Compare Before You Invest on Tablet & Mobile only -->
+  <script>
+    (function () {
+      var banner = document.getElementById('slot-banner-real-estate');
+      var compare = document.getElementById('slot-comparisons');
+      if (!banner || !compare) return;
+
+      var originalParent = banner.parentNode;
+      var originalNext = banner.nextSibling;
+
+      function placeRealEstateBanner() {
+        if (window.innerWidth <= 1024) {
+          if (compare.parentNode && banner.previousElementSibling !== compare) {
+            compare.parentNode.insertBefore(banner, compare.nextSibling);
+          }
+        } else {
+          if (banner.parentNode !== originalParent) {
+            originalParent.insertBefore(banner, originalNext);
+          }
+        }
+      }
+
+      placeRealEstateBanner();
+      window.addEventListener('resize', placeRealEstateBanner);
+    })();
+  </script>
 </body>
 </html>
