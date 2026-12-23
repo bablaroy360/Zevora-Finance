@@ -1,0 +1,191 @@
+<!-- Sub-Category Hub Strip (Image on Top + Text Below) -->
+<style>
+  .inv-subcat-section {
+    padding: 2rem 0 1.25rem;
+  }
+  .inv-subcat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+  .inv-subcat-heading {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #072B44;
+  }
+  .inv-subcat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.05rem;
+  }
+  .inv-subcat-card {
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 1px solid #DDE7EC;
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 3px 12px rgba(7, 43, 68, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .inv-subcat-card:hover {
+    transform: translateY(-4px);
+    border-color: #05A863;
+    box-shadow: 0 12px 26px rgba(7, 43, 68, 0.11);
+  }
+  .inv-subcat-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #EEF4F7;
+    overflow: hidden;
+    position: relative;
+  }
+  .inv-subcat-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+  .inv-subcat-card:hover .inv-subcat-media img {
+    transform: scale(1.05);
+  }
+  .inv-subcat-body {
+    padding: 0.9rem 0.95rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .inv-subcat-title {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #072B44;
+    line-height: 1.3;
+  }
+  .inv-subcat-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #05A863;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 1120px) {
+    .inv-subcat-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 680px) {
+    .inv-subcat-section {
+      padding: 1.4rem 0 1rem;
+    }
+    .inv-subcat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .inv-subcat-grid > .inv-subcat-card:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<section class="inv-subcat-section" aria-labelledby="inv-subcats-heading">
+  <div class="inv-subcat-head">
+    <h2 id="inv-subcats-heading" class="inv-subcat-heading">Sub-Category Hub Strip</h2>
+  </div>
+
+  <div class="inv-subcat-grid">
+    <!-- 1. Stock Investing -->
+    <a href="/investing/stock-investing/" class="inv-subcat-card">
+      <div class="inv-subcat-media">
+        <img
+          src="/images/investing/subcat-stocks.jpg"
+          alt="Stock Investing charts and market analysis"
+          loading="lazy"
+          onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#072B44,#0EA5E9)';"
+        />
+      </div>
+      <div class="inv-subcat-body">
+        <h3 class="inv-subcat-title">Stock Investing</h3>
+        <span class="inv-subcat-meta">42 Guides &rarr;</span>
+      </div>
+    </a>
+
+    <!-- 2. Real Estate Investing -->
+    <a href="/investing/real-estate-investing/" class="inv-subcat-card">
+      <div class="inv-subcat-media">
+        <img
+          src="/images/investing/subcat-real-estate.jpg"
+          alt="Real Estate Investing properties and REITs"
+          loading="lazy"
+          onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#055A4B,#05A863)';"
+        />
+      </div>
+      <div class="inv-subcat-body">
+        <h3 class="inv-subcat-title">Real Estate Investing</h3>
+        <span class="inv-subcat-meta">31 Guides &rarr;</span>
+      </div>
+    </a>
+
+    <!-- 3. Crypto Investing -->
+    <a href="/investing/crypto-investing/" class="inv-subcat-card">
+      <div class="inv-subcat-media">
+        <img
+          src="/images/investing/subcat-crypto.jpg"
+          alt="Crypto Investing and digital assets"
+          loading="lazy"
+          onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#041B2D,#1D4ED8)';"
+        />
+      </div>
+      <div class="inv-subcat-body">
+        <h3 class="inv-subcat-title">Crypto Investing</h3>
+        <span class="inv-subcat-meta">24 Guides &rarr;</span>
+      </div>
+    </a>
+
+    <!-- 4. Dividend & Passive Income -->
+    <a href="/investing/dividend-passive-income/" class="inv-subcat-card">
+      <div class="inv-subcat-media">
+        <img
+          src="/images/investing/subcat-dividends.jpg"
+          alt="Dividend and Passive Income cash flow"
+          loading="lazy"
+          onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#041B2D,#C69214)';"
+        />
+      </div>
+      <div class="inv-subcat-body">
+        <h3 class="inv-subcat-title">Dividend &amp; Passive Income</h3>
+        <span class="inv-subcat-meta">38 Guides &rarr;</span>
+      </div>
+    </a>
+
+    <!-- 5. Portfolio Allocation -->
+    <a href="/investing/portfolio-allocation/" class="inv-subcat-card">
+      <div class="inv-subcat-media">
+        <img
+          src="/images/investing/subcat-allocation.jpg"
+          alt="Portfolio Allocation pie chart and diversification"
+          loading="lazy"
+          onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#072B44,#0F766E)';"
+        />
+      </div>
+      <div class="inv-subcat-body">
+        <h3 class="inv-subcat-title">Portfolio Allocation</h3>
+        <span class="inv-subcat-meta">25 Guides &rarr;</span>
+      </div>
+    </a>
+  </div>
+</section>
