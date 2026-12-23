@@ -1,5 +1,5 @@
 <!-- ==========================================================================
-     ZevoraFinance.com — Investing Hub Hero (Clean Tablet/Mobile + 1-Line Mobile Pills)
+     ZevoraFinance.com — Investing Hub Hero (Clean Image + Compact CTA Buttons)
      File: /components/heroes/hero-investing.html
      Image: /images/hero-investing.jpg
      ========================================================================== -->
@@ -171,7 +171,7 @@
     border-color: rgba(34, 229, 143, 0.6);
   }
 
-  /* ---- Tablet: MUCH Lighter Overlay for Clean Emerald/Gold Bars ---- */
+  /* ---- Tablet: Clean overlay + slightly smaller CTAs ---- */
   @media (max-width: 960px) {
     .zf-inv-hero-bg {
       background:
@@ -203,11 +203,19 @@
 
     .zf-inv-ctas {
       margin-bottom: 16px;
-      gap: 10px;
+      gap: 9px;
+    }
+
+    .zf-inv-btn-primary,
+    .zf-inv-btn-secondary {
+      height: 38px;
+      padding: 0 16px;
+      font-size: 0.84rem;
+      border-radius: 9px;
     }
   }
 
-  /* ---- Mobile: Compact + Clean Image + Hide Portfolio Allocation for 1-Line Pills ---- */
+  /* ---- Mobile: Compact natural-width CTAs + 1-line pills ---- */
   @media (max-width: 600px) {
     .zf-inv-hero-bg {
       background:
@@ -247,10 +255,11 @@
 
     .zf-inv-btn-primary,
     .zf-inv-btn-secondary {
-      flex: 1 1 auto;
-      height: 38px;
-      padding: 0 11px;
-      font-size: 0.78rem;
+      flex: 0 0 auto;
+      height: 34px;
+      padding: 0 13px;
+      font-size: 0.74rem;
+      border-radius: 8px;
       white-space: nowrap;
     }
 
