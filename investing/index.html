@@ -3,64 +3,259 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Investing Guides — ZevoraFinance</title>
-  <meta name="description" content="Explore stock, real estate, crypto, dividend, and portfolio allocation guides on ZevoraFinance." />
+  <title>Investing Guides, Strategies &amp; Asset Allocation | ZevoraFinance</title>
+  <meta name="description" content="Explore institutional-grade investing guides, stock and ETF strategies, real estate REITs, dividend passive income, crypto investing, and top broker comparisons." />
   <link rel="canonical" href="https://zevorafinance.com/investing/" />
 
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Investing Guides, Strategies &amp; Asset Allocation | ZevoraFinance" />
+  <meta property="og:description" content="Research-backed investing guides, model portfolios, video briefings, and unbiased platform comparisons to build long-term wealth." />
+  <meta property="og:url" content="https://zevorafinance.com/investing/" />
+  <meta property="og:site_name" content="ZevoraFinance" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Manrope & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- Core Stylesheets -->
   <link rel="stylesheet" href="/css/variables.css" />
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/layout.css" />
+
+  <!-- BreadcrumbList Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://zevorafinance.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Investing",
+        "item": "https://zevorafinance.com/investing/"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Investing Hub Page Spacing Helpers */
+    .inv-band {
+      padding: 2.25rem 0;
+    }
+    .inv-band--tint {
+      background: #F4F7FB;
+    }
+    .inv-band--compact {
+      padding: 1.5rem 0;
+    }
+    .inv-main-stack,
+    .inv-sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      min-width: 0;
+    }
+    .inv-sidebar-stack {
+      align-self: start;
+    }
+    .inv-ticker-wrap {
+      margin-top: 0.85rem;
+      margin-bottom: 0.25rem;
+    }
+    .inv-hero-wrap {
+      margin-top: 1.25rem;
+    }
+    .inv-banner-wrap {
+      padding: 1.25rem 0;
+    }
+    @media (max-width: 1024px) {
+      .inv-band {
+        padding: 1.75rem 0;
+      }
+      .inv-main-stack,
+      .inv-sidebar-stack {
+        gap: 1.35rem;
+      }
+    }
+  </style>
 </head>
 <body>
+
+  <!-- Top Utility Bar -->
   <div id="slot-top-ticker"></div>
+
+  <!-- Sticky Navigation Bar -->
   <div id="slot-navbar"></div>
 
-  <main class="page-main">
-    <div class="container">
+  <main id="main-content">
+
+    <!-- Existing Investing Hero (Container-aligned) -->
+    <section class="container inv-hero-wrap" aria-label="Investing Hub Hero">
       <div id="slot-hero"></div>
+    </section>
 
-      <div class="content-sidebar-grid">
-        <div class="main-column">
-          <section class="section-card">
-            <h1>Investing Guides</h1>
-            <p>Explore stock, real estate, crypto, dividend, and portfolio allocation guides on ZevoraFinance.</p>
-            <div id="slot-section-content"></div>
-          </section>
-        </div>
+    <!-- Scrolling Stock Price Market Ticker (Below Hero) -->
+    <section class="container inv-ticker-wrap" aria-label="Market Price Ticker">
+      <div id="slot-market-ticker"></div>
+    </section>
 
-        <aside class="sidebar-column" aria-label="Sidebar Widgets">
-          <div id="slot-sidebar-market-overview"></div>
-          <div id="slot-sidebar-newsletter"></div>
-          <div id="slot-sidebar-popular"></div>
-          <div id="slot-sidebar-risk-tip"></div>
-        </aside>
+    <!-- Full-Width Top Block: Sub-Categories + Featured Blueprints + Top Recommended Platforms -->
+    <section class="inv-band inv-band--compact">
+      <div class="container">
+        <div id="slot-investing-subcategories"></div>
       </div>
-    </div>
+    </section>
+
+    <section class="inv-band inv-band--tint">
+      <div class="container">
+        <div id="slot-investing-featured-blueprints"></div>
+      </div>
+    </section>
+
+    <!-- Moved Up: Top Recommended Investing Platforms (Right Below Featured Blueprints) -->
+    <section class="inv-band">
+      <div class="container">
+        <div id="slot-investment-platforms"></div>
+      </div>
+    </section>
+
+    <!-- Two-Column Block A (Essential Guides + Allocation Card | Sidebar A) -->
+    <section class="inv-band inv-band--tint">
+      <div class="container">
+        <div class="content-sidebar-grid">
+          <div class="inv-main-stack">
+            <div id="slot-investing-essential-guides"></div>
+            <div id="slot-investing-portfolio-allocation"></div>
+          </div>
+
+          <aside class="inv-sidebar-stack" aria-label="Investing Sidebar A">
+            <div id="slot-sidebar-quick-return"></div>
+            <div id="slot-sidebar-popular-articles"></div>
+            <div id="slot-sidebar-trending-topics"></div>
+            <div id="slot-sidebar-promo-banner"></div>
+            <div id="slot-sidebar-ad-a"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Spotlight Banner 1: Dividend & Passive Income Blueprint -->
+    <section class="inv-banner-wrap">
+      <div class="container">
+        <div id="slot-investing-banner-dividend"></div>
+      </div>
+    </section>
+
+    <!-- Two-Column Block B (Latest Articles Feed | Sidebar B with Video Embed) -->
+    <section class="inv-band">
+      <div class="container">
+        <div class="content-sidebar-grid">
+          <div class="inv-main-stack">
+            <div id="slot-investing-latest-articles"></div>
+          </div>
+
+          <aside class="inv-sidebar-stack" aria-label="Investing Sidebar B">
+            <div id="slot-sidebar-featured-video"></div>
+            <div id="slot-sidebar-exclusive-offer"></div>
+            <div id="slot-sidebar-newsletter-box"></div>
+            <div id="slot-sidebar-risk-tip"></div>
+            <div id="slot-sidebar-ad-b"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Spotlight Banner 2: Real Estate & REITs Playbook -->
+    <section class="inv-banner-wrap inv-band--tint">
+      <div class="container">
+        <div id="slot-investing-banner-realestate"></div>
+      </div>
+    </section>
+
+    <!-- Full-Width Advanced Strategies Row -->
+    <section class="inv-band">
+      <div class="container">
+        <div id="slot-investing-advanced-strategies"></div>
+      </div>
+    </section>
+
+    <!-- Full-Width FAQ Split Section (Accordion + Colorful Investing Illustration) -->
+    <section class="inv-band inv-band--tint">
+      <div class="container">
+        <div id="slot-investing-faq"></div>
+      </div>
+    </section>
+
+    <!-- Independent Wealth Research Trust Banner -->
+    <section class="inv-band inv-band--compact">
+      <div class="container">
+        <div id="slot-trust-strip"></div>
+      </div>
+    </section>
+
   </main>
 
+  <!-- Site Footer -->
   <div id="slot-footer"></div>
 
+  <!-- Core Scripts -->
   <script src="/js/loader.js"></script>
   <script src="/js/app.js"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      ZevoraLoader.loadComponents([
-        { selector: "#slot-top-ticker", path: "/components/top-ticker.html" },
-        { selector: "#slot-navbar", path: "/components/navbar.html" },
-        { selector: "#slot-hero", path: "/components/heroes/hero-investing.html" },
-        { selector: "#slot-sidebar-market-overview", path: "/components/sidebar/market-overview.html" },
-        { selector: "#slot-sidebar-newsletter", path: "/components/sidebar/newsletter-box.html" },
-        { selector: "#slot-sidebar-popular", path: "/components/sidebar/popular-articles.html" },
-        { selector: "#slot-sidebar-risk-tip", path: "/components/sidebar/risk-tip.html" },
-        { selector: "#slot-footer", path: "/components/footer.html" }
-      ]);
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.ZevoraLoader && typeof ZevoraLoader.loadComponents === 'function') {
+        ZevoraLoader.loadComponents([
+          // Shared Header, Hero & Market Ticker
+          { target: '#slot-top-ticker', url: '/components/top-ticker.html' },
+          { target: '#slot-navbar', url: '/components/navbar.html' },
+          { target: '#slot-hero', url: '/components/heroes/hero-investing.html' },
+          { target: '#slot-market-ticker', url: '/components/market-ticker.html' },
+
+          // Full-Width Top Block
+          { target: '#slot-investing-subcategories', url: '/components/sections/investing-subcategories.html' },
+          { target: '#slot-investing-featured-blueprints', url: '/components/sections/investing-featured-blueprints.html' },
+          { target: '#slot-investment-platforms', url: '/components/sections/investment-platforms.html' },
+
+          // Two-Column Block A
+          { target: '#slot-investing-essential-guides', url: '/components/sections/investing-essential-guides.html' },
+          { target: '#slot-investing-portfolio-allocation', url: '/components/sections/investing-portfolio-allocation.html' },
+          { target: '#slot-sidebar-quick-return', url: '/components/sidebar/quick-return-estimator.html' },
+          { target: '#slot-sidebar-popular-articles', url: '/components/sidebar/popular-articles.html' },
+          { target: '#slot-sidebar-trending-topics', url: '/components/sidebar/trending-topics.html' },
+          { target: '#slot-sidebar-promo-banner', url: '/components/sidebar/promo-banner.html' },
+          { target: '#slot-sidebar-ad-a', url: '/components/sidebar/ad-slot.html' },
+
+          // Full-Width Spotlight Banner 1
+          { target: '#slot-investing-banner-dividend', url: '/components/sections/investing-banner-dividend.html' },
+
+          // Two-Column Block B (includes Video Embed Card in Sidebar)
+          { target: '#slot-investing-latest-articles', url: '/components/sections/investing-latest-articles.html' },
+          { target: '#slot-sidebar-featured-video', url: '/components/sidebar/featured-video.html' },
+          { target: '#slot-sidebar-exclusive-offer', url: '/components/sidebar/exclusive-broker-offer.html' },
+          { target: '#slot-sidebar-newsletter-box', url: '/components/sidebar/newsletter-box.html' },
+          { target: '#slot-sidebar-risk-tip', url: '/components/sidebar/risk-tip.html' },
+          { target: '#slot-sidebar-ad-b', url: '/components/sidebar/ad-slot.html' },
+
+          // Full-Width Bottom Block
+          { target: '#slot-investing-banner-realestate', url: '/components/sections/investing-banner-realestate.html' },
+          { target: '#slot-investing-advanced-strategies', url: '/components/sections/investing-advanced-strategies.html' },
+          { target: '#slot-investing-faq', url: '/components/sections/investing-faq.html' },
+          { target: '#slot-trust-strip', url: '/components/sections/platform-trust-strip.html' },
+
+          // Footer
+          { target: '#slot-footer', url: '/components/footer.html' }
+        ]);
+      }
     });
   </script>
 </body>
