@@ -323,7 +323,7 @@
       line-height: 1.32;
     }
 
-    /* 3. Top Recommended Platforms Table (Moved Right Below Featured Blueprints) */
+    /* 3. Top Recommended Platforms Table */
     .inv-table-card {
       background: #FFFFFF;
       border: 1px solid var(--zf-border);
@@ -594,7 +594,7 @@
       line-height: 1.5;
     }
 
-    /* 8. Sidebar Custom Cards (Dark Estimator, Video Embed, Exclusive Offer) */
+    /* 8. Sidebar Custom Cards */
     .inv-side-card {
       background: #FFFFFF;
       border: 1px solid var(--zf-border);
@@ -918,7 +918,7 @@
       </div>
     </section>
 
-    <!-- 3. TOP RECOMMENDED INVESTING PLATFORMS (Moved Right Below Big Article Grid) -->
+    <!-- 3. TOP RECOMMENDED INVESTING PLATFORMS -->
     <section class="inv-band" aria-labelledby="inv-platforms-heading">
       <div class="container">
         <div class="inv-head">
@@ -1007,7 +1007,6 @@
       <div class="container">
         <div class="content-sidebar-grid">
           <div class="inv-main-stack">
-            <!-- Essential Investing Guides (3x2) -->
             <div>
               <div class="inv-head">
                 <div>
@@ -1074,7 +1073,6 @@
               </div>
             </div>
 
-            <!-- Sample Portfolio Allocation Visual Card -->
             <div class="inv-alloc-card">
               <div class="inv-head" style="margin-bottom: 0.4rem;">
                 <div>
@@ -1129,9 +1127,7 @@
             </div>
           </div>
 
-          <!-- Right Sidebar A -->
           <aside class="inv-sidebar-stack" aria-label="Investing Sidebar A">
-            <!-- Quick Return Estimator -->
             <div class="inv-side-card inv-side-card--dark">
               <span class="inv-badge" style="margin-bottom: 0.65rem;">Quick Estimator</span>
               <h3 class="inv-side-card__title">20-Year Growth Preview</h3>
@@ -1142,7 +1138,6 @@
               <a href="/calculators/" class="inv-btn inv-btn--sky" style="width: 100%;">Open Full Calculator &rarr;</a>
             </div>
 
-            <!-- Shared Sidebar Cards (Exact Preferred Order: Popular -> Trending Topics -> Promo Banner -> Ad) -->
             <div id="slot-sidebar-popular-articles"></div>
             <div id="slot-sidebar-trending-topics"></div>
             <div id="slot-sidebar-promo-banner"></div>
@@ -1152,7 +1147,7 @@
       </div>
     </section>
 
-    <!-- 5. FULL-WIDTH SPOTLIGHT BANNER 1: Dividend & Passive Income Blueprint -->
+    <!-- 5. FULL-WIDTH SPOTLIGHT BANNER 1 -->
     <section class="inv-banner-wrap">
       <div class="container">
         <div class="inv-banner inv-banner--dividend">
@@ -1255,23 +1250,14 @@
             </div>
           </div>
 
-          <!-- Right Sidebar B (Includes Video Embed Slot!) -->
           <aside class="inv-sidebar-stack" aria-label="Investing Sidebar B">
-
-            <!-- Video Embed Card (Swap placeholder div with your YouTube iframe anytime) -->
             <div class="inv-side-card inv-side-card--dark">
               <span class="inv-badge" style="margin-bottom: 0.65rem;">Video Briefing</span>
               <h3 class="inv-side-card__title">Watch: Investing Explained</h3>
               <div class="inv-video-frame">
                 <!--
-                  YOUTUBE EMBED EXAMPLE (Replace YOUR_VIDEO_ID and uncomment when ready):
-                  <iframe
-                    src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
-                    title="ZevoraFinance Investing Briefing"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen>
-                  </iframe>
+                  YOUTUBE EMBED (Replace YOUR_VIDEO_ID and uncomment):
+                  <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="ZevoraFinance Investing Briefing" loading="lazy" allowfullscreen></iframe>
                 -->
                 <div class="inv-video-placeholder">
                   <div class="inv-play-circle" aria-hidden="true">
@@ -1283,7 +1269,6 @@
               <p class="inv-side-card__sub" style="margin-bottom: 0;">Short visual breakdowns of stocks, REITs, dividends, and asset allocation strategies.</p>
             </div>
 
-            <!-- Exclusive Broker Offer Card -->
             <div class="inv-side-card inv-side-card--dark">
               <span class="inv-badge inv-badge--sky" style="margin-bottom: 0.6rem;">Partner Highlight</span>
               <h3 class="inv-side-card__title">Compare $0 Commission Brokers</h3>
@@ -1291,7 +1276,6 @@
               <a href="/comparisons/" class="inv-btn inv-btn--emerald" style="width: 100%;">Compare Brokers &rarr;</a>
             </div>
 
-            <!-- Shared Sidebar Cards -->
             <div id="slot-sidebar-newsletter-box"></div>
             <div id="slot-sidebar-risk-tip"></div>
             <div id="slot-sidebar-ad-b"></div>
@@ -1300,7 +1284,7 @@
       </div>
     </section>
 
-    <!-- 7. FULL-WIDTH SPOTLIGHT BANNER 2: Real Estate & REITs Playbook -->
+    <!-- 7. FULL-WIDTH SPOTLIGHT BANNER 2 -->
     <section class="inv-banner-wrap inv-band--tint">
       <div class="container">
         <div class="inv-banner inv-banner--realestate">
@@ -1373,7 +1357,7 @@
       </div>
     </section>
 
-    <!-- 9. FAQ SPLIT SECTION (Accordion + Colorful Inline Visual) -->
+    <!-- 9. FAQ SPLIT SECTION -->
     <section class="inv-band inv-band--tint" aria-labelledby="inv-faq-heading">
       <div class="container">
         <div class="inv-faq-split">
@@ -1434,26 +1418,26 @@
   <!-- Shared Footer -->
   <div id="slot-footer"></div>
 
-  <!-- Core Scripts (Shared Chrome & Widgets Only) -->
+  <!-- Core Scripts -->
   <script src="/js/loader.js"></script>
   <script src="/js/app.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       if (window.ZevoraLoader && typeof ZevoraLoader.loadComponents === 'function') {
         ZevoraLoader.loadComponents([
-          { target: '#slot-top-ticker', url: '/components/top-ticker.html' },
-          { target: '#slot-navbar', url: '/components/navbar.html' },
-          { target: '#slot-hero', url: '/components/heroes/hero-investing.html' },
-          { target: '#slot-market-ticker', url: '/components/market-ticker.html' },
-          { target: '#slot-sidebar-popular-articles', url: '/components/sidebar/popular-articles.html' },
-          { target: '#slot-sidebar-trending-topics', url: '/components/sidebar/trending-topics.html' },
-          { target: '#slot-sidebar-promo-banner', url: '/components/sidebar/promo-banner.html' },
-          { target: '#slot-sidebar-ad-a', url: '/components/sidebar/ad-slot.html' },
-          { target: '#slot-sidebar-newsletter-box', url: '/components/sidebar/newsletter-box.html' },
-          { target: '#slot-sidebar-risk-tip', url: '/components/sidebar/risk-tip.html' },
-          { target: '#slot-sidebar-ad-b', url: '/components/sidebar/ad-slot.html' },
-          { target: '#slot-trust-strip', url: '/components/sections/platform-trust-strip.html' },
-          { target: '#slot-footer', url: '/components/footer.html' }
+          { selector: '#slot-top-ticker', path: '/components/top-ticker.html' },
+          { selector: '#slot-navbar', path: '/components/navbar.html' },
+          { selector: '#slot-hero', path: '/components/heroes/hero-investing.html' },
+          { selector: '#slot-market-ticker', path: '/components/market-ticker.html' },
+          { selector: '#slot-sidebar-popular-articles', path: '/components/sidebar/popular-articles.html' },
+          { selector: '#slot-sidebar-trending-topics', path: '/components/sidebar/trending-topics.html' },
+          { selector: '#slot-sidebar-promo-banner', path: '/components/sidebar/promo-banner.html' },
+          { selector: '#slot-sidebar-ad-a', path: '/components/sidebar/ad-slot.html' },
+          { selector: '#slot-sidebar-newsletter-box', path: '/components/sidebar/newsletter-box.html' },
+          { selector: '#slot-sidebar-risk-tip', path: '/components/sidebar/risk-tip.html' },
+          { selector: '#slot-sidebar-ad-b', path: '/components/sidebar/ad-slot.html' },
+          { selector: '#slot-trust-strip', path: '/components/sections/platform-trust-strip.html' },
+          { selector: '#slot-footer', path: '/components/footer.html' }
         ]);
       }
     });
